@@ -1,0 +1,1037 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sleeve lab / The Groove Archive</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;background:#f6f1e7;color:#241e19;font:15px/1.45 Arial,sans-serif;max-width:1450px;padding:0 clamp(14px,3vw,44px) 25px}
+header,.row,.toolbar,.seg,.controls,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:21px 0;border-bottom:1px solid #34261d55}
+strong,h1,h2,.name{font:700 clamp(23px,2.4vw,36px)/1 Georgia,serif;letter-spacing:-.06em;margin:0}
+strong{display:flex;align-items:center;gap:10px;font-size:clamp(23px,2vw,29px)}
+strong:before{content:"";background:repeating-radial-gradient(circle,#241e19 0 1.65px,transparent 1.9px 3.2px);border:2px solid;border-radius:50%;width:29px;height:29px}
+small,.mono{font:bold 12px/1.4 "Courier New",monospace;text-transform:uppercase;letter-spacing:.04em}
+h1{font-size:clamp(32px,3.8vw,60px)}
+.toolbar{padding:22px 0 19px}
+button,select{cursor:pointer;color:inherit;background:transparent;font:600 13px Arial,sans-serif;border:1px solid #241e1950;border-radius:22px;min-height:38px;padding:8px 14px;max-width:100%}
+button[aria-pressed=true],button:hover{background:#241e19;color:#f6f1e7}
+button:focus-visible,select:focus-visible{outline:2px solid #c23a15;outline-offset:3px}
+.seg{gap:5px;justify-content:start}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px clamp(13px,1.9vw,28px)}
+article{min-width:0}canvas{width:100%;height:auto;display:block;box-shadow:0 4px 8px #1a110e24;aspect-ratio:1}
+article .row{margin-top:14px;gap:8px}
+.name{font-size:clamp(21px,1.8vw,26px)}article small{display:block;color:#61594d;margin-top:6px;letter-spacing:0;font-size:11px}
+article select{width:100%;border-radius:4px;padding:8px;margin:12px 0 0;background:#f6f1e7}
+.controls{margin:18px 0;padding:16px 0;border-block:1px solid #34261d44}
+p{margin:0;max-width:65ch;color:#554b40;font-size:14px}
+label{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:bold}input{accent-color:#241e19}
+h2{font-size:24px}.thumbs{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:10px;margin:15px 0}
+.thumbs button{padding:0;border:none;text-align:left;border-radius:0;box-shadow:none}.thumbs small{display:block;letter-spacing:0;padding:8px 0 4px;text-transform:none;text-align:center;font-size:12px}
+.thumbs button:hover{background:transparent;color:inherit;transform:translateY(-2px)}
+footer{padding-top:14px;border-top:1px solid #34261d44}#note{max-width:64ch}#status{font-size:13px}
+dialog{background:#f6f1e7;color:inherit;border:0;max-width:min(94vw,800px);width:100%;padding:18px}dialog::backdrop{background:#181519c9}
+dialog .row{margin-bottom:12px}dialog canvas{width:min(100%,73vh);margin:auto}dialog p{margin:15px auto 0}
+#hero{padding:0;border:none;border-radius:0;width:100%}article .enlarge{display:block;border:none;padding:0;border-radius:0;width:100%}
+@media(max-width:900px){.thumbs{grid-template-columns:repeat(5,minmax(0,1fr))}article .row button{min-height:34px;padding:6px 9px}.name{font-size:21px}}
+@media(max-width:680px){.grid{grid-template-columns:1fr}header{padding:14px 0}.toolbar{padding:18px 0}.seg{gap:5px}.seg button{padding:8px 10px;min-height:42px}.thumbs{grid-template-columns:repeat(3,minmax(0,1fr))}article select{font-size:16px}.controls{gap:16px}article .row{margin-top:10px}.mono{font-size:11px}}
+</style></head>
+<body><header><strong>The Groove Archive</strong><span class="mono">Sleeve lab &nbsp; / &nbsp; 06</span></header>
+<main><div class="toolbar"><h1>Space in print</h1><div class="seg" id="modes" aria-label="Print treatment"></div></div>
+<div class="grid" id="art"></div>
+<div class="controls"><div class="seg"><button id="theme">Try Carbon</button><button id="shuffle">Next sets</button><button id="reset">Reset</button></div><div class="seg"><label><input id="grain" type="checkbox" checked> Paper grain</label><button id="export">Save settings</button></div></div>
+<div class="row"><h2>At record-bin size</h2><p id="note">Select a sleeve to inspect its full-size print.</p></div><div class="thumbs" id="rack"></div>
+<footer><p id="blurb"></p><span id="status" aria-live="polite"></span></footer>
+</main>
+<dialog id="zoom"><div class="row"><h2 id="zoomTitle"></h2><button id="close">Close ×</button></div><canvas id="big" width="1200" height="1200"></canvas><p id="legend"></p></dialog>
+<script>const Lab=(()=>{
+const genres=[{"genre":"Disco & Funky House","short":"Disco","colour":0,"palette":"Vermilion","backgroundHex":"#ff6039","inkHex":"#411917","accentHex":"#ffb8a6","spotHex":"#ffed97"},{"genre":"Trance & High Energy Rave","short":"Trance","colour":1,"palette":"Iris","backgroundHex":"#ad91f7","inkHex":"#241151","accentHex":"#f2e8ff","spotHex":"#ff6838"},{"genre":"Chill & Organic Electronica","short":"Chill","colour":3,"palette":"Glacier","backgroundHex":"#9dd2e8","inkHex":"#192354","accentHex":"#f5ffd7","spotHex":"#ff5231"},{"genre":"Classic House & Garage","short":"Classic house","colour":2,"palette":"Marigold","backgroundHex":"#f8ca45","inkHex":"#113c32","accentHex":"#f56b36","spotHex":"#fffaaf"},{"genre":"Melodic House & Techno","short":"Melodic","colour":7,"palette":"Ultramarine","backgroundHex":"#3534a2","inkHex":"#f6e8c2","accentHex":"#f8969d","spotHex":"#ff5737"},{"genre":"Breaks & Experimental","short":"Breaks","colour":5,"palette":"Chartreuse","backgroundHex":"#d6e861","inkHex":"#143e33","accentHex":"#fd8648","spotHex":"#fffaab"},{"genre":"Pop Edits & Party Remixes","short":"Pop","colour":4,"palette":"Peony","backgroundHex":"#f394ba","inkHex":"#5c142f","accentHex":"#ffe0ac","spotHex":"#fb4339"},{"genre":"Hard & Driving Techno","short":"Techno","colour":8,"palette":"Carbon","backgroundHex":"#272429","inkHex":"#ffd4ad","accentHex":"#ff6b45","spotHex":"#fff5dc"},{"genre":"Minimal & Deep House","short":"Minimal","colour":6,"palette":"Pine","backgroundHex":"#154937","inkHex":"#ddf080","accentHex":"#fe9b69","spotHex":"#fff2c2"}];
+const sets=[{"number":"001","id":"2d92e05a-fc4d-46ba-b095-733882cf0333","genre":"Disco & Funky House","artist":"Folamour","caption":"FLY Open Air","code":"2019"},{"number":"002","id":"3271999e-5402-4597-8377-4bf929df2f71","genre":"Trance & High Energy Rave","artist":"KI/KI","caption":"AVA Festival","code":"2024"},{"number":"003","id":"bd75b13f-4fcd-40fa-ae4a-ae2d63c2c1be","genre":"Classic House & Garage","artist":"Palms Trax","caption":"Dekmantel","code":"2022"},{"number":"004","id":"d575184f-f178-4b51-bdc5-9d866dd79932","genre":"Breaks & Experimental","artist":"Overmono","caption":"Manchester","code":"Breaks"},{"number":"005","id":"c7dc0909-86d2-4d76-aeb5-0969c10597f3","genre":"Disco & Funky House","artist":"Carista","caption":"Dekmantel","code":"2018"},{"number":"006","id":"054271d1-2fcc-4a3c-8f1c-81ae94b90519","genre":"Trance & High Energy Rave","artist":"Job Jobse","caption":"AVA Festival","code":"Trance"},{"number":"007","id":"06915d35-c181-4399-8086-44a7c8f5db6e","genre":"Classic House & Garage","artist":"Peggy Gou","caption":"Dekmantel","code":"House"},{"number":"008","id":"95631f70-6dda-4ef1-952d-40f6fe5053fa","genre":"Trance & High Energy Rave","artist":"DJ Heartstring","caption":"AVA Festival","code":"2023"},{"number":"009","id":"f11a12fa-4bf2-4a8f-8ce4-50a20933b195","genre":"Disco & Funky House","artist":"Jayda G","caption":"Dekmantel","code":"Disco"},{"number":"010","id":"927f3abd-cdbd-44eb-8be7-c41e286c84f5","genre":"Disco & Funky House","artist":"Dee Diggs","caption":"Dekmantel","code":"2022"},{"number":"011","id":"ee84585e-c5f9-42a7-81ed-eb50f132622f","genre":"Disco & Funky House","artist":"Hunee","caption":"Dekmantel","code":"Disco"},{"number":"012","id":"e7c9cd82-a604-40d6-8ac0-97d4e2cbd6e4","genre":"Breaks & Experimental","artist":"Or:la","caption":"AVA Festival","code":"Breaks"},{"number":"013","id":"ab38ead0-7831-415e-98cb-c984e35e741e","genre":"Melodic House & Techno","artist":"Denis Sulta","caption":"AVA Festival","code":"Melodic"},{"number":"014","id":"6a1b0812-23bf-407d-9e47-01aa6735db9e","genre":"Trance & High Energy Rave","artist":"KI/KI","caption":"Amsterdam X","code":"Trance"},{"number":"015","id":"de604755-7411-4ac2-802a-a52df348bf0c","genre":"Disco & Funky House","artist":"Folamour","caption":"Isolation","code":"Disco"},{"number":"016","id":"2aba0cfd-b094-4790-9670-b20a7e35bccd","genre":"Classic House & Garage","artist":"Palms Trax","caption":"Dekmantel","code":"2018"},{"number":"017","id":"cd1ed7b6-8b17-433f-8d09-847234e32a55","genre":"Breaks & Experimental","artist":"Four Tet","caption":"London","code":"Breaks"},{"number":"018","id":"e1581e52-d9cf-45ab-827d-2e324fb6c96a","genre":"Classic House & Garage","artist":"Kenny Dope","caption":"London","code":"House"},{"number":"019","id":"c57bb2f2-f809-45dc-9a23-0cb387d36c11","genre":"Chill & Organic Electronica","artist":"Bonobo","caption":"DGTL Amsterdam","code":"2023"},{"number":"020","id":"be6e356e-9c38-48c9-8396-1084865aa080","genre":"Disco & Funky House","artist":"Jamie 3:26","caption":"London","code":"Disco"},{"number":"021","id":"0e8a0be6-6a83-46ce-b598-4f2fa39fad79","genre":"Breaks & Experimental","artist":"Overmono","caption":"London Live","code":"Breaks"},{"number":"022","id":"7db02eb9-187b-4ac1-8d78-9522bc6961d4","genre":"Trance & High Energy Rave","artist":"KI/KI b2b Marlon Hoffstadt","caption":"On the Beach","code":"Trance"},{"number":"023","id":"a3104c75-4e79-4e85-b153-c62896fbaafa","genre":"Pop Edits & Party Remixes","artist":"Tinzo","caption":"School Prom","code":"Pop"},{"number":"024","id":"0cf37ef4-2706-440a-9aa9-7dda5c651bba","genre":"Trance & High Energy Rave","artist":"Marlon Hoffstadt","caption":"Gashouder","code":"Trance"},{"number":"025","id":"f5aa2583-f09f-4d29-b7c1-9def65373118","genre":"Classic House & Garage","artist":"Eats Everything","caption":"Bristol","code":"House"},{"number":"026","id":"8a4513af-afb1-4e1a-885f-305be3a65378","genre":"Trance & High Energy Rave","artist":"TSHA","caption":"The Lab LDN","code":"Trance"},{"number":"027","id":"11205d29-8667-43a7-a3c8-9d2e902f2c3d","genre":"Breaks & Experimental","artist":"Malugi b2b Interplanetary Criminal","caption":"DJ Mag HQ","code":"Breaks"},{"number":"028","id":"cc22a2be-aa46-4bb7-b6e8-a201b75cc2f4","genre":"Disco & Funky House","artist":"DJ Maseo","caption":"London","code":"Disco"},{"number":"029","id":"34bb98c1-ae3f-4499-b2c0-9e6bb5a7b2ac","genre":"Breaks & Experimental","artist":"Eris Drew & Octo Octa","caption":"Mixmag 043","code":"Breaks"},{"number":"030","id":"c9a0b411-a059-44e3-9647-4672fdf87b84","genre":"Hard & Driving Techno","artist":"ANNĒ","caption":"WORK Warehouse","code":"Techno"},{"number":"031","id":"7d3fa3ed-b11a-45c2-8835-7db7832e98d8","genre":"Disco & Funky House","artist":"Dita & Kamma","caption":"Dekmantel Ten","code":"Disco"},{"number":"032","id":"e38360e8-a02f-4c05-9330-865123a13ca9","genre":"Classic House & Garage","artist":"Tala","caption":"Beirut","code":"House"},{"number":"033","id":"eb6ae145-a9b1-4048-9013-a1c836b3f92d","genre":"Hard & Driving Techno","artist":"Kyle Starkey b2b Bella Claxton","caption":"Intercell","code":"Techno"},{"number":"034","id":"71f475cb-d13b-49fb-8545-a9332bb9d40c","genre":"Classic House & Garage","artist":"Solomun","caption":"Boiler Room","code":"House"},{"number":"035","id":"9e29ab1c-e9f1-421a-bb21-a9731ebc7780","genre":"Minimal & Deep House","artist":"Kiasmos","caption":"Sisteron","code":"Deep"},{"number":"036","id":"8af689a4-e948-47de-a86d-affba598d4a8","genre":"Hard & Driving Techno","artist":"De la Swing","caption":"Space Ibiza","code":"2016"},{"number":"037","id":"6374e939-7614-4a89-8f24-c90439684324","genre":"Disco & Funky House","artist":"Shanti Celeste","caption":"Bass Coast","code":"Disco"},{"number":"038","id":"b8bfd6cc-80ee-4d85-9a4e-16bbebc53847","genre":"Melodic House & Techno","artist":"Colyn","caption":"Digital DGTL","code":"2020"},{"number":"039","id":"8c818828-e5ad-4b1c-9586-9a68987c1c7c","genre":"Disco & Funky House","artist":"Rebolledo","caption":"Mayan Warrior","code":"2024"},{"number":"040","id":"e4f0a444-5c1d-4ead-bafa-f00df5086e06","genre":"Minimal & Deep House","artist":"Chris Stussy","caption":"Edinburgh","code":"Deep"},{"number":"041","id":"39c7703f-cba8-4391-b0a1-4614628ceeae","genre":"Disco & Funky House","artist":"Purple Disco Machine","caption":"Glitterbox","code":"Disco"},{"number":"042","id":"4bf5d5a0-8770-4997-90a2-a3fd61dafaef","genre":"Chill & Organic Electronica","artist":"Carlita","caption":"Cinecittà","code":"Chill"},{"number":"043","id":"65df282c-2d4f-4708-b381-02098b320252","genre":"Trance & High Energy Rave","artist":"INFRAVISION","caption":"Ulica Elektryków","code":"Trance"},{"number":"044","id":"8774bdd3-318d-4223-b8d6-0914a092df29","genre":"Melodic House & Techno","artist":"CamelPhat","caption":"Ushuaïa","code":"Melodic"},{"number":"045","id":"06d02e60-ada7-4eba-987b-24214ff42aac","genre":"Chill & Organic Electronica","artist":"Parallelle ft Mathilde Marsal","caption":"Cappadocia","code":"Chill"},{"number":"046","id":"c8931177-3de3-4cff-8799-164a0414f4ec","genre":"Classic House & Garage","artist":"Honey Dijon","caption":"Sugar Mountain","code":"2018"},{"number":"047","id":"882b8c7e-5ce6-47ae-abbb-acb0bdc79f58","genre":"Chill & Organic Electronica","artist":"Bonobo","caption":"New York","code":"Chill"},{"number":"048","id":"0e0a75bf-10f0-40f1-a63d-d0ccfe70ee94","genre":"Disco & Funky House","artist":"Greg Wilson","caption":"The Garage","code":"Disco"},{"number":"049","id":"2b58eaca-4fce-478e-b67f-c18a720f3fb8","genre":"Melodic House & Techno","artist":"BIANKA","caption":"RADION","code":"Melodic"},{"number":"050","id":"71f11387-f229-4e74-a2d5-9c6182efca6a","genre":"Pop Edits & Party Remixes","artist":"Fred again..","caption":"London","code":"Pop"},{"number":"051","id":"c76c81a2-2bfa-465e-9977-67923fb913c1","genre":"Trance & High Energy Rave","artist":"Bella Claxton","caption":"Glitch Festival","code":"2025"},{"number":"052","id":"49fff32a-2033-4ca5-8b51-db7e0b3a4ebd","genre":"Melodic House & Techno","artist":"Oliver Koletzki","caption":"DGTL 007","code":"Melodic"},{"number":"053","id":"13ad31f9-0421-4a8e-b7e0-d31f73b2601f","genre":"Breaks & Experimental","artist":"Four Tet","caption":"Isolation 08","code":"Breaks"},{"number":"054","id":"39e1c56f-9f06-40fc-96e4-10e08d9adbe6","genre":"Disco & Funky House","artist":"Barry Can't Swim","caption":"O2 Brixton","code":"Disco"},{"number":"055","id":"3fd5afdc-6753-4f26-ba5c-0cc4fd556579","genre":"Breaks & Experimental","artist":"Nicolas Jaar","caption":"Clown & Sunset","code":"Breaks"},{"number":"056","id":"e24571dd-a0a4-4769-83d4-5e2ae78b6d49","genre":"Chill & Organic Electronica","artist":"FKJ","caption":"Salar de Uyuni","code":"Chill"},{"number":"057","id":"b4e9c225-deae-4f89-8a19-1cf302576cba","genre":"Trance & High Energy Rave","artist":"Angel D'lite","caption":"Lofi Amsterdam","code":"Trance"},{"number":"058","id":"7363716c-ffb0-4a68-aea2-a432bcd172ef","genre":"Minimal & Deep House","artist":"Pabels","caption":"Mixtape 17","code":"Deep"},{"number":"059","id":"4bbf55f4-2be8-4961-9f46-213ae7d502d3","genre":"Classic House & Garage","artist":"Fafi Abdel Nour","caption":"Dekmantel","code":"2022"},{"number":"060","id":"80a78f97-f56f-4f2a-8d99-8e6ecaed34a1","genre":"Melodic House & Techno","artist":"Adriatique","caption":"Tulum","code":"Melodic"},{"number":"061","id":"6a76b0c0-bbdd-4ad2-8569-3a36900f200e","genre":"Breaks & Experimental","artist":"Mona Yim","caption":"HÖR","code":"2022"},{"number":"062","id":"5e272316-3066-468b-a645-feb0cea7aea1","genre":"Chill & Organic Electronica","artist":"El Búho","caption":"Comunite","code":"Chill"},{"number":"063","id":"85b39d2d-33ec-4f98-a7ab-e80820e5d1a7","genre":"Trance & High Energy Rave","artist":"Above & Beyond","caption":"Guatape","code":"Trance"},{"number":"064","id":"15cb9489-a3c5-436a-9f20-c2843a7164e6","genre":"Melodic House & Techno","artist":"Marsh","caption":"House of Chill","code":"Melodic"},{"number":"065","id":"8a501d9c-c86a-400d-9a09-2e1590d184cb","genre":"Hard & Driving Techno","artist":"Eats Everything","caption":"ADE","code":"2018"},{"number":"066","id":"14c1edae-b282-4649-ac71-bfb4c97bc34d","genre":"Chill & Organic Electronica","artist":"Young Marco","caption":"Dekmantel","code":"2022"},{"number":"067","id":"bda78514-0132-4453-8eb6-e5bf8a00e356","genre":"Minimal & Deep House","artist":"Many Møre","caption":"Gauss","code":"Deep"},{"number":"068","id":"4c9a3b38-4e71-4edc-9f8e-22ddd094389b","genre":"Melodic House & Techno","artist":"DJ Tennis","caption":"Robot Heart","code":"2024"},{"number":"069","id":"3327f4f8-2987-4067-81d3-e4ede3e8eeac","genre":"Disco & Funky House","artist":"Tinzo","caption":"Basement Party","code":"Disco"},{"number":"070","id":"fa5ad8c1-8da4-4f70-8a72-d2233c1fd2be","genre":"Disco & Funky House","artist":"Lola Haro","caption":"June 1","code":"Disco"},{"number":"071","id":"4a4a4106-ea92-45e2-a301-0c49d5cd6a04","genre":"Melodic House & Techno","artist":"Dixon b2b Âme","caption":"Innervisions","code":"2012"},{"number":"072","id":"abf2c520-34ef-4bc8-a1e8-cb784c95f481","genre":"Melodic House & Techno","artist":"Tale of Us","caption":"Nuits Sonores","code":"Melodic"},{"number":"073","id":"f7ef4d54-db2f-4726-802b-5a93de66f3ef","genre":"Trance & High Energy Rave","artist":"LAMMER","caption":"Club Turn","code":"Trance"},{"number":"074","id":"1144fab1-b46a-49f5-9a4b-75e7a6606384","genre":"Classic House & Garage","artist":"Derrick Carter","caption":"True Music","code":"House"},{"number":"075","id":"b8dc0e36-ca14-4e30-9ffa-f4b244bf61e9","genre":"Melodic House & Techno","artist":"Stephan Bodzin","caption":"Berlin Live","code":"Melodic"},{"number":"076","id":"410581e0-6ad6-4fee-a47f-4e83a125a525","genre":"Classic House & Garage","artist":"KiNK","caption":"London Live","code":"House"},{"number":"077","id":"7e7bbd41-a281-4962-93b5-731ce4253c54","genre":"Hard & Driving Techno","artist":"Deborah de Luca","caption":"Chambord","code":"Techno"},{"number":"078","id":"424d6d4a-833d-4dd7-a765-4af155f35e21","genre":"Disco & Funky House","artist":"Shanti Celeste","caption":"Lente Kabinet","code":"2016"},{"number":"079","id":"9ad476c5-bb5a-45f3-bdcb-d3c93ee9cabd","genre":"Melodic House & Techno","artist":"Colyn","caption":"Kerala","code":"Melodic"},{"number":"080","id":"149d26bd-035f-4489-bee0-d1a06ffdd0a9","genre":"Breaks & Experimental","artist":"Ross From Friends","caption":"London Live","code":"Breaks"},{"number":"081","id":"d4fb5dce-b9f5-438c-896f-23005b9e7f36","genre":"Melodic House & Techno","artist":"Joris Voorn","caption":"Grand Palais","code":"Melodic"},{"number":"082","id":"8eb430b1-92d0-4953-b696-84371812fde7","genre":"Classic House & Garage","artist":"Claptone","caption":"BBC Radio 1","code":"House"},{"number":"083","id":"17808d34-17b7-4e87-8e56-b0ed20d273aa","genre":"Disco & Funky House","artist":"Purple Disco Machine","caption":"The Lab LA","code":"Disco"},{"number":"084","id":"5a9ebc7c-3498-4bfc-bae2-841f4e101689","genre":"Minimal & Deep House","artist":"Jimi Jules","caption":"Essential Mix","code":"Deep"},{"number":"085","id":"6fd59756-b235-4348-a60e-34eb885b21d8","genre":"Classic House & Garage","artist":"Casper Tielrooij","caption":"Dekmantel","code":"House"},{"number":"086","id":"ec3eb82e-7c74-4cb4-958f-13b73e7238ae","genre":"Classic House & Garage","artist":"Peggy Gou","caption":"Paris","code":"House"},{"number":"087","id":"43d65322-4a8c-4b35-a278-72eb124a8166","genre":"Breaks & Experimental","artist":"Caribou","caption":"Belfast","code":"Breaks"},{"number":"088","id":"883aa69b-541b-4c15-bc1c-fff12ce808d7","genre":"Melodic House & Techno","artist":"Patrice Baumel","caption":"Desert Heart","code":"2016"},{"number":"089","id":"ab027cc2-8cd8-43f8-af09-0d6989050373","genre":"Disco & Funky House","artist":"Hunee","caption":"Trouw","code":"2013"},{"number":"090","id":"422d851d-3bd7-4494-a9ae-f4fd38c8383d","genre":"Chill & Organic Electronica","artist":"Bonobo","caption":"Royal Albert Hall","code":"Chill"},{"number":"091","id":"f0a23d7a-0feb-4a1e-866d-5ab78bdb6b20","genre":"Melodic House & Techno","artist":"Gui Boratto","caption":"São Paulo","code":"Melodic"},{"number":"092","id":"3459b2dd-ad32-498a-a3b1-57ace70fd1ff","genre":"Chill & Organic Electronica","artist":"Bonobo","caption":"Mixmag Live","code":"2017"},{"number":"093","id":"38e97a9a-7a99-4e35-b5bb-3bcdac709e59","genre":"Trance & High Energy Rave","artist":"Funk Tribu b2b Pegassi","caption":"Klokgebouw","code":"2025"},{"number":"094","id":"bfa6013c-fe57-4794-9c71-407966a4b2ee","genre":"Melodic House & Techno","artist":"Ben Böhmer","caption":"Drumsheds","code":"Melodic"},{"number":"095","id":"984092b1-e392-4408-a8b7-3b6d0bb3aa86","genre":"Melodic House & Techno","artist":"Oliver Koletzki","caption":"Berlin","code":"Melodic"},{"number":"096","id":"a6d67a73-50e4-4d8c-850a-674ef2929314","genre":"Chill & Organic Electronica","artist":"Be Svendsen","caption":"Mount Nemrut","code":"Chill"},{"number":"097","id":"55778828-8d7a-40af-9d47-a809e2b46e70","genre":"Minimal & Deep House","artist":"Niconé","caption":"Hippie New Year","code":"2016"},{"number":"098","id":"bd8fcd5f-327f-4eaf-842f-b5b32ba34b60","genre":"Minimal & Deep House","artist":"Anja Schneider","caption":"Berlin","code":"Deep"},{"number":"099","id":"0c359140-3b68-424b-a4db-9ec0849b0290","genre":"Melodic House & Techno","artist":"N'to","caption":"Jacques in Paris","code":"Melodic"},{"number":"100","id":"91825885-8e0a-4702-9f73-427ae4d95036","genre":"Breaks & Experimental","artist":"Fatboy Slim","caption":"i360","code":"Breaks"},{"number":"101","id":"1088a5ce-994f-4497-9472-ef9523996299","genre":"Hard & Driving Techno","artist":"Alan Fitzpatrick b2b Skream","caption":"The Lab LDN","code":"Techno"},{"number":"102","id":"d1e3f14f-6dd1-4d76-929d-6fc26796247b","genre":"Minimal & Deep House","artist":"Moodman","caption":"Tokyo","code":"Deep"},{"number":"103","id":"703033f4-e61a-4f97-bfd9-fe9faa1281d1","genre":"Disco & Funky House","artist":"Eli Escobar","caption":"House of Yes","code":"Disco"},{"number":"104","id":"d557d92d-2e16-499b-93ac-28f147c0ae9c","genre":"Melodic House & Techno","artist":"Adriatique","caption":"Alpe d’Huez","code":"Melodic"},{"number":"105","id":"883055f4-9505-41be-b0bc-80b790c50760","genre":"Melodic House & Techno","artist":"Mees Salomé","caption":"De Marktkantine","code":"2020"},{"number":"106","id":"dab16910-f03e-4e21-9516-84ed638b97ee","genre":"Melodic House & Techno","artist":"Eelke Kleijn","caption":"Mont St-Michel","code":"Melodic"},{"number":"107","id":"256815c0-a353-4a43-914d-94f7c10db190","genre":"Chill & Organic Electronica","artist":"Young Marco","caption":"Lente Kabinet","code":"2024"},{"number":"108","id":"4f781707-aae1-4822-a52e-153038e6f13d","genre":"Trance & High Energy Rave","artist":"Marlon Hoffstadt","caption":"HÖR","code":"2023"},{"number":"109","id":"28f4cadc-4c44-4e97-b67a-2731f799a698","genre":"Classic House & Garage","artist":"Luuk van Dijk","caption":"Dutch Dance Days","code":"House"},{"number":"110","id":"dcc3ec4e-e42e-4350-9ffb-eb106954a686","genre":"Disco & Funky House","artist":"Tom Trago","caption":"ADE","code":"Disco"},{"number":"111","id":"572e2f9e-4b7c-4344-b56a-c2c447ff410e","genre":"Melodic House & Techno","artist":"Maceo Plex","caption":"Berlin","code":"Melodic"},{"number":"112","id":"acca8c66-c1ea-450e-9482-b362ee64e9e5","genre":"Classic House & Garage","artist":"Claptone","caption":"DJ Awards","code":"2019"},{"number":"113","id":"76523df0-9e86-49cd-b077-e86bb02b1c4a","genre":"Hard & Driving Techno","artist":"Technasia","caption":"Ushuaia Ibiza","code":"2012"},{"number":"114","id":"f61ee840-b9d9-466a-844e-0ddc698fb067","genre":"Minimal & Deep House","artist":"Laura Meester","caption":"Lowlands","code":"Deep"},{"number":"115","id":"b96b9d17-9543-478b-826b-343d6e33f816","genre":"Classic House & Garage","artist":"Disclosure","caption":"Isolation 13","code":"House"},{"number":"116","id":"4e094cb6-5df3-437a-8c96-26230fac08f4","genre":"Trance & High Energy Rave","artist":"Sven Väth","caption":"Berlin","code":"Trance"},{"number":"117","id":"f65e7adf-8202-496b-813a-6d700b593899","genre":"Disco & Funky House","artist":"Kléo","caption":"United Identities","code":"Disco"},{"number":"118","id":"07aeb690-e2d5-41f0-b5bf-8a94885c28ba","genre":"Trance & High Energy Rave","artist":"sim0ne","caption":"Melbourne","code":"Trance"},{"number":"119","id":"de3753ec-c831-4412-9ba1-9ea792c0222b","genre":"Melodic House & Techno","artist":"Colyn","caption":"Audio Obscura","code":"Melodic"},{"number":"120","id":"f20e88dc-c80c-407e-b132-2c0ab479a6bc","genre":"Disco & Funky House","artist":"salute b2b Barry Can't Swim","caption":"Lost Sundays","code":"2024"},{"number":"121","id":"f81ae1dd-4db1-48a8-b3ee-a10b300461db","genre":"Melodic House & Techno","artist":"Joris Voorn","caption":"Fabric","code":"2022"},{"number":"122","id":"8555d083-89b6-4e51-9822-b632a6ae62b4","genre":"Classic House & Garage","artist":"Claptone","caption":"The Lab LDN","code":"House"},{"number":"123","id":"53633c01-4e91-4aad-9d26-b1b72b3e367d","genre":"Disco & Funky House","artist":"Barry Can't Swim","caption":"RA.968","code":"Disco"},{"number":"124","id":"4ab18db5-c7b5-4f11-a786-9cd1b2ac11b3","genre":"Trance & High Energy Rave","artist":"Job Jobse","caption":"Melt! Festival","code":"2015"},{"number":"125","id":"20c5a762-d312-4f5a-b9ba-c59b011de38d","genre":"Hard & Driving Techno","artist":"Charlotte de Witte","caption":"Tomorrowland","code":"2018"},{"number":"126","id":"83a652aa-1968-4946-bf02-4ea3e27b36c4","genre":"Classic House & Garage","artist":"Perdu","caption":"IsBurning 102","code":"House"},{"number":"127","id":"2c2af77c-78f1-4994-9328-619bce98a185","genre":"Breaks & Experimental","artist":"Jamie xx","caption":"Reykjavík","code":"Breaks"},{"number":"128","id":"e54bbe92-11e9-480b-bd7c-a5583c3bbe38","genre":"Trance & High Energy Rave","artist":"Pegassi","caption":"DGTL Amsterdam","code":"2025"},{"number":"129","id":"3b35206c-f278-453d-b517-6f02c4fba1ed","genre":"Hard & Driving Techno","artist":"Boris Brejcha","caption":"Grand Palais","code":"Techno"},{"number":"130","id":"9a7197ea-653a-471c-b3a7-320acba5e922","genre":"Classic House & Garage","artist":"Palms Trax","caption":"Isolation 11","code":"House"},{"number":"131","id":"db1d17aa-f3e2-40f9-bb17-e92b6895a2ca","genre":"Minimal & Deep House","artist":"Henrik Schwarz","caption":"Berlin Live","code":"Deep"},{"number":"132","id":"5aab3665-e575-4c11-a73a-8a297977303d","genre":"Melodic House & Techno","artist":"Bonobo & Totally Enormous Extinct Dinosaurs","caption":"Essential Mix","code":"2020"},{"number":"133","id":"84a53716-5bd5-4d28-b02d-4e7631989c33","genre":"Classic House & Garage","artist":"Gerd Janson","caption":"Belgium","code":"House"},{"number":"134","id":"daa05be2-fbfb-420c-814a-c8c6e6b91f54","genre":"Melodic House & Techno","artist":"Ben Böhmer","caption":"Cappadocia","code":"Melodic"},{"number":"135","id":"7f1e6296-6f58-4717-8241-8f3f65e6fed1","genre":"Melodic House & Techno","artist":"Oliver Koletzki","caption":"Time Warp","code":"Melodic"},{"number":"136","id":"94bc8dca-f1e2-46ec-8857-de725943dc6c","genre":"Breaks & Experimental","artist":"Four Tet","caption":"London Live","code":"Breaks"},{"number":"137","id":"44aec976-cd6c-4251-bc71-1c5d149b0ad3","genre":"Chill & Organic Electronica","artist":"Be Svendsen","caption":"Burning Man","code":"2016"},{"number":"138","id":"700d9be0-0451-4adb-9bdd-f99a9ef40623","genre":"Disco & Funky House","artist":"Nightmares on Wax","caption":"London","code":"Disco"},{"number":"139","id":"db014a49-3027-4e89-ba06-c22e318ebe02","genre":"Melodic House & Techno","artist":"ARTBAT","caption":"Rio de Janeiro","code":"Melodic"},{"number":"140","id":"f7681384-bca7-4cbe-9b12-157fee9ba5b9","genre":"Melodic House & Techno","artist":"Nicky Elisabeth","caption":"DGTL ADE","code":"2024"},{"number":"141","id":"057038f9-1c5c-4203-935e-43b0d4e09283","genre":"Melodic House & Techno","artist":"Fatima Yamaha","caption":"Dekmantel","code":"Melodic"},{"number":"142","id":"8876d729-dee5-42af-969d-b188d7657779","genre":"Hard & Driving Techno","artist":"Alan Fitzpatrick","caption":"The Lab LDN","code":"Techno"},{"number":"143","id":"020ece06-a807-41de-ae69-3a8864836459","genre":"Trance & High Energy Rave","artist":"Moody Mehran","caption":"Wildeburg","code":"2024"},{"number":"144","id":"336a2faf-9a5a-4a08-b671-7d56933c8816","genre":"Hard & Driving Techno","artist":"Ellen Allien","caption":"Ibiza","code":"Techno"},{"number":"145","id":"ace841c3-c30f-47be-b2c4-e5c435dcba53","genre":"Melodic House & Techno","artist":"Adriatique & Magdalena","caption":"Diynamic ADE","code":"Melodic"},{"number":"146","id":"0ceb4325-cc3f-4d4c-9fb4-0f13d98c26f2","genre":"Disco & Funky House","artist":"Melé","caption":"The Lab LA","code":"Disco"},{"number":"147","id":"43af6b73-6401-45fc-b508-4aec4794fb32","genre":"Melodic House & Techno","artist":"Eelke Kleijn","caption":"The Lab LA","code":"Melodic"},{"number":"148","id":"48ddd4cf-680a-4e66-bb00-c0d27c4a408d","genre":"Classic House & Garage","artist":"ZHU","caption":"Hakuba","code":"House"},{"number":"149","id":"a791fb30-85ac-434d-add2-d3e0f3a75c48","genre":"Trance & High Energy Rave","artist":"Marlon Hoffstadt b2b Malugi","caption":"Club Heart Broken","code":"Trance"},{"number":"150","id":"6fee96f3-417a-4375-9576-dd27c945b676","genre":"Pop Edits & Party Remixes","artist":"Tinzo","caption":"NY House Party","code":"Pop"},{"number":"151","id":"808a9f27-8958-4c0e-9154-914b485d5b1a","genre":"Minimal & Deep House","artist":"Tsepo","caption":"Straf_Werk","code":"2015"},{"number":"152","id":"a15a2ae2-f230-42ae-8620-69fe23fc1fcc","genre":"Melodic House & Techno","artist":"Madmotormiquel b2b Nacho Isa","caption":"Burning Man","code":"2024"},{"number":"153","id":"c1ce0d87-d04a-4a8b-8f2d-13b46f4e679f","genre":"Melodic House & Techno","artist":"The Blaze","caption":"Fourvière","code":"Melodic"},{"number":"154","id":"1c95101f-54e5-4cdc-9bd1-568d8d5aea60","genre":"Disco & Funky House","artist":"Demi Riquísimo b2b Nyra","caption":"Lost Village","code":"Disco"},{"number":"155","id":"b3006e16-a333-426c-b080-5a642a3ec367","genre":"Classic House & Garage","artist":"Disclosure","caption":"Shanghai","code":"House"},{"number":"156","id":"a2edd442-c136-4419-a810-044a0cea9d7c","genre":"Disco & Funky House","artist":"Sweely","caption":"Mixmag","code":"Disco"},{"number":"157","id":"9732a9f9-2797-4917-9629-ca5134580240","genre":"Melodic House & Techno","artist":"Kölsch","caption":"Tour Eiffel","code":"Melodic"},{"number":"158","id":"5e3350e4-d3a4-45d6-bb0c-e618e017570d","genre":"Trance & High Energy Rave","artist":"THC","caption":"Dekmantel 470","code":"Trance"},{"number":"159","id":"ddae3c67-870a-436d-b239-72fb424a0908","genre":"Classic House & Garage","artist":"Solomun","caption":"Orange","code":"House"},{"number":"160","id":"b7bb3b19-bc71-4135-ad2c-cabad04674b8","genre":"Disco & Funky House","artist":"Dave Lee","caption":"House & Disco","code":"Disco"},{"number":"161","id":"aa816b54-6407-4507-a47a-9118ebfcc8b6","genre":"Hard & Driving Techno","artist":"Schrotthagen","caption":"Ritter Butzke","code":"Techno"},{"number":"162","id":"c1acabb7-7e37-410d-877c-7c8d397f6d34","genre":"Melodic House & Techno","artist":"Joris Voorn","caption":"Kinderdijk","code":"Melodic"},{"number":"163","id":"c1c729cc-36b6-4e43-8b58-1c999804c669","genre":"Hard & Driving Techno","artist":"Colin Benders","caption":"Mysteryland","code":"2020"},{"number":"164","id":"02624021-c8b3-4583-a248-34aa8dec262b","genre":"Trance & High Energy Rave","artist":"Narciss","caption":"Pitch","code":"2024"},{"number":"165","id":"67d0a837-4408-4240-af0d-d32b557e89b1","genre":"Trance & High Energy Rave","artist":"Job Jobse","caption":"Lente Kabinet","code":"2019"},{"number":"166","id":"0bb6fb0d-0086-4b30-843e-c102980c4a4c","genre":"Hard & Driving Techno","artist":"Charlotte de Witte","caption":"Dour Festival","code":"2017"},{"number":"167","id":"6fbbdb36-27ef-46f1-b7bc-7d96ccd95c7d","genre":"Minimal & Deep House","artist":"Prunk b2b Chris Stussy","caption":"Loveland","code":"2020"},{"number":"168","id":"ffcddfeb-0184-4241-8edf-41c299967f2d","genre":"Melodic House & Techno","artist":"Jan Blomqvist","caption":"Tossa de Mar","code":"Melodic"},{"number":"169","id":"ad4ecac9-ac95-4f6d-b290-77da0d68fc38","genre":"Hard & Driving Techno","artist":"Carl Cox","caption":"Ibiza","code":"Techno"},{"number":"170","id":"07a0f085-5de0-43cd-ae9a-5dca832d7883","genre":"Classic House & Garage","artist":"Peggy Gou","caption":"Isolation 21","code":"House"},{"number":"171","id":"c0b3fedf-68e6-4c23-9444-efbddc53330f","genre":"Minimal & Deep House","artist":"HVOB","caption":"Vienna","code":"Deep"},{"number":"172","id":"2d5a099a-da6d-44b2-88ff-e1efcf7d0b3d","genre":"Hard & Driving Techno","artist":"Boris Brejcha","caption":"Nîmes","code":"Techno"},{"number":"173","id":"21de488f-2597-4b90-8830-3bf039bdd0a0","genre":"Hard & Driving Techno","artist":"Pan-Pot","caption":"Musée de l’Air","code":"Techno"},{"number":"174","id":"eec7d733-e790-4ce4-9d8c-e083d758c3a8","genre":"Minimal & Deep House","artist":"Henrik Schwarz","caption":"Chartres","code":"Deep"},{"number":"175","id":"daed4b8a-ea2c-4676-8596-d04f66a60d86","genre":"Trance & High Energy Rave","artist":"Pablo Bozzi","caption":"Khidi","code":"Trance"},{"number":"176","id":"593c860b-82f2-4371-a2e7-7e8533b78a00","genre":"Classic House & Garage","artist":"Gerd Janson","caption":"Sugar Mountain","code":"2018"},{"number":"177","id":"4fd9f0a1-a44c-493b-807f-2463cba1fb69","genre":"Trance & High Energy Rave","artist":"Benwal","caption":"Wildeburg","code":"2024"},{"number":"178","id":"68c09a1c-a9df-4589-bcda-adddb57262e5","genre":"Melodic House & Techno","artist":"Olympe","caption":"Milan","code":"Melodic"},{"number":"179","id":"91458336-bee0-4635-a56b-84a55381dd9d","genre":"Pop Edits & Party Remixes","artist":"Fred again..","caption":"Rooftop Live","code":"Pop"},{"number":"180","id":"96849b49-ae36-468b-a748-afe9864b9e6f","genre":"Trance & High Energy Rave","artist":"Bella Claxton","caption":"A3 Festival","code":"Trance"},{"number":"181","id":"1f4b1f78-5b6d-47de-b643-424941261a44","genre":"Minimal & Deep House","artist":"Oden & Fatzo","caption":"FLY Open Air","code":"2022"},{"number":"182","id":"fc79db48-59cb-4479-b3cb-10f73a87ad10","genre":"Disco & Funky House","artist":"Folamour","caption":"DJ Mag HQ","code":"Disco"},{"number":"183","id":"b585dc94-14dd-42c4-aac5-a589f90be6d3","genre":"Minimal & Deep House","artist":"Baba Stiltz","caption":"Sugar Mountain","code":"Deep"},{"number":"184","id":"2c6cc10f-5570-4abf-8bbb-9a4ce60873aa","genre":"Chill & Organic Electronica","artist":"Nicola Cruz","caption":"Comunite","code":"Chill"},{"number":"185","id":"4f33c8ae-6bf1-4c62-99c6-b8802c8b8a05","genre":"Trance & High Energy Rave","artist":"FKA.M4A","caption":"HÖR 01","code":"Trance"},{"number":"186","id":"b235d2e5-4b77-4ff4-9469-1121d2ff0e6f","genre":"Minimal & Deep House","artist":"André dancekowski","caption":"HÖR","code":"2023"},{"number":"187","id":"256dfb6a-c334-4b14-95e7-866db40c0a3c","genre":"Disco & Funky House","artist":"Mr. Mendel","caption":"Radion","code":"Disco"},{"number":"188","id":"583b0b63-3296-41cc-9f1f-948c9b346b51","genre":"Trance & High Energy Rave","artist":"Essy","caption":"Lowlands","code":"2024"},{"number":"189","id":"1634ffa5-a314-4235-a41e-9d4238ffed4d","genre":"Melodic House & Techno","artist":"Adriatique","caption":"Luxor","code":"Melodic"},{"number":"190","id":"f9f0b312-9f3c-4a29-8d45-154d761529d2","genre":"Melodic House & Techno","artist":"Mind Against","caption":"Berlin","code":"Melodic"},{"number":"191","id":"cf489e45-16a5-4d91-a586-d863d18a4d26","genre":"Melodic House & Techno","artist":"Einmusik b2b Jonas Saalbach","caption":"Preikestolen","code":"Melodic"},{"number":"192","id":"063899de-5188-4b4b-b072-36816b8057ca","genre":"Classic House & Garage","artist":"Olive Anguz","caption":"Awakenings S400","code":"House"},{"number":"193","id":"07883fcc-83d7-4278-831a-9cb094bd5a17","genre":"Classic House & Garage","artist":"Soul Mass Transit System","caption":"Leeds","code":"House"},{"number":"194","id":"0ceeb34a-d077-4741-acc4-75ea9230d643","genre":"Classic House & Garage","artist":"Kyle Starkey","caption":"Soenda","code":"2025"},{"number":"195","id":"15095c52-f366-4995-bf08-f65c1e28843c","genre":"Classic House & Garage","artist":"Gerd Janson","caption":"Lost Village","code":"House"},{"number":"196","id":"30ccdf92-7f17-49ff-af01-22e62feb0315","genre":"Disco & Funky House","artist":"Kamma & Masalo","caption":"Kala Festival","code":"2024"},{"number":"197","id":"3985d961-dfcc-4a44-b34a-91ee4f411a77","genre":"Trance & High Energy Rave","artist":"Kyle Starkey b2b Milion","caption":"Glitch Festival","code":"2026"},{"number":"198","id":"39932418-89f9-4cd3-b0f4-1ffb915c789b","genre":"Hard & Driving Techno","artist":"Novah","caption":"Teletech","code":"Techno"},{"number":"199","id":"409dd3cb-6204-403f-a8c0-5485478c034d","genre":"Classic House & Garage","artist":"Natalie Robinson","caption":"Fusion Festival","code":"2023"},{"number":"200","id":"44b6b7c7-da03-4d67-a007-7511a519ed3a","genre":"Trance & High Energy Rave","artist":"Kyle Starkey","caption":"Mixmag Lab","code":"Trance"},{"number":"201","id":"45b22e5a-8b17-4744-bb34-a66410464982","genre":"Classic House & Garage","artist":"Saidah","caption":"Lowlands","code":"2025"},{"number":"202","id":"4ccc09ee-d179-4437-a09e-c1c482a0486f","genre":"Trance & High Energy Rave","artist":"NewTone","caption":"Wildeburg","code":"2026"},{"number":"203","id":"70f29cc8-5175-454e-84be-61156f195e73","genre":"Chill & Organic Electronica","artist":"Yu Su","caption":"The Village","code":"Chill"},{"number":"204","id":"7751bc7a-f0fd-438f-9cb0-63df749f049d","genre":"Disco & Funky House","artist":"Carista","caption":"Lago Lago","code":"2026"},{"number":"205","id":"77b85b40-aad3-416a-8977-76de7ad8e038","genre":"Hard & Driving Techno","artist":"Novah","caption":"Erfurt","code":"Techno"},{"number":"206","id":"7b17b37e-8da3-494b-86a0-f045160358de","genre":"Classic House & Garage","artist":"Diffrent","caption":"Sheffield","code":"House"},{"number":"207","id":"8e5d6c79-bb9a-4492-a883-46cec100cde1","genre":"Disco & Funky House","artist":"CC:DISCO!","caption":"Barbarellas","code":"2025"},{"number":"208","id":"9217cb59-424c-47d8-b6b7-5ecc99bf2676","genre":"Trance & High Energy Rave","artist":"TDJ","caption":"Igloofest","code":"Trance"},{"number":"209","id":"a8611244-6eb5-47c9-9b12-5be5bcb22add","genre":"Disco & Funky House","artist":"Folamour","caption":"Geneva","code":"Disco"},{"number":"210","id":"b8cfed80-b7ae-419d-ad6e-c80d9273f0fc","genre":"Hard & Driving Techno","artist":"Héctor Oaks","caption":"HÖR","code":"2021"},{"number":"211","id":"c03aa412-2a28-4589-9bce-41a63f2d0f93","genre":"Hard & Driving Techno","artist":"FJAAK","caption":"Awakenings","code":"2025"},{"number":"212","id":"c09ecb04-637d-434e-a44a-cc6d7d38ea3a","genre":"Trance & High Energy Rave","artist":"Job Jobse","caption":"Pitch","code":"2026"},{"number":"213","id":"d7726415-6890-4206-9fbd-48dabc6ef65d","genre":"Trance & High Energy Rave","artist":"BELLA","caption":"DGTL Amsterdam","code":"2024"},{"number":"214","id":"f6fa2112-3a1b-4ff0-b2fa-c2213e748b45","genre":"Disco & Funky House","artist":"ANOTR","caption":"Milan","code":"Disco"},{"number":"215","id":"facfdd43-3b6a-44fa-907a-1703bd2c9da3","genre":"Classic House & Garage","artist":"Helena Lauwaert","caption":"Wildeburg","code":"2025"},{"number":"216","id":"fd33c696-742a-4c35-b310-e6a3fd0d863f","genre":"Disco & Funky House","artist":"Tinzo + Jojo","caption":"Circus","code":"Disco"}];
+function rng(seed){
+ let x=seed>>>0;
+ return function(){
+  x=(x+0x6d2b79f5)>>>0;
+  let z=Math.imul(x^x>>>15,x|1);
+  z^=z+Math.imul(z^z>>>7,z|61);
+  return ((z^z>>>14)>>>0)/4294967296
+ }
+}
+function hashId(id){
+ let h=2166136261;
+ for(const c of id)h=Math.imul(h^c.charCodeAt(0),16777619);
+ return h>>>0
+}
+
+
+function grain(g,d){
+ const W=g.canvas.width,H=g.canvas.height,im=g.getImageData(0,0,W,H),a=im.data;
+ const {seed,amplitude}=d.effect.grain,rand=rng(seed);
+ let grid=Float32Array.from({length:Math.ceil(W/3)*Math.ceil(H/3)},()=>rand()-.5);
+ let str=Math.ceil(W/3);
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+  let j=(y*W+x)*4;
+  let f=(rand()+rand()-1)*.86+grid[floor(x/3)+floor(y/3)*str]*.51;
+  let tone=amplitude*f;
+  a[j]+=tone;a[j+1]+=tone;a[j+2]+=tone
+ }
+ g.putImageData(im,0,0)
+}
+function letterpress(g,d){
+ const ink=d.inkHex;
+ function write(str,x,y,sz,w,style='mono',align='left'){
+  g.font='bold '+sz+'px '+(style==='mono'?'monospace':'Arial');g.textAlign=align;
+  g.letterSpacing=style==='mono'?'1px':(-sz*.071)+'px';g.fillStyle=ink;g.fillText(str,x,y,w)
+ }
+ for(let k=0;k<4;k++){g.strokeStyle=ink;g.lineWidth=3.8;g.beginPath();g.arc(69,53,5+6*k,0,Math.PI*2);g.stroke()}
+ write(d.festival?'TGA  /  FESTIVAL EDITION':'TGA  /  '+(genres.find(v=>v.genre===d.genre)?.short||'DJ SET').toUpperCase(),113,66,30,670);
+ write('Nº '+d.number,954,66,30,174,'mono','right');
+ if(d.artist.length<18)write(d.artist,38,874,149,915,'title');
+ else{
+  const words=d.artist.split(' ');let best=1,score=Infinity;
+  for(let j=1;j<words.length;j++){
+    let left=words.slice(0,j).join(' '),right=words.slice(j).join(' ');
+    let weight=Math.abs(left.length-right.length)-(['&','b2b','ft'].includes(words[j])?6:0);
+    if(weight<score){score=weight;best=j}
+  }
+  write(words.slice(0,best).join(' '),42,794,85,909,'title');
+  write(words.slice(best).join(' '),42,879,85,909,'title')
+ }
+ g.fillStyle=ink;g.fillRect(46,909,908,4);
+ write(d.caption.toUpperCase(),46,962,31,570);write(d.festival||/^\d{4}$/.test(d.code)?d.code.toUpperCase():'DJ SET',954,962,31,303,'mono','right')
+}
+
+
+const floor=Math.floor,size=1200;
+const modes=['Full colour','Genre ink','Duotone','Formula'];
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+function describe(item,art,mode,grainOn=true,scale=1){
+ const paper=genres.find(g=>g.genre===item.genre);
+ return {...item,...paper,art:art.name,source:art.src,treatment:modes[mode],scale,
+ effect:{version:'TGA-Hybrid-01',width:size,height:size,grain:{type:'two-scale screenprint',amplitude:grainOn?31:0,seed:(hashId(item.id)^71234)>>>0,layer:'entire print'},
+ fit:'alpha bounding box, optical centring',artistSize:item.artist.length>=18?'two lines':'single line',artBox:item.artist.length>=18?[112,106,776,551]:[78,94,844,612]}};
+}
+const cache=new WeakMap();
+function analyse(img){
+ if(cache.has(img))return cache.get(img);
+ const cv=document.createElement('canvas'),s=Math.min(1,1800/Math.max(img.naturalWidth,img.naturalHeight));
+ const w=cv.width=Math.round(img.naturalWidth*s),h=cv.height=Math.round(img.naturalHeight*s);
+ const ctx=cv.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0,w,h);
+ const im=ctx.getImageData(0,0,w,h),a=im.data;
+ let l=w,t=h,r=0,b=0,sum=0,sx=0,sy=0,clear=0,opq=0;
+ for(let j=0;j<a.length;j+=4){
+  const k=a[j+3],x=(j/4)%w,y=Math.floor(j/4/w);
+  if(k<12)clear++;if(k>245)opq++;
+  if(k<58)continue;
+  l=Math.min(l,x);t=Math.min(t,y);r=Math.max(r,x);b=Math.max(b,y);
+  sum+=k;sx+=k*x;sy+=k*y
+ }
+ if(!sum)throw Error('Illustration has no visible pixels.');
+ let data={cv,im,w,h,l,t,r,b,mean:[sx/sum,sy/sum],clear:clear/(w*h),opq:opq/(w*h),memo:new Map()};
+ cache.set(img,data);return data
+}
+function printed(data,d){
+ if(d.treatment==='Full colour')return data.cv;
+ const dark=[6,7,8].includes(d.colour),two=d.treatment==='Duotone',key=d.palette+d.treatment;
+ if(data.memo.has(key))return data.memo.get(key);
+ let shadow=dark?'#100e23':d.inkHex,
+ mid=dark?d.accentHex:d.colour===1||d.colour===3?d.spotHex:d.colour===0?'#ec4332':d.accentHex,
+ high=dark?d.inkHex:d.colour===1||d.colour===3?d.accentHex:d.colour===4?d.accentHex:d.spotHex;
+ let ramp=two?(dark?[[0,shadow],[.18,d.backgroundHex],[.76,d.inkHex],[1,'#fff9e3']]:[[0,shadow],[.17,shadow],[.63,d.backgroundHex],[1,'#fff6d8']]):[[0,shadow],[.18,dark?d.backgroundHex:shadow],[.54,mid],[.83,high],[1,'#fff9e3']];
+ ramp=ramp.map(([level,colour])=>[level,hex(colour)]);
+ let lut=Array.from({length:256},(_,i)=>{
+  let v=i/255,j=1;while(v>ramp[j][0])j++;
+  let [u,A]=ramp[j-1],[w,B]=ramp[j];
+  return A.map((n,k)=>n+(B[k]-n)*(v-u)/(w-u))
+ });
+ const {w,h,im}=data,cv=document.createElement('canvas');cv.width=w;cv.height=h;
+ const ctx=cv.getContext('2d'),out=ctx.createImageData(w,h),a=im.data,p=out.data;
+ for(let j=0;j<a.length;j+=4){
+  if(!a[j+3])continue;
+  let v=lut[Math.round(.28*a[j]+.56*a[j+1]+.16*a[j+2])],blend=two?1:.52;
+  for(let k=0;k<3;k++)p[j+k]=a[j+k]*(1-blend)+blend*v[k];
+  p[j+3]=a[j+3]
+ }
+ ctx.putImageData(out,0,0);
+ if(data.memo.size>=3)data.memo.delete(data.memo.keys().next().value);
+ data.memo.set(key,cv);return cv
+}
+function render(canvas,img,d){
+ const g=canvas.getContext('2d',{willReadFrequently:true});
+ const w=canvas.width;g.save();g.scale(w/1000,w/1000);
+ g.fillStyle=d.backgroundHex;g.fillRect(0,0,1000,1000);
+ const src=analyse(img),[x,y,bw,bh]=d.effect.artBox;
+ let {l,t,r,b,mean}=src,scale=Math.min(bw/(r-l+1),bh/(b-t+1))*d.scale;
+ let dx=Math.min(bw*.5-(r-l)*scale*.5,19),dy=Math.min(bh*.5-(b-t)*scale*.5,12);
+ const cx=(l+r)/2,cy=(t+b)/2;
+ const shift=(v,u)=>Math.max(-Math.max(0,u),Math.min(v,Math.max(0,u)));
+ const left=x+bw/2-cx*scale+shift(.45*(cx-mean[0])*scale,dx),top=y+bh/2-cy*scale+shift(.45*(cy-mean[1])*scale,dy);
+ g.imageSmoothingQuality='high';
+ g.save();g.beginPath();g.rect(0,80,1000,bh+31);g.clip();
+ g.drawImage(printed(src,d),left,top,src.w*scale,src.h*scale);g.restore();
+ letterpress(g,d);
+ if(d.effect.grain.amplitude)grain(g,d);
+ g.restore();
+ return {left,top,scale,sourceWidth:src.w,sourceHeight:src.h}
+}
+return {sets,genres,describe,render,analyse,modes,size}
+})();</script>
+<script>(function(){
+const {PI,sin,cos,pow,sqrt,abs,hypot,min,max,floor,exp}=Math, tau=2*PI;
+const inks=[
+ ['Vermilion','#ff6039','#411917','#ffb8a6'],
+ ['Iris','#ad91f7','#241151','#f2e8ff'],
+ ['Marigold','#f8ca45','#113c32','#f56b36'],
+ ['Glacier','#9dd2e8','#192354','#f5ffd7'],
+ ['Peony','#f394ba','#5c142f','#ffe0ac'],
+ ['Chartreuse','#d6e861','#143e33','#fd8648'],
+ ['Pine','#154937','#ddf080','#fe9b69'],
+ ['Ultramarine','#3534a2','#f6e8c2','#f8969d'],
+ ['Carbon','#272429','#ffd4ad','#ff6b45'],
+ ['Clay','#ffab83','#612137','#f7e894'],
+ ['Lagoon','#78d8c6','#163542','#f9ff9d'],
+ ['Orchid','#662056','#fac0e4','#fb862e']
+];
+const genres=[{"genre":"Disco & Funky House","short":"Disco","colour":0},{"genre":"Trance & High Energy Rave","short":"Trance","colour":1},{"genre":"Chill & Organic Electronica","short":"Chill","colour":3},{"genre":"Classic House & Garage","short":"Classic house","colour":2},{"genre":"Melodic House & Techno","short":"Melodic","colour":7},{"genre":"Breaks & Experimental","short":"Breaks","colour":5},{"genre":"Pop Edits & Party Remixes","short":"Pop","colour":4},{"genre":"Hard & Driving Techno","short":"Techno","colour":8},{"genre":"Minimal & Deep House","short":"Minimal","colour":6}];
+
+
+function rng(seed){
+ let x=seed>>>0;
+ return function(){
+  x=(x+0x6d2b79f5)>>>0;
+  let z=Math.imul(x^x>>>15,x|1);
+  z^=z+Math.imul(z^z>>>7,z|61);
+  return ((z^z>>>14)>>>0)/4294967296
+ }
+}
+function hashId(id){
+ let h=2166136261;
+ for(const c of id)h=Math.imul(h^c.charCodeAt(0),16777619);
+ return h>>>0
+}
+
+const spot=['#ffed97','#ff6838','#fffaaf','#ff5231','#fb4339','#fffaab','#fff2c2','#ff5737','#fff5dc','#fffba5','#ff5a37','#fdf39d'];
+const families=['Bloom','Orbit','Tide','Pulse','Mirage','Halo','Eclipse','Drift','Nocturne',"Gravity","Orrery","Moonrise","Spiral","Comet","Corona","Phases","Pulsar","Gateway"];
+function params(f,seed){
+ const n=rng(seed),v=(a,b)=>a+(b-a)*n(),pick=(...a)=>a[floor(n()*a.length)],sg=pick(-1,1);
+ const base={angle:v(-.8,.8),phase:v(0,tau),hand:sg};
+ if(f===9)return {...base,core:v(132,177),tilt:v(.105,.235),width:v(345,418),angle:v(-.58,-.16),warp:v(.87,1.22),knots:pick(3,5,7),flare:v(.25,.68)};
+ if(f===10)return {...base,world:v(113,153),incline:v(.43,.64),offset:v(-.54,.34),angle:v(-.72,-.12),cycles:pick(3,4,5),bands:pick(8,13,16,19)};
+ if(f===11)return {...base,radius:v(122,194),shift:v(-92,92),rise:v(-126,-51),bands:pick(13,17,26,34),angle:v(-.69,.55),craters:pick(34,40,58),horizon:v(48,103)};
+ if(f===12)return {...base,arms:pick(2,2,3,4),spin:v(4.5,7.8),tilt:v(.54,.91),angle:v(-.83,-.27),spread:v(.17,.33),clumps:pick(7,11,13,15)};
+ if(f===13)return {...base,head:v(49,83),bend:v(.65,1.14),rays:pick(7,8,11,12),planet:v(176,216),angle:v(-.33,.16),moon:v(24,56),flow:v(.73,1.32)};
+ if(f===14)return {...base,radius:v(112,154),lobes:pick(5,6,7,9,10),twist:v(.07,.38),spikes:pick(55,72,86,109),gap:v(.035,.145),angle:v(-2.75,-.26)};
+ if(f===15)return {...base,radius:v(88,99),tilt:v(-.41,.4),craters:pick(32,38,53,64),shift:v(-.23,.23),slope:pick(-1,1),rotation:pick(0,1,2),angle:v(-1.6,-.4)};
+ if(f===16)return {...base,loops:pick(9,12,15,17),stretch:v(.78,1.04),beam:v(19,46),angle:v(-.72,-.31),radius:v(82,121),skew:v(.11,.35)};
+ if(f===17)return {...base,width:v(234,296),arches:pick(4,6,8,10),sun:v(72,122),offset:v(-.27,.26),angle:v(-.68,-.25),steps:pick(11,14,18,22),level:v(40,103)};
+ if(f===0){
+  // Original Folamour proof retained as the reference print.
+  if(seed===369)return {...base,petals:32,layers:4,bend:.7156620506127365,width:1.0923920890502632,profile:.33,fold:.4706666309386492,lobes:3,heart:.15369191523175685,depth:.102,turn:.24,referenceInk:true};
+  const petals=pick(14,16,18,20,22,24,26,28,30,32),layers=pick(3,4,4);
+  return {...base,petals,layers,bend:sg*v(.41,.96),width:v(1.02,1.17),profile:v(.28,.58),fold:v(.42,.69),lobes:pick(0,0,3,4,5,6),heart:v(.135,.177),depth:v(.045,.109),turn:v(.08,.38)}
+ }
+ if(f===1)return {...base,knot:pick(0,1,1,2,3,4,5),tilt:v(.22,1.13),turn:v(0,tau),amp:v(.33,.57),twist:pick(1,2,3,4),radius:v(.29,.50),bands:pick(36,48,64,78,96,124),ridges:pick(6,9,12,16,24),mode:pick(0,1,2,3)};
+ if(f===2)return {...base,angle:v(-.29,.29),layers:pick(8,11,14,18,23),swell:v(.13,.4),freq:v(.65,1.65),shift:sg*v(.24,.86),height:v(-.49,-.13),sun:v(.31,.59),sunX:v(-.47,.47),mode:pick(0,1,2),stripe:pick(0,1,2),ellipse:v(1,1.21)};
+ if(f===3)return {...base,discs:pick(7,9,11,13),tilt:v(.145,.245),sway:v(0,81),angle:v(-.82,.82),waist:v(-.16,.22),grooves:pick(3,5,7,10),curve:v(.51,.89),rise:v(.84,1.10),accent:pick(-2,-1,0,1,2)};
+ if(f===4)return {...base,columns:pick(9,11,13,15,17),horizon:v(-.21,.04),drift:v(-.42,.42),swell:v(.18,.34),freq:v(.68,1.29),sun:v(.224,.39),sky:pick(0,1,2),depth:v(.84,1.26),width:v(.89,1.09)};
+ if(f===5)return {...base,rings:pick(3,4,5,6),tilt:v(.177,.421),angle:v(-.73,-.16),planet:v(.46,.656),gap:v(.035,.111),bands:pick(11,14,18,22,25),light:v(-.98,.67),satellites:pick(1,2,3),shadow:v(.35,.68)};
+ if(f===6)return {...base,angle:pick(0,PI/2,PI/4,-PI/4,v(-.7,.7)),count:pick(12,18,26,34,48),offset:v(90,202),size:v(170,259),warp:v(-.53,.53),mode:pick(0,1,2)};
+ if(f===8)return {...base,peaks:pick(2,3,4,5),height:v(-.51,-.14),x:v(-.35,.35),r:v(.34,.62),beams:pick(1,2,4,7,9),shimmer:v(.55,1.38),style:pick(0,1,2),terrain:pick(6,7,8),layers:pick(3,4,5,6)};
+ return {...base,angle:v(-.38,.38),rows:pick(11,14,19,24,29,38),freq:v(.58,1.4),amp:v(72,152),shift:v(1.7,5.9),harm:v(.09,.54),mode:pick(0,1,2)}
+}
+function revise(d,family=d.family,seed=d.seed){
+ const [palette,backgroundHex,inkHex,accentHex]=inks[d.colour],spotHex=spot[d.colour];
+ seed=seed>>>0;
+ const effect={version:'TGA-5.0',formula:families[family],seed,parameters:params(family,seed),grain:{type:'two-scale screenprint',amplitude:31,seed:(seed^71234)>>>0,layer:'entire print'},width:1200,height:1200,format:'image/webp',quality:.91};
+ return {...d,family,seed,backgroundHex,inkHex,accentHex,spotHex,palette,effect}
+}
+const clamp=t=>max(0,min(1,t));
+const rgb=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
+function mix(a,b,x){
+ let A=rgb(a),B=rgb(b);
+ return '#'+A.map((v,i)=>Math.round(v+(B[i]-v)*clamp(x)).toString(16).padStart(2,'0')).join('')
+}
+function fit(g,arr,width=862,height=622,margin=0){
+ let l=Infinity,r=-Infinity,t=l,b=r;
+ for(let pt of arr){l=min(l,pt[0]);r=max(r,pt[0]);t=min(t,pt[1]);b=max(b,pt[1])}
+ const sc=min(width/(r-l+margin*2),height/(b-t+margin*2));
+ g.scale(sc,sc);g.translate(-(l+r)*.5,-(b+t)*.5)
+}
+function design(g,d){
+ const p=d.effect.parameters,P=d.backgroundHex,I=d.inkHex,A=d.accentHex,S=d.spotHex,rev=[6,7,8,11].includes(d.colour),
+ D=rev?P:I,L=rev?I:(d.colour===1||d.colour===3?A:S),M=rev?A:P,H=rev?S:A;
+ const dot=(x,y,r,c)=>{g.beginPath();g.arc(x,y,r,0,tau);if(c){g.fillStyle=c;g.fill()}};
+ const stops=(grad,colors)=>{colors.forEach((v,j)=>grad.addColorStop(Array.isArray(v)?v[0]:j/(colors.length-1),Array.isArray(v)?v[1]:v));return grad};
+ const ramp=(x,y,u,v,...cs)=>stops(g.createLinearGradient(x,y,u,v),cs);
+ const rad=(x,y,r,...cs)=>stops(g.createRadialGradient(x,y,0,x,y,r),cs);
+ function ball(x,y,r,c1=L,c2=M,c3=D){
+  dot(x,y,r,rad(x-r*.5,y-r*.61,r*1.72,c1,[.39,c2],[.86,c3],mix(c2,c3,.71)))
+ }
+ const trace=(n,fn)=>{g.beginPath();for(let i=0;i<=n;i++){let a=fn(i/n);g.lineTo(a[0],a[1])}};
+ const stroke=(c,w)=>{g.strokeStyle=c;g.lineWidth=w;g.stroke()};
+ const fill=c=>{g.fillStyle=c;g.fill()};
+ const rot=(x,y,a)=>[x*cos(a)-y*sin(a),x*sin(a)+y*cos(a)];
+ const pol=(r,t)=>[r*cos(t),r*sin(t)];
+ g.save();g.translate(500,d.artist.length>=18?384:401);if(d.artist.length>=18)g.scale(.9,.9);
+ g.scale(p.hand,1);
+
+ if(d.family>=9){
+ const rnd=rng(d.seed^0x984fab),range=(a,b)=>a+(b-a)*rnd();
+ const K=rev?mix(P,'#060514',.82):mix(I,'#090819',.33);
+ const F=rev?A:(d.colour===1||d.colour===3?S:d.colour===0?P:A);
+ const B=rev?mix(S,I,.4):d.colour===4?A:d.colour===0?S:L;
+ const W=mix('#fff9dc',B,.26),V=rev?I:P,T=rev?A:mix(P,I,.3),outline=rev?I:K;
+ const line=(x,y,a,b,c,w)=>{g.beginPath();g.moveTo(x,y);g.lineTo(a,b);stroke(c,w)};
+ const el=(x,y,r,s,a,c)=>{g.beginPath();g.ellipse(x,y,r,s,a,0,tau);if(c)fill(c)};
+ const glint=(x,y,r,col=W,a=0)=>{
+  g.save();g.translate(x,y);g.rotate(a);
+  dot(0,0,r,rad(0,0,r,col+'b0',col+'00'));
+  g.beginPath();g.moveTo(0,-r);
+  for(let i=0;i<4;i++){g.quadraticCurveTo(0,0,r,0);g.rotate(PI/2)}
+  fill(col);g.restore()
+ };
+ const speck=(x,y,r,c)=>{g.fillStyle=c;g.fillRect(x-r*.5,y-r*.5,r,r)};
+ function stars(cx,cy,w,h,n,col,large=0){
+  for(let j=0;j<n;j++){
+   let t=range(0,tau),r=sqrt(rnd()),x=cx+r*w*cos(t),y=cy+r*h*sin(t);
+   if(j<large)glint(x,y,range(6,20),col);else speck(x,y,range(1,3.8),col)
+  }
+ }
+ function orb(x,y,r,light=B,mid=F,dark=K,tilt=-2.2,bands=0){
+  g.save();g.translate(x,y);
+  let u=r*cos(tilt)*.79,v=r*sin(tilt)*.79;
+  dot(0,0,r,rad(u,v,r*1.83,light,[.31,mid],[.73,dark],[.94,dark],mix(dark,mid,.39)));
+  g.clip();
+  if(bands)for(let i=0;i<bands;i++){
+   let k=(i+.52)/bands,y0=r*(2*k-1),t=rnd();
+   g.globalAlpha=range(.22,.62);
+   trace(100,q=>[(2*q-1)*r,y0+.135*r*sin(PI*k)*sin(PI*q)+r*.012*sin(27*q+t*tau)]);
+   stroke([W,dark,mid,dark,light][i%5],r/bands*range(.28,1.72))
+  }
+  g.restore();dot(x,y,r);stroke(ramp(x-r,y-r,x+r,y+r,light,mid,outline),max(1.3,r*.012))
+ }
+ const pitch=(r,t,q,tilt)=>rot(cos(t)*r,sin(t)*r*q,tilt);
+ function ring(x,y,r,h,tilt,front,col,w){
+  g.beginPath();g.ellipse(x,y,r,h,tilt,front?0:PI,front?PI:tau);stroke(col,w)
+ }
+ function crater(x,y,w,h,c,light){
+  el(x,y,w,h,0,ramp(x,y-h,x,y+h,c,light));
+  el(x,y-h*.26,w*.9,h*.88,0,ramp(x,y-h*.9,x,y+h,c,mix(c,light,.35)))
+ }
+
+ if(d.family===9){
+  const r=p.core,a=p.width,b=p.tilt;
+  const ext=[];
+  for(let i=0;i<=120;i++){
+   let u=i/60-1,bulge=r*1.44*exp(-pow(abs(a*u)/(r*1.22),2.65))*p.warp;
+   ext.push(rot(a*u,-(bulge+sqrt(max(0,1-u*u))*b*a*.92)*.9,p.angle),rot(a*u,(bulge*1.18/1.44+sqrt(max(0,1-u*u))*b*a*.92)*.9,p.angle));
+   ext.push(pol(r*1.25,u*PI))
+  }
+  g.scale(min(1,295/max(...ext.map(t=>abs(t[1])))),min(1,295/max(...ext.map(t=>abs(t[1])))));
+  g.rotate(p.angle);
+  const x=p.flare*r;
+  const glow=rev?F:mix(P,B,.54);
+  dot(0,0,r*1.61,rad(0,0,r*1.61,K,[.56,K],[.78,K+'a3'],outline+'00'));
+  dot(0,0,r*1.23,K);
+  for(let n=0;n<2;n++){
+   const sign=n?1:-1;
+   let pt=(u,k)=>{
+    let w=a*(.59+.41*k),X=w*u,arch=sqrt(max(0,1-u*u));
+    let bulge=r*(.86+k*(n?.32:.58))*exp(-pow(abs(X)/(r*(.94+.28*k)),2.65));
+    return [X,sign*(bulge*p.warp+arch*b*w*(.38+.54*k))*.9]
+   };
+   for(let j=112;j>=0;j--){
+    let k=j/112,t=rnd();
+    let hot=mix(F,B,pow(1-k,2)),base=mix(outline,hot,(.16+.84*pow(1-k,.66))*(.48+.52*t));
+    if(j%21===0||j===2)base=mix(B,W,.7);
+    trace(220,u=>pt(2*u-1,k));stroke(ramp(-a,0,a,0,outline+'00',[.22,base],[.6,mix(base,K,.54)],base,outline+'00'),j%21===0?2.3:3.1)
+   }
+  }
+  dot(0,0,r*.91,rad(0,0,r*.92,K,K,mix(K,outline,.13),K,F));
+  dot(0,0,r*.91);stroke(B,3.8);
+  const band=(u,k)=>[u*a,(.44+k)*a*b*sqrt(1-u*u)*.74+14*cos(PI*u)*k];
+  trace(320,t=>t<.5?band(4*t-1,-1):band(3-4*t,1));
+  fill(ramp(-a,0,a,0,outline,K,F,K,outline));
+  for(let j=0;j<p.knots;j++){
+   trace(171,u=>band(2*u-1,-1.01-j*.12));stroke(j%2?outline:W,1.9)
+  }
+  for(let i=0;i<66;i++){
+   let k=i/32.5-1,q=abs(k),flash=i%12===0;
+   let c=flash?W:mix(K,F,(1-q)*range(.48,1.35));
+   trace(176,t=>band(2*t-1,k));stroke(ramp(-a,0,a,0,outline+'00',[.14,c],[.33,mix(W,c,q)],[.58,c],[.86,flash?B:K],outline+'00'),flash?2.9:3.3)
+  }
+  for(let j=0;j<620;j++){
+   let u=range(-1,1),k=range(-1.45,1.45),pt=band(u,k);
+   speck(...pt,range(.8,2.7),rnd()<.6?B:outline)
+  }
+  glint(-x-r*.6,5,39,W,-p.angle);
+  glint(r*1.41,-r*.66,19,outline,-p.angle);
+  glint(-r*1.24,r*.92,14,outline,-p.angle)
+ }else if(d.family===10){
+  const a=p.angle;
+  const rings=Array.from({length:p.cycles},(_,j)=>{
+   let k=(j+1)/p.cycles,r=149+k*209;
+   return [r,p.incline-.14*cos(k*4+p.phase),a+p.offset*(1-k)]
+  });
+  const bounds=[];
+  for(let [r,q,b] of rings)for(let i=0;i<100;i++)bounds.push(pitch(r,i/100*tau,q,b));
+  fit(g,bounds,827,579,28);
+  const all=front=>rings.forEach(([r,q,b],i)=>{
+    ring(0,0,r,r*q,b,front,outline,i%2?3.5:5.25);
+    if(i===1||i===p.cycles-1)ring(0,0,r-9,(r-9)*q,b,front,outline,1.6)
+  });
+  all(false);
+  g.save();g.rotate(a-.18);orb(0,0,p.world,B,F,K,-1.99,p.bands);g.restore();
+  all(true);
+  for(let i=0;i<5;i++){
+   let [r,q,b]=rings[[0,p.cycles-1,1,p.cycles-1,p.cycles-2][i]];
+   const t=[.42,2.01,3.36,5.55,4.45][i]+sin(p.phase+2*i)*.23;
+   let [x,y]=pitch(r,t,q,b);
+   orb(x,y,[38,44,55,31,20][i],i%2?W:B,i===2?T:F,K,-2.16,i===2?6:0)
+  }
+  for(let j=0;j<3;j++){
+   let [x,y]=pitch(299,j*2.15+.68,.83,a);
+   glint(x,y,[25,15,12][j],outline)
+  }
+ }else if(d.family===11){
+  const R=307,Y=p.horizon;
+  dot(0,0,R,ramp(0,-R,0,R,K,K,mix(K,F,.74),F,B));g.clip();
+  stars(0,0,R,R,430,W,8);
+  g.save();g.translate(p.shift,p.rise);g.rotate(p.angle);
+  const r=p.radius;
+  orb(0,0,r,B,F,K,-2.01,p.bands);
+  dot(-.41*r,-.51*r,r*.156,mix(K,F,.21));
+  orb(-.47*r,-.54*r,r*.137,W,B,K,-2.18);
+  g.restore();
+  const far= -Math.sign(p.shift||1)*193;
+  orb(far,-110,35,W,T,K,-2.5);
+  const shape=x=>Y+74*pow(x/R,2);
+  g.beginPath();g.arc(0,725+Y,725,0,tau);
+  fill(ramp(0,Y,0,320,B,[.24,mix(B,F,.74)],[.71,mix(F,K,.58)],K));stroke(W,4.5);g.clip();
+  for(let i=0;i<2800;i++){
+   let x=range(-R,R),y=range(Y,310);
+   speck(x,y,range(.6,3.3),rnd()<.6?K+'6b':B+'72')
+  }
+  let cr=[];
+  for(let i=0;i<p.craters;i++){
+   let x=range(-280,280),y=range(shape(x),318),s=range(3,25)*(.55+(y-Y)*.004);
+   cr.push([x,y,s,s*(.13+.002*(y-Y))])
+  }
+  cr.push([-64,212,90,33],[157,159,61,15]);
+  cr.sort((a,b)=>a[1]-b[1]).forEach(([x,y,w,h])=>crater(x,y,w,h,K,B));
+  for(let j=0;j<3;j++){
+   let fn=t=>[t*R,233+49*j+33*sin(t*5+p.phase+j)-41*abs(t)+range(-5,5)];
+   trace(160,t=>fn(t*2-1));g.lineTo(R,340);g.lineTo(-R,340);fill(ramp(-R,0,R,0,K,mix(F,K,.74),K));stroke(mix(B,K,.52),2.1)
+  }
+ }
+ else if(d.family===12){
+  const n=p.arms,s=p.spin,b=p.tilt;
+  const R=min(392,291/hypot(sin(p.angle),b*cos(p.angle)));
+  g.rotate(p.angle);g.scale(R/350,R*b/350);
+  dot(0,0,363,rad(0,0,363,F,[.23,K],[.61,mix(K,P,.28)],[.88,mix(K,P,.35)+'73'],P+'00'));
+  const space=rev?F:K;
+  const path=(t,i)=>p.phase+tau*(i/n)-s*pow(t,.73);
+  for(let i=0;i<n;i++)for(let j=0;j<21;j++){
+   let start=range(.08,.38),last=range(.48,1),offset=range(-.28,.25),k=range(3,8);
+   trace(172,u=>{const t=start+(last-start)*u;return pol(t*342,path(t,i)+offset+.043*cos(k*t*5))});
+   stroke((j%3===0?B:space)+'40',range(1.2,4.7))
+  }
+  let colors=[K,space,space,F,B,W,W],cloud=Array.from({length:p.clumps*n},()=>range(-.18,.18));
+  for(let j=0;j<29000;j++){
+   let t=pow(rnd(),.8),i=j%n,k=t*p.clumps,u=floor(k);
+   let bump=cloud[i*p.clumps+u];
+   let da=(rnd()+rnd()+rnd()-1.5)*1.45*p.spread*(.51+1.34*pow(1-t,2)+(j%4===0?1.86:0));
+   let rad=337*t+range(-9,9),a=path(t,i)+bump*(sin(k*PI)**2)+da;
+   let [x,y]=pol(rad,a),z=exp(-abs(da)*6)*(.62+.38*cos(k*tau))*(1-pow(t,4));
+   let c=colors[min(6,floor(1.63*rnd()+z*6))];
+   speck(x,y,(1+3.3*rnd()**2)*(.61+z),c)
+  }
+  stars(0,0,309,293,310,W,9);for(let i=0;i<n*11;i++){
+   let t=range(.16,.92),[x,y]=pol(t*330,path(t,i)+range(-.15,.15));
+   glint(x,y,range(5,16),W,-p.angle)
+  }
+  dot(0,0,117,rad(0,0,117,W,[.18,B],[.47,F+'b3'],F+'00'));
+  glint(0,0,76,W,-p.angle);
+ }else if(d.family===13){
+  const r=p.planet,x=-56,y=40;
+  const peak=abs(sin(p.angle)*291-252*cos(p.angle));
+  g.translate(0,min(36,max(0,peak-269)));g.rotate(p.angle);
+  g.save();g.translate(x,y);g.rotate(-.43);
+  orb(0,0,r,B,F,K,-1.66,18);
+  dot(0,0,r);g.clip();
+  dot(-.35*r,.03*r,r*.87,rad(0,0,r,K,K+'88',K+'00'));
+  stars(0,0,r,r,127,W,4);g.restore();
+  const curve=(u,v)=>{
+   const w=pow(1-u,1.52),xx=-244+u*535;
+   return [xx+v*(15+6*w),147-380*u+134*p.bend*sin(PI*u)+v*(p.head*.61+14*w)*min(1,.03+5*u)+12*sin(PI*u*p.flow)]
+  };
+  const path=(s,l,r,offset=0)=>{
+   trace(194,t=>{let u=t<=.5?t*2:2-2*t,v=(t<=.5?l:r)*pow(1-u,.38)+offset;return curve(s*u,v)})
+  };
+  let nn=p.rays;
+  path(1,-1.11,1.11);fill(K);
+  for(let i=0;i<nn;i++){
+   let v0=-1.05+2.10*i/nn,v1=v0+1.57/nn;
+   path(range(.76,1.01),v0,v1);
+   fill(ramp(-220,120,255,-218,[0,i%3?F:W],[.49,i%2?P:B],[1,i%3?K:mix(K,P,.41)]))
+  }
+  for(let j=0;j<5;j++){
+   let q=j%2?-1:1;
+   let v=q*(1.15+j*.077);
+   trace(145,t=>curve(t*(.87+.02*j),v*pow(1-t,.56)));
+   stroke(j%2?K:B,3.8+j%3)
+  }
+  const [hx,hy]=curve(0,0);
+  dot(hx,hy,p.head*1.41,rad(hx,hy,p.head*1.41,W,F,K+'00'));orb(hx,hy,p.head,W,F,K,-1.89);
+  glint(hx,hy,p.head*.96,W,-p.angle);
+  orb(188,108,p.moon,W,F,K,-2.61);
+  for(let [a,b,r] of [[-255,-144,23],[228,12,16],[42,-186,11],[92,195,22]])glint(a,b,r,outline,-p.angle)
+ }else if(d.family===14){
+  const r=p.radius,n=p.lobes,hot=rev?F:mix(P,B,.38),cold=rev?B:K;
+  dot(0,0,305,rad(0,0,305,K,[.47,hot],[.65,rev?hot+'ba':K+'cc'],[.89,rev?hot+'27':K+'4d'],hot+'00'));
+  const edge=a=>.57+.18*sin(n*a+p.phase)+.14*sin(3*a+1.7)+.09*cos(2*n*a);
+  for(let j=0;j<2050;j++){
+   let a=tau*rnd(),h=(308-r)*(.18+.82*edge(a)*pow(rnd(),.54)),b=a+range(-.05,.05);
+   const c=j%5===0?cold:j%3===0?B:hot;
+   const hit=pol(r+h,b+p.twist);
+   trace(10,t=>pol(r*.92+t*(h+r*.08),a+(b-a)*t+p.twist*t*t+.029*sin(PI*t*2)));
+   stroke(ramp(...pol(r,a),...hit,B,[.38,c],c+'00'),range(.6,4.4))
+  }
+  for(let i=0;i<p.spikes;i++){
+   let a=tau*i/p.spikes,h=range(35,140),end=pol(r+h,a+.08);
+   line(...pol(r,a),...end,ramp(...pol(r,a),...end,W,cold+'00'),i%5===0?4:1.75)
+  }
+  const sunR=r*(1+p.gap);
+  dot(0,0,sunR,W);
+  dot(...pol(r*p.gap,-p.angle),r,rad(0,0,r,K,K,K,mix(K,F,.21)));
+  const [x,y]=pol(sunR,p.angle);
+  dot(x,y,69,rad(x,y,69,W,B+'98',F+'00'));glint(x,y,78,W);dot(x,y,12,W);
+  dot(0,0,sunR*1.16);stroke(W+'a4',1.8);
+  for(let i=0;i<1200;i++){
+   let a=rnd()*tau,s=range(sunR+11,300);
+   speck(...pol(s,a),range(.6,3.5),rnd()<.7?cold:W)
+  }
+ }
+ else if(d.family===15){
+  const r=p.radius;
+  const order=[0,1,2,7,8,3,6,5,4];
+  for(let j=0;j<9;j++){
+   let x=(j%3-1)*214,y=(floor(j/3)-1)*211;
+   let a=tau*(order[j]/8+p.rotation*.125)*p.slope+p.shift;
+   if(j===4)a=0;
+   g.save();g.translate(x,y);g.rotate(p.tilt);
+   dot(0,0,r,K);
+   if(j===4){
+    dot(0,0,r,rad(-r*.37,-r*.45,1.58*r,W,F,K));
+    glint(0,0,r*.78,B,p.angle);
+    dot(0,0,r*.28,W)
+   }else{
+    dot(0,0,r);g.save();g.clip();
+    const l=rev?B:mix(W,F,.23);
+    dot(0,0,r,rad(-r*.17,-r*.39,r*1.63,W,l,F));
+    g.globalAlpha=.7;
+    for(let i=0;i<p.craters;i++){
+     let u=rnd()*tau,m=r*sqrt(rnd()),h=range(.02,.18)*r;
+     g.save();g.translate(...pol(m,u));g.rotate(u+PI/2);crater(0,0,h,h*(1-.63*m/r),mix(K,F,.52),B);g.restore()
+    }
+    g.globalAlpha=1;
+    g.scale(sin(a)<0?-1:1,1);
+    trace(150,t=>{let b=t*PI*2;return [sin(b)*r*(b>PI?1:cos(a)),cos(b)*r]});
+    fill(rad(0,0,r,K,K,mix(K,T,.24)));g.restore();
+   }
+   dot(0,0,r);stroke(outline,2.4);g.restore()
+  }
+ }else if(d.family===16){
+  const a=p.angle;
+  const coords=(t,k,sgn)=>{
+   let r=75+269*k;
+   return [sgn*r*pow(sin(t),3),-p.stretch*r*sin(t)*cos(t)*(1+.36*sin(t))-sgn*p.skew*r*sin(t)**3]
+  };
+  const bounds=[];
+  for(let z of [-1,1])for(let i=0;i<100;i++)bounds.push(rot(...coords(i*PI/100,1,z),a));
+  bounds.push(rot(-p.beam,-325,a),rot(p.beam,325,a));
+  fit(g,bounds,824,603,8);g.rotate(a);
+  for(let sgn of [-1,1]){
+   for(let j=p.loops;j>0;j--){
+    let k=j/p.loops;
+    trace(185,t=>coords(t*PI,k,sgn));g.closePath();
+    if(j===p.loops)fill(ramp(-323,0,323,0,K,T,K));
+    stroke(rev?mix(B,F,k):mix(B,P,k*.5),j%3===0?6.7:3.7)
+   }
+   const r=p.beam;
+   const beam=(w,c)=>{
+    g.beginPath();g.moveTo(-w*.1,0);g.lineTo(-w,sgn*320);g.lineTo(0,sgn*303);g.lineTo(w,sgn*320);g.lineTo(w*.1,0);fill(c)
+   };
+   beam(r*1.7,ramp(0,0,0,sgn*320,W,K,K+'00'));beam(r,ramp(0,0,0,sgn*320,F,B,B+'00'));
+   line(0,0,0,sgn*324,outline,3);
+   for(let i=0;i<200;i++){let h=range(140,310);speck((rnd()-.5)*h*.42,sgn*h,rnd()*3,outline)}
+   glint(0,sgn*274,25,outline,-a)
+  }
+  g.save();g.rotate(.15);orb(0,0,p.radius,W,F,K,-1.92,12);g.restore();
+  for(let j=0;j<3;j++){
+   let t=p.radius*(1.17+.19*j);
+   for(let f of [true,false])ring(0,0,t,.22*t,.08,f,f?B:outline,4.2)
+  }
+ }else if(d.family===17){
+  const w=p.width,h=p.level;
+  function arch(x,b){
+   g.beginPath();g.arc(0,b,x,PI,tau);g.lineTo(x,308);g.lineTo(-x,308);g.closePath()
+  }
+  arch(w,w-308);fill(K);g.clip();
+  const centre=w-308;
+  for(let i=0;i<p.arches;i++){
+   let t=i/p.arches,r=w*(1-.36*t);
+   arch(r,centre);fill(ramp(0,-309,0,h+135,K,[.24,i%2?F:B],[.61,i%2?K:T],K));
+   stroke(rev?I:K,4)
+  }
+  const inner=w*.64;
+  g.save();arch(inner,centre);
+  fill(ramp(0,-275,0,h+61,K,K,mix(K,F,.47),B));g.clip();stars(0,-48,300,256,420,W,6);
+  g.save();g.translate(p.offset*inner,centre-12);g.rotate(p.angle);
+  const r=p.sun;
+  const rings=front=>{
+   for(let j=0;j<7;j++){
+    const a=r*(1.19+.108*j);
+    ring(0,0,a,a*.26,0,front,j%2?F:B,j%2?3.5:5.7)
+   }
+  };
+  rings(false);orb(0,0,r,W,F,K,-2.14,10);rings(true);g.restore();g.restore();
+  g.fillStyle=ramp(0,h,0,310,F,T,K);g.fillRect(-w,h,2*w,320-h);
+  for(let i=0;i<=p.steps;i++){
+   let y=h+pow(i/p.steps,1.8)*(311-h);
+   line(-w,y,w,y,K,2.7)
+  }
+  for(let j=-12;j<=12;j++)line(0,h-4,j*96,310,K,2.7);
+  for(let j=0;j<p.steps;j++){
+   let k=j/p.steps,y=h+(310-h)*k*k,hh=(310-h)*(2*j+1)/(p.steps*p.steps);
+   let a=inner*(.19+.74*k*k);
+   g.fillStyle=K;g.fillRect(-a,y,a*2,hh+1.5);
+   g.fillStyle=ramp(-a,y,a,y,F,W,F);g.fillRect(-a,y,a*2,hh*.42)
+  }
+  line(-w,h,w,h,W,2.8)
+ }
+
+ }else
+ if(d.family===0){
+  const n=p.petals;
+  g.rotate(p.angle);
+  for(let j=0;j<p.layers;j++){
+   const k=j/(p.layers-1),N=max(6,Math.round(n*(1-.39*k))),R=317*pow(p.heart*1.65,k),W=PI/N*p.width;
+   const C=rev?[I,mix(P,'#160d27',.53),A,S]:[I,(d.colour===1||d.colour===3?A:S),I,A];
+   const ground=C[j],bend=p.bend;
+   const length=i=>R*(1-(p.lobes?p.depth*(1-cos(p.lobes*tau*i/N+p.phase)):0));
+   const petal=(i,u,s=0)=>{
+    let a=tau*i/N+j*p.turn+bend*pow(u,1.42);
+    let r=length(i)*(.13+.87*u);
+    return pol(r,a+W*s*pow(max(0,sin(PI*u)),p.profile)*1.12*pow(1.7-u,.27))
+   };
+   dot(0,0,.47*R,ground);
+   for(let i=0;i<N;i++){
+    const a=petal(i,.15),b=petal(i,1),c=petal(i,.65,-1),e=petal(i,.65,1);
+    trace(120,u=>u<.5?petal(i,2*u,-1):petal(i,2-2*u,1));
+    const light=rev?A:(d.colour===3||d.colour===1?S:A);
+    const edge=p.referenceInk?(j?I:A):j?C[j-1]:light;
+    fill(ramp(...c,...e,ground,mix(ground,P,.16),mix(ground,edge,p.fold)))
+   }
+  }
+  const r=317*p.heart;
+  dot(0,0,r*1.18,I);if(p.referenceInk)dot(0,0,r,S);
+  ball(0,0,r,L,M,D);
+ }else if(d.family===2){
+  const R=311, X=R*p.ellipse;
+  g.rotate(p.angle);
+  g.beginPath();g.ellipse(0,0,X,R,0,0,tau);g.clip();
+  g.fillStyle=ramp(0,-R,0,R*.4,D,M,p.mode===2?P:L);g.fillRect(-X,-R,2*X,2*R);
+  let sx=X*p.sunX,sy=R*p.height,rr=R*p.sun;
+  const sun=rev?A:(d.colour===3||d.colour===1?S:L);
+  dot(sx,sy,rr,ramp(sx,sy-rr,sx,sy+rr,p.mode===1?L:sun,sun,p.mode===0?M:D));
+  if(p.stripe===2){
+   g.save();dot(sx,sy,rr);g.clip();
+   for(let j=0;j<13;j++){const h=rr/13;g.fillStyle=D;g.fillRect(sx-rr,sy+j*h,rr*2,h*(.05+j*.07))}
+   g.restore()
+  }
+  for(let i=0;i<=p.layers;i++){
+   let k=i/p.layers,y=R*(-.22+k*1.41),pitch=R*1.41/p.layers;
+   const w=x=>y+R*(p.swell*sin(x*p.freq*PI+p.phase-p.shift*k*5)*(.57+.43*cos(k*4))+.085*sin(x*PI*(p.freq*1.8)+p.phase+k*4)+x*.19*cos(p.phase+5*k));
+   const band=(x,z)=>[x*X,w(x)+z*pitch];
+   const top=rev?mix(D,'#130f29',.32+k*.53):p.mode===1?mix(I,P,k*.54):mix(D,M,k*.41);
+   const light=rev?mix(L,A,.11+k*.61):p.mode===1?mix(A,S,k):mix(L,M,k*.84);
+   const color=t=>mix(light,top,1-pow(1-t,4));
+   trace(220,t=>band(t*2-1,0));g.lineTo(X,R*2);g.lineTo(-X,R*2);fill(top);
+   for(let m=0;m<18;m++){
+    const z=m/18;
+    trace(130,t=>band(2*t-1,z+.02));stroke(color(z),pitch/18+1.25)
+   }
+   trace(220,t=>band(t*2-1,0));stroke(p.mode===2&&i%4===0?sun:light,3.8);
+   if(p.stripe===1){
+    const x0=sx/X+.07*sin(i*3.4),h=.06+.22*abs(sin(i*12))*max(.2,1-k);
+    trace(55,t=>band(x0+(2*t-1)*h,.18));stroke(sun,4)
+   }
+  }
+
+ }else if(d.family===3){
+  const count=(p.discs-1)/2,discs=[],bounds=[];
+  const deep=rev?mix(P,'#130d20',.77):I, bright=rev?I:L,fire=rev?A:(d.colour===3||d.colour===1?S:A);
+  for(let i=-count;i<=count;i++){
+   let k=i/(count+.36),r=310*pow(1-k*k,p.curve)*(1-p.waist*cos(k*tau)),x=p.sway*sin(k*PI+p.phase),y=k*306*p.rise;
+   let b=r*p.tilt;
+   discs.push({x,y,r,b,k,i});
+   for(let j=0;j<90;j++)bounds.push(rot(x+r*cos(tau*j/90),y+b*sin(tau*j/90),p.angle))
+  }
+  fit(g,bounds,800,606,6);g.rotate(p.angle);
+  for(const {x,y,r,b,k,i} of discs){
+   const el=(w,z)=>{g.beginPath();g.ellipse(x,y+z,r*w,b*w,0,0,tau)};
+   const h=12,hot=i===p.accent;
+   el(1,h);fill(deep);
+   el(1,0);fill(ramp(x-r,y-b,x+r,y+b,deep,[.22,hot?fire:M],[.46,hot?bright:deep],[.76,hot?bright:mix(deep,fire,.43)],deep));
+   stroke(hot?bright:deep,4);
+   for(let j=1;j<=p.grooves;j++){
+    el(1-j*.79/(p.grooves+1),0);
+    stroke(mix(hot?fire:bright,deep,.61),1.55)
+   }
+   el(.23,0);fill(hot?deep:fire);el(.057,0);fill(deep);
+   const rim=()=>trace(90,t=>[x+r*cos(t*PI),y+b*sin(t*PI)+h*.41]);rim();stroke(deep,hot?24:17);rim();
+   stroke(ramp(x-r,y,x+r,y,fire,[.35,bright],[.62,fire],bright),hot?18:10)
+  }
+ }else if(d.family===4){
+  const w=287*p.width,top=-310,base=308,h=p.horizon*302,c=rev?mix(P,'#170c29',.76):I;
+  const sun=rev?A:(d.colour===3||d.colour===1?S:A),light=rev?I:L;
+  g.beginPath();g.arc(0,top+w,w,PI,tau);g.lineTo(w,base);g.lineTo(-w,base);g.closePath();g.clip();
+  g.fillStyle=ramp(0,top,0,h+125,c,[.42,mix(c,P,.44)],sun,light);g.fillRect(-w,top,w*2,640);
+  let sx=w*p.drift*.93,sy=h-92,r=w*p.sun;
+  if(p.sky===1)for(let k=1;k<=4;k++){dot(sx,sy,r+k*14);stroke(light,1.9)}
+  if(p.sky===2){
+   for(let k=0;k<34;k++){
+    const a=PI+PI*k/34;
+    g.beginPath();g.moveTo(sx,sy);g.lineTo(sx+700*cos(a),sy+700*sin(a));stroke(mix(c,sun,.49),2.65)
+   }
+  }
+  dot(sx,sy,r,ramp(sx,sy-r,sx,sy+r,light,sun,p.sky===1?c:M));
+  const map=(t,z)=>{
+   const m=1+z*.91;
+   const x=(t*m+.18*sin(z*3+p.phase)+p.drift*z)*w;
+   const y=h+(base-h)*z+(.98-z)*w*p.swell*(sin(x/w*PI*p.freq+p.phase+z*2.7)+.33*cos(x/w*6-p.phase-z*5));
+   return [x,y]
+  };
+  const n=2/p.columns;
+  const levels=Array.from({length:15},(_,j)=>p.depth*(exp(j*.203)-1)*.081);
+  for(let j=0;j<levels.length-1;j++){
+   let a=levels[j],b=levels[j+1];
+   const pale=mix(light,sun,.37+.31*sin(j*.49));
+   trace(150,t=>map(t*4-2,a));g.lineTo(w*3,500);g.lineTo(-w*3,500);fill(c);
+   for(let i=-p.columns;i<=p.columns;i++)if((i+j)%2===0){
+    trace(60,u=>u<.4?map((i+u*2.5)*n,a):u<.5?map((i+1)*n,a+(b-a)*10*(u-.4)):u<.9?map((i+1-(u-.5)*2.5)*n,b):map(i*n,b-(b-a)*10*(u-.9)));
+    fill(ramp(-w,0,w,0,pale,[.37,mix(pale,c,.42)],[.73,light],pale))
+   }
+  }
+ }else if(d.family===5){
+  const night=rev?mix(P,'#0f0818',.85):I,fire=rev?A:(d.colour===1||d.colour===3?S:A),bright=rev?I:L;
+  const R=370*p.planet,F=376,inner=R+F*p.gap;
+  const bounds=[];
+  for(let j=0;j<150;j++){
+   let a=tau*j/150;
+   bounds.push(rot(F*cos(a),F*p.tilt*sin(a),p.angle),pol(R,a))
+  }
+  fit(g,bounds,844,589,8);g.rotate(p.angle);
+  const x=p.light*R*.75;
+  function rings(front){
+   const rr=(radius,w,c)=>{
+    g.beginPath();g.ellipse(0,0,radius,radius*p.tilt,0,front?0:PI,front?PI:tau);stroke(c,w)
+   };
+   for(let j=0;j<p.rings;j++){
+    const step=(F-inner)/p.rings,u=inner+j*step,sz=step*(.57+.28*cos(j+p.phase));
+    const col=j===p.rings-1?bright:j===0?fire:mix(fire,bright,(sin(j+p.phase)+1)*.5);
+    const start=front?0:PI,end=start+PI;
+    g.beginPath();g.ellipse(0,0,u,u*p.tilt,0,start,end);
+    g.ellipse(0,0,u+sz,(u+sz)*p.tilt,0,end,start,true);
+    g.closePath();fill(ramp(-F,0,F,0,night,[.32,col],[.51,mix(col,night,.53)],[.86,col],night));
+    rr(u,1.75,bright);rr(u+sz,1.9,night)
+   }
+   rr(F,2.5,rev?bright:night);
+  }
+  rings(false);
+  g.save();dot(0,0,R,rad(x,-R*.81,R*1.86,bright,[.32,fire],[p.shadow+.29,night],night));g.clip();
+  for(let j=0;j<p.bands;j++){
+   let u=j/p.bands,y=-R+u*2*R;
+   trace(150,t=>[(t*2-1)*R,y+.77*R*p.tilt*sin(PI*t)*sin(PI*u)]);
+   stroke(mix(night,fire,.12),.9+u*4.8)
+  }
+  g.restore();
+  dot(0,0,R);stroke(ramp(-R,0,R,0,night,fire,bright),2);
+  rings(true);
+  for(let i=0;i<p.satellites;i++){
+   let t=p.phase+i*2.4;
+   const a=F*(.79+.092*cos(t))*(cos(p.phase)>=0?1:-1)*(i%2?-1:1);
+   ball(a,F*p.tilt*(.86*sin(t)),F*(.075-.017*i),bright,fire,night)
+  }
+
+ }else if(d.family===1){
+
+  const unit=a=>{let m=hypot(...a)||1;return a.map(x=>x/m)};
+  const cross=([x,y,z],[a,b,c])=>[y*c-z*b,z*a-x*c,x*b-y*a];
+  function path(t){
+   const f=p.knot,a=p.amp,h=p.phase;
+   let [m,n]=[[1,2],[2,3],[1,3],[2,5],[1,4],[1,1]][f];
+   let r=1+(f===5?.15:a)*cos(n*t+h);
+   if(f===5)return [1.32*cos(t),sin(2*t)*.79,sin(t)*.67];
+   return [r*cos(m*t),r*sin(m*t),sin(n*t+h)*(m===2?.63:.54)]
+  }
+  function view([x,y,z]){
+   const [u,v]=rot(x,y,p.turn),[b,c]=rot(v,z,p.tilt);
+   return [...rot(u,b,p.angle),c]
+  }
+  const mesh=[],Nu=500,Nv=64;
+  let R=p.radius*(p.knot===3?.79:1);
+  for(let i=0;i<=Nu;i++){
+   let t=i/Nu*tau,B=path(t),E=path(t+.0001),F=path(t-.0001),T=unit(E.map((a,j)=>a-F[j])),N=unit(cross(T,[0,0,1])),V=cross(T,N);
+   let w=R*(1+.18*cos(t*3+p.phase)),ang=t*p.twist*.5+p.phase;
+   for(let j=0;j<=Nv;j++){
+    const q=j*tau/Nv;
+    let [a,b]=[w*cos(q),w*sin(q)];
+    const xyz=view(B.map((b0,k)=>b0+a*N[k]+b*V[k]));
+    let [c,e]=[cos(q),sin(q)];
+    const [nx,ny,nz]=view(unit(N.map((v,k)=>c*v+e*V[k])));
+    const light=clamp(.24+(-nx*.52-ny*.73+nz*.44)*.75);
+    mesh.push([...xyz,i/Nu,j/Nv,light,nz])
+   }
+  }
+  let x0=10,y0=10,z0=10,x1=-10,y1=-10,z1=-10;
+  for(let [x,y,z] of mesh){x0=min(x0,x);y0=min(y0,y);z0=min(z0,z);x1=max(x1,x);y1=max(y1,y);z1=max(z1,z)}
+  let factor=min(845/(x1-x0),618/(y1-y0)),w=(x1-x0)*factor,h=(y1-y0)*factor;
+  const canvas=document.createElement('canvas'),s=max(.94,g.canvas.width/1000*1.35);
+  let W=canvas.width=Math.ceil(w*s)+2,Ht=canvas.height=Math.ceil(h*s)+2;
+  for(let v of mesh){v[0]=(v[0]-x0)*factor*s+1;v[1]=(v[1]-y0)*factor*s+1;v[2]=(v[2]-z0)/(z1-z0)}
+  const ctx=canvas.getContext('2d'),im=ctx.createImageData(W,Ht),pixels=im.data,Z=new Float32Array(W*Ht).fill(-1);
+  const colors=rev?[mix(P,'#140c27',.63),P,A,I,S]:[I,mix(I,P,.15),P,A,L];
+  if(d.colour===1||d.colour===3)colors[2]=mix(P,S,.59);
+  let lut=Array.from({length:1025},(_,i)=>{let t=i/256,k=min(3,floor(t));return rgb(mix(colors[k],colors[k+1],t-k))});
+  const tri=(a,b,c)=>{
+   let dx=b[0]-a[0],dy=b[1]-a[1],ex=c[0]-a[0],ey=c[1]-a[1],det=dx*ey-dy*ex;
+   if(abs(det)<.00001)return;
+   let l=Math.ceil(min(a[0],b[0],c[0])),r=floor(max(a[0],b[0],c[0])),t=Math.ceil(min(a[1],b[1],c[1])),bt=floor(max(a[1],b[1],c[1]));
+   for(let y=t;y<=bt;y++)for(let x=l;x<=r;x++){
+    let j=((x-a[0])*ey-(y-a[1])*ex)/det,k=(dx*(y-a[1])-dy*(x-a[0]))/det,m=1-j-k;
+    if(j<-.00001||k<-.00001||m<-.00001)continue;
+    let idx=x+y*W,z=m*a[2]+j*b[2]+k*c[2];
+    if(z<Z[idx])continue;
+    Z[idx]=z;
+    const u=m*a[3]+j*b[3]+k*c[3],v=m*a[4]+j*b[4]+k*c[4],light=m*a[5]+j*b[5]+k*c[5],nz=m*a[6]+j*b[6]+k*c[6];
+    let tone=.02+.56*light+.28*z+.15*pow(max(0,nz),5);
+    {
+     let wave=cos(tau*(u*p.bands+(p.mode===0?0:p.mode===2?3:1)*v));
+     if(p.mode===0||p.mode===1)tone=tone*.78+(wave>.15?.23:-.17);
+     if(p.mode===2)tone=tone*.86+(wave<-.25?-.24:.15);
+     if(p.mode===3)tone=.82*tone+.2*pow(max(0,cos(tau*(v*p.ridges+u*p.twist))),.4);
+     tone+=.055*sin(tau*u*p.bands)
+    }
+    const C=lut[floor(1024*clamp(tone))];let idx4=idx*4;
+    pixels[idx4]=C[0];pixels[idx4+1]=C[1];pixels[idx4+2]=C[2];pixels[idx4+3]=255
+   }
+  };
+  for(let i=0;i<Nu;i++)for(let j=0;j<Nv;j++){
+   let k=i*(Nv+1)+j,a=mesh[k],b=mesh[k+Nv+1],c=mesh[k+Nv+2],e=mesh[k+1];tri(a,b,c);tri(a,c,e)
+  }
+  ctx.putImageData(im,0,0);g.drawImage(canvas,-W/s/2,-Ht/s/2,W/s,Ht/s);
+
+ }else if(d.family===6){
+  const u=p.offset*.77,R=p.size,B=268;
+  let points=[];
+  for(let i=0;i<120;i++){
+   let t=i*tau/120;
+   points.push(rot(-u+cos(t)*B,sin(t)*B,p.angle),rot(u+cos(t)*R,sin(t)*R,p.angle))
+  }
+  fit(g,points,800,606);g.rotate(p.angle);
+  const c=rev?A:(d.colour===1||d.colour===3?S:A);
+  dot(-u,0,B,ramp(-u,-B,-u,B,I,I,c));
+  dot(u,0,R,ramp(u,-R,u,R,c,L,I));
+  for(let j=0;j<2;j++){
+   g.save();
+   const x=j?u:-u,r=j?R:B;dot(x,0,r);g.clip();
+   if(p.mode===2)g.rotate(j?PI/2:0);
+   const pitch=2*B/p.count;
+   for(let i=-p.count;i<p.count;i++){
+    let y=i*pitch,thick=pitch*clamp(.48+.41*sin(PI*y/B+p.phase));
+    const pt=(t,f)=>[t*B*2,y+f*thick+p.warp*B*sin(t*PI+p.phase)*(1-abs(y/B)*.5)];
+    trace(120,t=>t<.5?pt(t*4-1,0):pt(3-t*4,1));fill(j?I:P)
+   }
+   g.restore()
+  }
+  g.save();dot(-u,0,B);g.clip();dot(u,0,R);g.clip();
+  g.fillStyle=ramp(-u,-R,u,R,I,p.mode===1?I:c,I);g.fillRect(-B,-B,B*2,B*2);
+  if(p.mode!==1){
+   for(let i=0;i<14;i++){dot(0,0,(i+1)*20);stroke(P,6)}
+  }else ball(0,0,(B+R-2*u)/2.34,L,c,D);
+  g.restore()
+ }else if(d.family===8){
+  const n=rng(d.seed^3979),R=308;
+  const night=rev?mix(P,'#130818',.74):I,fire=rev?A:(d.colour===1||d.colour===3?S:d.colour===0?S:A);
+  const gold=rev?I:L;
+  dot(0,0,R);g.clip();
+  const sky=p.style===2?mix(night,P,.22):night;
+  g.fillStyle=ramp(0,-R,0,R*.4,sky,[.38,sky],p.style===1?P:fire,gold);g.fillRect(-R,-R,2*R,2*R);
+  for(let i=0;i<310;i++){
+   let x=(n()*2-1)*R,y=(n()*1.23-1)*R;
+   dot(x,y,n()**5*1.7+.42,gold)
+  }
+  for(let j=0;j<p.beams;j++){
+   let x=(n()*1.6-.8)*R,y=(n()*.72-.9)*R,l=n()*120+40;
+   g.beginPath();g.moveTo(x,y);g.lineTo(x+l,y-l*.57);stroke(ramp(x,y,x+l,y-l*.57,gold,gold+'00'),1.8);
+   dot(x,y,2.45,gold)
+  }
+  const x=p.x*R,y=p.height*R,r=p.r*R;
+  dot(x,y,r,ramp(x,y-r,x,y+r,gold,p.style===2?gold:fire,p.style===0?M:night));
+  if(p.style===2){
+   dot(x+r*.24,y-r*.16,r*.88,rad(x+r*.21,y-r*.08,r,night,night,mix(night,P,.81)))
+  }
+  if(p.style===0)for(let j=0;j<3;j++){dot(x,y,r+11+j*11);stroke(gold,2-j*.5)}
+  for(let j=0;j<p.layers;j++){
+   let u=j/(p.layers-1),base=R*(-.08+.91*u),wave=p.peaks,phase=n()*tau;
+   const heights=Array.from({length:1025},(_,i)=>base-R*(.18*cos(i/1024*wave*PI+phase)+.12*sin(i/1024*9+phase)+.08*cos(4*i/1024+phase)));
+   for(let h=128,a=68*p.shimmer;h>=1024/2**(p.terrain+2);h/=2,a*=.57){
+    for(let i=h;i<1024;i+=2*h)heights[i]=(heights[i-h]+heights[i+h])*.5+(n()-.5)*a
+   }
+   const top=t=>{let step=1024/2**(p.terrain+2);return [2*R*t-R,heights[Math.round(t*1024/step)*step]]};
+   trace(2**(p.terrain+2),top);g.lineTo(R,R);g.lineTo(-R,R);g.closePath();
+   fill(ramp(0,base-100,0,base+162,night,[.38,mix(night,fire,(1-u)*.3)],j===p.layers-1?night:mix(fire,gold,.34)));
+   trace(2**(p.terrain+2),top);stroke(mix(gold,fire,u),2.1);
+  }
+ }else if(d.family===7){
+  const rows=[],bounds=[];
+  for(let i=0;i<=p.rows;i++){
+   const k=i/p.rows;
+   let sheet=t=>{
+    const f=t*tau*p.freq+p.phase+k*p.shift;
+    let x=(t-.5)*586+(k-.5)*201+p.amp*.28*cos(f);
+    let y=(k-.5)*391-118*(t-.5)+p.amp*(sin(f)+p.harm*cos(f*1.83-k*4))*(.21+.79*sin(t*PI));
+    return rot(x,y,p.angle)
+   };
+   for(let j=0;j<=100;j++)bounds.push(sheet(j/100));
+   rows.push(sheet)
+  }
+  fit(g,bounds,824,603,12);
+  for(let i=0;i<=p.rows;i++){
+   const k=i/p.rows,f=rows[i],b=rows[min(i+1,p.rows)];
+   const a=rev?P:p.mode===2?mix(A,I,k):I,c=rev?I:p.mode===0?mix(A,S,k):P;
+   trace(300,t=>t<=.5?f(t*2):b(2-2*t));
+   fill(ramp(...f(0),...f(1),a,c,a,A,a));
+   trace(200,f);stroke(rev?P:p.mode===1?A:I,8);
+   trace(200,f);stroke(rev?mix(I,A,k):p.mode===1?I:L,3.5)
+  }
+ }
+ g.restore()
+}
+
+function grain(g,d){
+ const W=g.canvas.width,H=g.canvas.height,im=g.getImageData(0,0,W,H),a=im.data;
+ const {seed,amplitude}=d.effect.grain,rand=rng(seed);
+ let grid=Float32Array.from({length:Math.ceil(W/3)*Math.ceil(H/3)},()=>rand()-.5);
+ let str=Math.ceil(W/3);
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+  let j=(y*W+x)*4;
+  let f=(rand()+rand()-1)*.86+grid[floor(x/3)+floor(y/3)*str]*.51;
+  let tone=amplitude*f;
+  a[j]+=tone;a[j+1]+=tone;a[j+2]+=tone
+ }
+ g.putImageData(im,0,0)
+}
+function letterpress(g,d){
+ const ink=d.inkHex;
+ function write(str,x,y,sz,w,style='mono',align='left'){
+  g.font='bold '+sz+'px '+(style==='mono'?'monospace':'Arial');g.textAlign=align;
+  g.letterSpacing=style==='mono'?'1px':(-sz*.071)+'px';g.fillStyle=ink;g.fillText(str,x,y,w)
+ }
+ for(let k=0;k<4;k++){g.strokeStyle=ink;g.lineWidth=3.8;g.beginPath();g.arc(69,53,5+6*k,0,Math.PI*2);g.stroke()}
+ write(d.festival?'TGA  /  FESTIVAL EDITION':'TGA  /  '+(genres.find(v=>v.genre===d.genre)?.short||'DJ SET').toUpperCase(),113,66,30,670);
+ write('Nº '+d.number,954,66,30,174,'mono','right');
+ if(d.artist.length<18)write(d.artist,38,874,149,915,'title');
+ else{
+  const words=d.artist.split(' ');let best=1,score=Infinity;
+  for(let j=1;j<words.length;j++){
+    let left=words.slice(0,j).join(' '),right=words.slice(j).join(' ');
+    let weight=Math.abs(left.length-right.length)-(['&','b2b','ft'].includes(words[j])?6:0);
+    if(weight<score){score=weight;best=j}
+  }
+  write(words.slice(0,best).join(' '),42,794,85,909,'title');
+  write(words.slice(best).join(' '),42,879,85,909,'title')
+ }
+ g.fillStyle=ink;g.fillRect(46,909,908,4);
+ write(d.caption.toUpperCase(),46,962,31,570);write(d.festival||/^\d{4}$/.test(d.code)?d.code.toUpperCase():'DJ SET',954,962,31,303,'mono','right')
+}
+
+function sleeve(g,d,quick=false){
+ g.save();g.scale(g.canvas.width/1000,g.canvas.height/1000);
+ g.fillStyle=d.backgroundHex;g.fillRect(0,0,1000,1000);
+ design(g,d);
+ letterpress(g,d);
+ if(!quick)grain(g,d);
+ g.restore()
+}
+globalThis.Print05={sleeve,design,revise,params,hashId,rng,families,genres,inks};
+})();</script>
+<script>
+const assets=[{"name":"Singularity","src":"art/Singularity.png","url":"{{ART_PNG}}"},{"name":"Supernova","src":"art/Supernova.png","url":"{{ART_PNG}}"},{"name":"Wayfarer","src":"art/Wayfarer.png","url":"{{ART_PNG}}"}];
+const $=q=>document.querySelector(q);
+let ids=[1,29,18],mode=0,carbon=false,remembered=[],start=0,shown=[],snapshot=[];
+const refs=[[9,1202],[14,856],[5,984]];
+const notes=[
+ 'Three transparent illustrations. The genre, paper, lettering and surface texture are drawn in code.',
+ 'The paper palette supplies 52% of the foreground colour. The other 48% comes from the original illustration.',
+ 'Lightness controls the printed tones. The shadows, paper and highlights follow the genre palette.',
+ 'A comparison with the earlier Gravity, Corona and Halo formulas. The recording, paper and typography stay the same.'
+];
+const order=Lab.sets.map((_,i)=>i).sort((a,b)=>Lab.sets[a].artist.localeCompare(Lab.sets[b].artist));
+function el(tag,cls,content){let n=document.createElement(tag);if(cls)n.className=cls;if(content)n.textContent=content;return n}
+function btn(label,fn,cls){let b=el('button',cls,label);b.onclick=fn;return b}
+function paint(c,index,slot){
+ const record=Lab.sets[index],item=assets[slot],d=Lab.describe(record,item,mode,$('#grain').checked);
+ if(mode===3){
+  let [family,seed]=refs[slot],old=Print05.revise({...record,colour:d.colour},family,seed);
+  old.effect.grain=d.effect.grain;
+  Print05.sleeve(c.getContext('2d',{willReadFrequently:true}),old);
+  return {...old,art:old.effect.formula,treatment:'Formula'}
+ }
+ d.placement=Lab.render(c,item.im,d);return d
+}
+function download(blob,name){
+ const link=el('a'),url=URL.createObjectURL(blob);link.href=url;link.download=name;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);$('#status').textContent='Exported '+name
+}
+function inspect(index,slot){
+ let d=paint($('#big'),index,slot);
+ $('#zoomTitle').textContent=d.artist+' / '+d.art;
+ $('#legend').textContent=d.genre+' · '+d.palette+' '+d.backgroundHex+' · '+d.treatment+' · 1200 × 1200';
+ $('#zoom').showModal()
+}
+function render(){
+ $('#art').replaceChildren();$('#rack').replaceChildren();snapshot=[];
+ $('#theme').textContent=carbon?'Restore colours':'Try Carbon';
+ $('#modes').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===mode));
+ for(let k=0;k<3;k++){
+  const index=ids[k],article=el('article'),c=el('canvas'),display=btn('',()=>inspect(index,k),'enlarge');
+  c.width=c.height=1200;let d=paint(c,index,k);snapshot.push(d);
+  display.setAttribute('aria-label','View '+d.art+' by '+d.artist);display.append(c);article.append(display);
+  let title=el('div'),row=el('div','row');
+  title.append(el('div','name',d.art),el('small','',d.palette+' / '+d.backgroundHex));
+  row.append(title,btn('Save WebP',()=>c.toBlob(blob=>download(blob,'TGA-'+d.number+'-'+d.art+'.webp'),'image/webp',.91)));article.append(row);
+  const pick=el('select');pick.setAttribute('aria-label','Recording for '+d.art);
+  for(const n of order){
+   const rec=Lab.sets[n];let op=el('option','',rec.artist+' · '+rec.caption+' / '+rec.number);op.value=n;op.selected=n===index;pick.append(op)
+  }
+  pick.onchange=()=>{ids[k]=+pick.value;carbon=false;render()};article.append(pick);$('#art').append(article)
+ }
+ const lookup=[0,5,3,7,1,6,8,2,4];
+ lookup.forEach((v,i)=>{
+  let idx=Lab.sets.findIndex(r=>r.genre===Lab.genres[v].genre),slot=i%3;
+  const c=el('canvas');c.width=c.height=265;
+  let d=paint(c,idx,slot),b=btn('',()=>inspect(idx,slot));
+  b.setAttribute('aria-label',d.artist+' / '+d.art);b.append(c,el('small','',d.short));$('#rack').append(b)
+ });
+ $('#blurb').textContent=notes[mode];$('#status').textContent='3 studies · 9 papers · 216 sets'
+}
+async function boot(){
+ await Promise.all(assets.map(async a=>{a.im=new Image;a.im.src=a.url;await a.im.decode()}));
+ Lab.modes.forEach((label,j)=>$('#modes').append(btn(label,()=>{mode=j;render()})));
+ $('#theme').onclick=()=>{if(carbon){ids=remembered;carbon=false}else{remembered=ids.slice();ids=[128,29,76];carbon=true}render()};
+ $('#grain').onchange=render;
+ $('#reset').onclick=()=>{mode=0;carbon=false;ids=[1,29,18];$('#grain').checked=true;start=0;render()};
+ $('#shuffle').onclick=()=>{const groups=[[0,12,34],[3,6,22],[26,33,131],[9,39,42],[1,29,18]];ids=groups[start++%groups.length].slice();carbon=false;render()};
+ $('#close').onclick=()=>$('#zoom').close();
+ $('#export').onclick=()=>download(new Blob([JSON.stringify({edition:6,renderer:mode===3?'formulas.js':'press.js',sleeves:snapshot},null,2)],{type:'application/json'}),'TGA-lab-settings.json');render()
+}
+boot().catch(err=>{$('#status').textContent=String(err)})
+</script></body></html>

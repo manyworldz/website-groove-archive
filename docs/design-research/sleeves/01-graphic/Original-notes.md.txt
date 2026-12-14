@@ -1,0 +1,32 @@
+# The Groove Archive — Graphic Edition 01
+
+Open [Style-Guide.html](Style-Guide.html) in a browser with the folders beside it. All images are local. Click any example to inspect its full-size artwork.
+
+The `sets` directory contains 216 square WebP images. The `festivals` directory contains three square festival design concepts. All images are 1200 × 1200 px. The catalogue snapshot is dated 13 December 2026.
+
+## Which file belongs to a set?
+
+Match the database ID to `sets[].id` in [catalogue.json](catalogue.json), then use the corresponding `file`. The ID is stable across changes to sorting and links. Keep the assigned number when an event title is corrected. The original catalogue title is in `title`. The shorter `artist`, `caption` and `code` are editorial display text. A year is used when available, otherwise a short genre name is shown. These covers are independent archive designs.
+
+## Reproducing a print
+
+Load [print.js](print.js) as a plain browser script. With a single index entry in `record` and a square HTML canvas, draw a cover as follows.
+
+```js
+canvas.width = canvas.height = 1200;
+const ctx = canvas.getContext("2d", { willReadFrequently: true });
+TGA.sleeve(ctx, record);
+canvas.toBlob(saveBlob, "image/webp", 0.94);
+```
+
+Here `saveBlob` is your own callback for the resulting WebP. The renderer runs locally without third-party libraries. It uses Arial and the browser monospace font. Font metrics and encoders can vary between devices. The supplied files are the render reference for this draft.
+
+## Making the next entry
+
+1. Retain the set ID. Assign the next unused catalogue number. Keep the type shown in the index, including leading zeroes.
+2. Select the genre's zero-based `family` as listed in `TGA.families`. Choose a palette index from `TGA.inks`, whose items contain a name, paper, ink and accent colour.
+3. Choose a new unsigned 32-bit integer for `seed`. It controls the geometry. Try several seeds, then keep the one that reads most clearly against the previous covers.
+4. To compare shapes alone, call `TGA.sleeve(ctx, { ...record, colour: 0 }, true)` on a 72 × 72 canvas. Compare the central 50 × 45 pixels at (11, 7) with the other designs. Inspect the nearest pairs at thumbnail size. A change of colour alone is insufficient.
+5. Check the lettering against the original source, render the final file and add its path and design settings to the index. No database changes are needed for this package.
+
+Festival concepts use a separate F-series. Their motif is selected by the festival's family index in the renderer. To add a fourth festival, first add a distinct shape to the motif function.

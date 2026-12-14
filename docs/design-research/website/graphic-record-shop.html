@@ -1,0 +1,1249 @@
+<!doctype html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>graphic-record-shop</title>
+<div id="tga-store"><section class="shop" aria-label="The Groove Archive"></section></div>
+<style>
+#tga-store{
+  font:500 14px/1.35 Arial,sans-serif;
+  container-type:inline-size;
+  -webkit-font-smoothing:antialiased
+}
+#tga-store .shop *{box-sizing:border-box}
+#tga-store .shop{
+  --paper:light-dark(#f6f1e7,#25221f);--ink:light-dark(#201c19,#fff4df);--pop:light-dark(#c63719,#ff8662);--contrast:light-dark(#fffaf1,#241c18);
+  --line:color-mix(in srgb,var(--ink) 24%,transparent);
+  --secondary:color-mix(in srgb,var(--ink) 72%,var(--paper));--pad:4.3cqw;
+  background:var(--paper);color:var(--ink);min-height:var(--stage,688px);
+  text-align:left;isolation:isolate
+}
+#tga-store .shop:not([hidden]){display:flex;flex-direction:column}
+#tga-store :is(h1,h2,h3,p){font:inherit;color:inherit;margin:0;padding:0;letter-spacing:inherit}
+#tga-store :where(.shop) :is(button,input,select,textarea){
+  appearance:none;font:inherit;color:inherit;margin:0;min-width:0;background:none;box-shadow:none;
+  padding:0;border:0;border-radius:0;height:auto;min-height:0;letter-spacing:inherit
+}
+#tga-store :where(.shop) button{display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;line-height:1.15;transition:opacity .15s,background .15s,transform .15s}
+#tga-store :where(.shop) button:hover{opacity:.74}
+#tga-store :where(.shop) button:active{transform:translateY(1px)}
+#tga-store :where(.shop) :focus-visible{outline:2px solid currentColor;outline-offset:3px}
+#tga-store :where(.shop) svg{width:17px;height:17px;flex:none;stroke-width:2}
+#tga-store :where(.shop) i[data-lucide]{font:normal 17px/1 "Segoe UI Symbol",Arial,sans-serif;display:inline-block}
+#tga-store .choice i[data-lucide]{font-size:13px}
+#tga-store .row{display:flex;align-items:center;gap:12px}
+#tga-store .spread{justify-content:space-between}
+#tga-store .cap{font:600 11px/1.3 "Courier New",monospace;text-transform:uppercase;letter-spacing:.085em}
+#tga-store .dim{color:var(--secondary)}
+#tga-store .hot{color:var(--pop)}
+#tga-store .head{padding:0 var(--pad);height:72px;display:flex;gap:20px;align-items:center;border-bottom:1px solid var(--line);flex:none}
+#tga-store .logo{font:900 23px/1 Georgia,serif;letter-spacing:-1.45px;text-align:left;white-space:nowrap;gap:9px}
+#tga-store .mark{display:block;width:32px;height:32px;border-radius:50%;background:radial-gradient(circle,var(--ink) 0 5%,var(--paper) 6% 14%,var(--ink) 15% 28%,transparent 29%),repeating-radial-gradient(circle,var(--ink) 0 1.8px,transparent 2.2px 3.4px);border:2px solid var(--ink)}
+#tga-store nav{display:flex;gap:clamp(12px,2.4cqw,26px);align-items:center;justify-content:center;margin-left:auto}
+#tga-store nav button{min-height:40px;font-weight:600;font-size:13px;letter-spacing:-.02em;color:var(--secondary)}
+#tga-store nav button[aria-current]{color:var(--pop);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+#tga-store .suggest{border-radius:24px;padding:10px 15px;border:1px solid var(--line);font-size:13px;font-weight:600}
+#tga-store .suggest svg{width:15px}
+#tga-store .page{display:flex;flex:1;flex-direction:column;min-width:0}
+#tga-store .primary{border-radius:30px;background:var(--pop);color:var(--contrast);min-height:44px;padding:0 22px;font-size:14px;font-weight:700;gap:10px}
+#tga-store .circle{border-radius:50%;border:1px solid var(--line);width:40px;height:40px;flex:none}
+#tga-store .fill svg{fill:currentColor;stroke-width:1.6}
+#tga-store .choice{position:relative;display:inline-flex;align-items:center;gap:5px;font-weight:600;font-size:13px;cursor:pointer}
+#tga-store .choice select{cursor:pointer;position:absolute;inset:0;width:100%;height:100%;opacity:0}
+#tga-store .choice:focus-within{outline:2px solid currentColor;outline-offset:4px}
+#tga-store option{background:var(--paper);color:var(--ink)}
+#tga-store .cover{display:block;width:100%;aspect-ratio:1;flex:none}
+#tga-store .shop .hero{display:grid;grid-template-columns:48% 52%;align-items:center;flex:1;padding:30px var(--pad);min-height:340px}
+#tga-store .shop .display{font:normal clamp(48px,8.35cqw,91px)/1 Georgia,serif;letter-spacing:-.078em;margin:19px 0 12px -0.045em;overflow-wrap:anywhere}
+#tga-store .shop .display.medium{font-size:6.7cqw}
+#tga-store .shop .display.long{font-size:5.25cqw}
+#tga-store .shop .details{font:600 clamp(15px,1.9cqw,20px)/1.25 Arial,sans-serif;letter-spacing:-.04em}
+#tga-store .shop .style{margin-top:5px;font-size:14px}
+#tga-store .shop .buttons{margin-top:27px;gap:9px;flex-wrap:wrap}
+#tga-store .shop .primary{background:var(--ink);color:var(--paper);margin-right:5px}
+#tga-store .shop .serial{display:flex;gap:11px;align-items:center}
+#tga-store .shop .serial:before{content:"";width:24px;height:2px;background:currentColor}
+#tga-store .turntable{width:min(69%,300px);position:relative;transform:rotate(-5deg);margin:0 0 0 4%;isolation:isolate;filter:drop-shadow(3px 13px 10px #21160532)}
+#tga-store .turntable canvas{position:relative;box-shadow:inset 1px 2px 1px #fff5,3px 1px 6px #0006;transform:rotate(1deg)}
+#tga-store .disk{position:absolute;width:97%;aspect-ratio:1;left:var(--peek,43%);top:6%;border-radius:50%;border:4px solid #111;
+ background:repeating-radial-gradient(circle,#1114 0 .45px,#aaa2 .9px,transparent 1.3px 2.1px),repeating-conic-gradient(from 25deg,#111 0deg,#292727 16deg,#080908 39deg,#111 61deg,#494747 96deg,#161716 117deg,#080808 145deg,#101010 180deg);
+ box-shadow:inset 0 0 0 2px #494744,0 6px 6px #15131032}
+#tga-store .disk:after{content:"";position:absolute;inset:32%;border-radius:50%;background:radial-gradient(circle,#201c19 4%,#e0d9ce 5% 6%,var(--label) 7% 56%,#201c19 57% 58%,var(--label) 59%);box-shadow:0 0 0 4px #111,0 0 0 5px #aaa4}
+#tga-store .shelf{border-top:1px solid var(--line);margin:0 var(--pad);padding:17px 0 25px}
+#tga-store .shelf h2{font:bold 23px/1.15 Georgia,serif;letter-spacing:-.055em}
+#tga-store .thumbs{display:grid;grid-template-columns:repeat(6,1fr);gap:1.8cqw;margin-top:16px}
+#tga-store .thumbs button{align-items:flex-start;text-align:left;flex-direction:column;gap:9px;font-weight:bold;font-size:14px;letter-spacing:-.035em;justify-content:flex-start}
+#tga-store .thumbs canvas{box-shadow:1px 3px 4px #1e14142b;transition:transform .2s}
+#tga-store .thumbs button:hover{opacity:1}
+#tga-store .wave{position:relative;flex:1;height:44px;display:flex;align-items:center;justify-content:space-between;overflow:hidden;gap:2px}
+#tga-store .wave i{display:block;flex:1 1 0;min-width:0;background:#aeb7ad80}
+#tga-store .wave input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:ew-resize}
+#tga-store .wave:focus-within{outline:1px solid var(--pop)}
+#tga-store .tabs button{padding:8px 13px;border-radius:30px;border:1px solid var(--line);font-size:12px}
+#tga-store .tabs button[aria-pressed=true]{color:var(--paper);background:var(--ink)}
+#tga-store .track{border-top:1px solid var(--line);padding:10px 0;display:grid;align-items:center;grid-template-columns:24px 42px minmax(0,1.4fr) minmax(0,1fr) 40px;gap:15px;text-align:left;width:100%;min-height:63px}
+#tga-store .track:first-child{margin-top:13px}
+#tga-store .track .cover{border-radius:4px}
+#tga-store .track b,#tga-store .track small{display:block;font:600 15px/1.25 Arial,sans-serif;letter-spacing:-.025em}
+#tga-store .track small{font-weight:400;font-size:12px;margin-top:3px;color:var(--secondary);letter-spacing:0}
+#tga-store .track .genre{font-size:13px;color:var(--secondary)}
+#tga-store .track .circle{width:32px;height:32px;justify-self:end;display:grid;place-items:center}
+#tga-store .track .circle svg{width:14px}
+#tga-store .edition{display:grid;grid-template-columns:47% 53%;flex:1}
+#tga-store .bill{padding:26px 2.9cqw 24px;color:#190f37;background:var(--stock,#c3afff);display:flex;flex-direction:column;justify-content:space-between;isolation:isolate;position:relative;overflow:hidden;border-right:1px solid var(--ink)}
+#tga-store .print{width:100%;height:100%;position:absolute;inset:0;z-index:-1}
+#tga-store .bill h1{font:bold 7.7cqw/.96 Arial,sans-serif;letter-spacing:-.095em;margin:16px 0 3px -.06em;transform:scaleX(.98);transform-origin:left}
+#tga-store .bill .sub{font:italic 3.6cqw/.98 Georgia,serif;letter-spacing:-.065em}
+#tga-store .bill .circle{border:1px solid currentColor}
+#tga-store .programme{display:flex;flex-direction:column;padding:28px 3cqw 20px;justify-content:space-between;gap:18px}
+#tga-store .programme h2{font:bold 32px/1.06 Arial,sans-serif;letter-spacing:-.065em}
+#tga-store .lineup{flex:1;display:grid;grid-auto-rows:1fr}
+#tga-store .lineup button{width:100%;border-top:1px solid var(--line);justify-content:flex-start;gap:14px;min-height:50px;text-align:left}
+#tga-store .lineup button[aria-pressed=true]{color:var(--pop)}
+#tga-store .lineup b{font-size:clamp(16px,2.28cqw,25px);letter-spacing:-.055em;flex:1}
+#tga-store .rating{font:600 11px/1.2 "Courier New",monospace;letter-spacing:.04em;text-transform:uppercase;padding:4px 8px;border-radius:3px;color:#241d17;background:#ffb034}
+#tga-store .rating.r0{background:#cb3217;color:white}
+#tga-store .rating.r2{background:#f6df81}
+#tga-store .mini{border-top:1px solid var(--line);padding:15px var(--pad);gap:14px}
+#tga-store .mini .cover{width:48px}
+#tga-store .mini b{font-size:15px;letter-spacing:-.03em}
+#tga-store .mini small{display:block;color:var(--secondary);font-size:12px;margin-top:2px}
+#tga-store .mini .song{flex:1}
+#tga-store .mini .primary{width:44px;padding:0;flex:none}
+#tga-store .source{font-size:12px;color:var(--secondary);font-weight:600}
+#tga-store .source svg{width:14px;height:14px}
+#tga-store .shop .source{margin-top:14px}
+@container(max-width:805px){
+  #tga-store .logo,#tga-store .fest .logo{font-size:19px}
+  #tga-store .head{gap:14px}
+  #tga-store nav{gap:14px}
+  #tga-store .suggest{padding:9px}
+  #tga-store .shop .hero{min-height:320px}
+  #tga-store .thumbs{grid-template-columns:repeat(5,1fr)}
+  #tga-store .thumbs button:nth-child(n+6){display:none}
+  #tga-store .bill h1{font-size:7.55cqw}
+}
+@container(max-width:670px){
+  #tga-store .shop{--pad:5cqw}
+  #tga-store .head,#tga-store .radio .head{height:auto;display:grid;grid-template-columns:1fr auto;padding-top:12px;gap:5px 8px}
+  #tga-store nav{grid-column:1/-1;grid-row:2;justify-content:space-between;width:100%;gap:7px}
+  #tga-store nav button{font-size:13px;min-height:44px}
+  #tga-store .logo{justify-self:start}
+  #tga-store .suggest{padding:8px 10px;font-size:12px;gap:3px}
+  #tga-store .shop .hero{grid-template-columns:1fr;justify-items:center;gap:18px;padding:22px var(--pad) 20px}
+  #tga-store .turntable{grid-row:1;width:min(51cqw,220px);margin:0 21% 0 0}
+  #tga-store .shop .copy{text-align:center}
+  #tga-store .shop .display{font-size:clamp(46px,13cqw,62px);margin:9px auto}
+  #tga-store .shop .display.medium{font-size:10cqw}
+  #tga-store .shop .display.long{font-size:8cqw}
+  #tga-store .shop .serial,#tga-store .shop .buttons{justify-content:center}
+  #tga-store .shop .serial:before{display:none}
+  #tga-store .shop .buttons{margin-top:16px}
+  #tga-store .shop .source{margin-top:10px}
+  #tga-store .thumbs{grid-template-columns:repeat(3,1fr);gap:3cqw}
+  #tga-store .thumbs button:nth-child(n+4){display:none}
+  #tga-store .thumbs button{font-size:13px}
+  #tga-store .track{grid-template-columns:40px minmax(0,1fr) 34px;gap:12px}
+  #tga-store .track .genre,#tga-store .track .num{display:none}
+  #tga-store .wave i:nth-child(even){display:none}
+  #tga-store .transport .cap{margin-left:auto}
+  #tga-store .queue>.row{flex-wrap:wrap}
+  #tga-store .tabs button{padding:9px 10px}
+  #tga-store .edition{grid-template-columns:1fr}
+  #tga-store .bill{min-height:255px;padding:19px var(--pad);border:0;border-bottom:1px solid var(--ink)}
+  #tga-store .bill h1{font-size:11.2cqw}
+  #tga-store .bill .sub{font-size:6cqw}
+  #tga-store .programme{padding:19px var(--pad) 12px;gap:14px}
+  #tga-store .programme h2{font-size:25px}
+  #tga-store .lineup button{gap:8px;min-height:46px}
+  #tga-store .lineup b{font-size:17px}
+  #tga-store .mini{flex-wrap:wrap;gap:8px}
+  #tga-store .mini .cover{width:36px}
+  #tga-store .mini .song{min-width:40%}
+  #tga-store .mini .source{order:6;flex-basis:100%;justify-content:center}
+  #tga-store .mini .circle{width:36px;height:36px}
+}
+@container(max-width:390px){
+  #tga-store .logo,#tga-store .fest .logo{font-size:17px;letter-spacing:-.065em;gap:6px}
+  #tga-store .head .logo .mark{width:26px;height:26px}
+  #tga-store .suggest{padding:8px}
+  #tga-store .suggest svg{display:none}
+  #tga-store .suggest i{display:none}
+  #tga-store .shelf h2{font-size:20px}
+  #tga-store .lineup .num{display:none}
+}
+#tga-store .head{gap:1.75cqw}
+#tga-store .searchBtn{width:32px;height:40px}
+#tga-store .searchBtn svg{width:19px;height:19px}
+#tga-store .suggest[aria-current]{background:var(--ink);color:var(--paper)}
+#tga-store .main{flex:1;display:flex;flex-direction:column;min-width:0}
+#tga-store .shop .hero{min-height:370px;padding-block:38px}
+#tga-store .shop .hero .copy{min-width:0}
+#tga-store .shop .hero .details{overflow-wrap:anywhere}
+#tga-store .wrap{padding:30px var(--pad) 24px;flex:1}
+#tga-store .title{font:normal clamp(39px,6.1cqw,65px)/1.06 Georgia,serif;letter-spacing:-.074em;margin:8px 0 0}
+#tga-store .subhead{font:bold 24px/1.1 Georgia,serif;letter-spacing:-.05em}
+#tga-store .end{align-items:flex-end;flex-wrap:wrap}
+#tga-store .tabs{gap:6px;flex-wrap:wrap}
+#tga-store .spaced{margin:22px 0 18px}
+#tga-store .plain{font-size:13px;font-weight:bold}
+#tga-store .field,#tga-store .selectbox{display:flex;align-items:center;gap:11px;border:1px solid var(--line);border-radius:8px;padding:0 14px;height:44px}
+#tga-store .field{flex:1;min-width:0}
+#tga-store .field input{flex:1;width:100%;height:100%;font-size:15px}
+#tga-store input::placeholder,#tga-store textarea::placeholder{color:var(--secondary)}
+#tga-store .selectbox{justify-content:space-between}
+#tga-store .tools{margin:20px 0;flex-wrap:wrap}
+#tga-store .row.wraprow{flex-wrap:wrap}
+#tga-store .empty{padding:38px 0;line-height:1.7}
+#tga-store .paging{border-top:1px solid var(--line);padding-top:14px}
+#tga-store .paging .circle{width:35px;height:35px}
+#tga-store button:disabled{opacity:.3;cursor:default}
+#tga-store .track{grid-template-columns:24px 44px minmax(0,1.35fr) minmax(0,.8fr) 38px 34px;gap:14px}
+#tga-store .track button.name{align-items:flex-start;text-align:left;flex-direction:column;gap:1px}
+#tga-store .track .name b{font-size:16px}
+#tga-store .track .name small{font-size:13px}
+#tga-store .track button.circle{width:35px;height:35px}
+#tga-store .track button[aria-pressed=true]{color:var(--pop)}
+#tga-store .track .genre{justify-content:flex-start;text-align:left;line-height:1.4}
+#tga-store .track .genre:hover,#tga-store .track .name:hover,#tga-store .index button:hover{color:var(--pop)}
+#tga-store .index{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:9px 18px;margin:17px auto 28px}
+#tga-store .index button{font:normal clamp(20px,3.8cqw,40px)/1.1 Georgia,serif;letter-spacing:-.052em;gap:4px;max-width:100%;overflow-wrap:anywhere}
+#tga-store .index sup{font:600 11px/1 monospace;color:var(--pop);align-self:flex-start;margin-top:3px}
+#tga-store .index .big{font-size:clamp(29px,5.3cqw,60px);font-style:italic}
+#tga-store .index .little{font:600 clamp(16px,2.4cqw,25px)/1.2 Arial,sans-serif;letter-spacing:-.04em}
+#tga-store .abc{display:grid;grid-template-columns:repeat(27,minmax(0,1fr));gap:1px;border-block:1px solid var(--line);padding-block:5px}
+#tga-store .abc button{font:bold 13px/1 monospace;border-radius:4px;min-width:0;height:30px;flex:1}
+#tga-store .abc button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+#tga-store .mini{padding-block:11px;border-bottom:1px solid var(--line);border-top:0;background:color-mix(in srgb,var(--ink) 4%,var(--paper))}
+#tga-store .mini .song{align-items:flex-start;flex-direction:column;text-align:left;gap:2px}
+#tga-store .mini .source{margin:0}
+#tga-store .mini .primary{margin:0}
+#tga-store .listen{display:grid;grid-template-columns:34% 1fr;gap:5cqw;align-items:center;padding:26px 0}
+#tga-store .listen .cover{box-shadow:2px 6px 14px #21160535}
+#tga-store .listen .title{font-size:clamp(32px,5cqw,56px);margin:7px 0 12px}
+#tga-store .listen .wave{margin:20px 0 5px}
+#tga-store .wave i{background:var(--line)}
+#tga-store .controls{justify-content:center;margin-top:18px}
+#tga-store .controls .primary{width:54px;height:54px;padding:0;margin:0}
+#tga-store .controls .primary svg{width:22px;height:22px}
+#tga-store .foot{border-top:1px solid var(--line);margin:0 var(--pad);padding:17px 0;gap:10px;flex-wrap:wrap}
+#tga-store .foot button{font-size:12px}
+#tga-store .posters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2cqw;margin:25px 0 28px}
+#tga-store .posters button{flex-direction:column;gap:12px;align-items:stretch;text-align:left;justify-content:flex-start}
+#tga-store .posters button:hover{opacity:1}
+#tga-store .posters button:hover .flyer{transform:translateY(-5px) rotate(1deg)}
+#tga-store .flyer{display:block;width:100%;aspect-ratio:1;box-shadow:0 4px 7px #24132626;transition:transform .18s}
+#tga-store .posters .note{font-size:13px;letter-spacing:-.02em;color:var(--secondary)}
+#tga-store .posters .note b{font-size:16px;color:var(--ink);letter-spacing:-.04em}
+#tga-store .banner{display:flex;justify-content:space-between;width:100%;background:#c9b6ff;color:#231754;gap:16px;padding:14px var(--pad);text-align:left;position:relative;overflow:hidden}
+#tga-store .banner .caption{flex:1;z-index:1}
+#tga-store .banner strong{display:block;font:800 clamp(23px,3.6cqw,38px)/1.1 Arial,sans-serif;letter-spacing:-.065em}
+#tga-store .banner .circle{border-color:currentColor;display:grid;place-items:center}
+#tga-store .banner canvas{width:36%;height:100%;position:absolute;right:13%;top:0}
+#tga-store .galleryBar{padding:14px var(--pad);border-bottom:1px solid var(--line);flex-wrap:wrap}
+#tga-store .edition{min-height:506px}
+#tga-store .programme{gap:16px}
+#tga-store .programme h2{font-size:clamp(24px,3cqw,31px)}
+#tga-store .smallTitle h1{font-size:6.25cqw}
+#tga-store .bill .circle{color:#190f37}
+#tga-store .bill .sub{font-size:3.2cqw}
+#tga-store .bill{border-color:var(--line)}
+#tga-store .rating.r3{background:#a3b8ff}
+#tga-store .rating.r4{background:#dedbd2}
+#tga-store .lineup .act{width:100%;border-top:1px solid var(--line);display:flex;align-items:center;gap:12px}
+#tga-store .lineup .act b{font-size:clamp(16px,1.9cqw,22px)}
+#tga-store .lineup .act button{width:auto;border:0;min-height:42px}
+#tga-store .lineup .act .artist{flex:1}
+#tga-store .legend{display:flex;flex-wrap:wrap;gap:7px}
+#tga-store .copytext{line-height:1.55;font-size:14px;color:var(--secondary);max-width:58ch}
+#tga-store .tt{margin-top:20px}
+#tga-store .ticket{display:grid;grid-template-columns:1fr 22%;background:var(--ticket);color:#201634;align-items:center;margin:0 0 24px;padding:12px 3cqw;gap:12px}
+#tga-store .ticket .cap{color:#291c38}
+#tga-store .ticket .title{font:bold clamp(28px,5.2cqw,60px)/1 Arial,sans-serif;letter-spacing:-.07em}
+#tga-store .ticket .copytext{color:#281b3a;font-size:13px;margin-top:8px;overflow-wrap:anywhere}
+#tga-store .ticket canvas{width:100%;max-width:145px;justify-self:end}
+#tga-store .ticket>div{min-width:0}
+#tga-store .ticket .serial:before{display:none}
+#tga-store .timetable{display:grid;gap:5px}
+#tga-store .timecol{position:relative;background:repeating-linear-gradient(0deg,var(--line) 0 1px,transparent 1px var(--period))}
+#tga-store .tick{position:absolute;right:5px;transform:translateY(-50%);letter-spacing:0}
+#tga-store .slot{position:absolute;inset-inline:0;width:100%;border-radius:5px;flex-direction:column;gap:3px;align-items:flex-start;padding:8px 10px;text-transform:none;text-align:left;letter-spacing:-.02em;font:600 14px/1.1 Arial,sans-serif;overflow-wrap:anywhere;overflow:hidden}
+#tga-store .slot small{font:500 11px/1.1 monospace}
+#tga-store .tt .stage{text-align:center;align-self:end;padding-bottom:8px;overflow-wrap:anywhere}
+#tga-store .twocol{display:grid;grid-template-columns:1fr 1.15fr;gap:5cqw;margin-top:24px;align-items:start}
+#tga-store .postcard{padding:23px;background:light-dark(#fffaf0,#332e2b);border:1px solid var(--line);box-shadow:2px 6px 9px #25171213;overflow-wrap:anywhere}
+#tga-store .postcard .field{margin:8px 0 18px}
+#tga-store .text{width:100%;resize:vertical;border-radius:7px;border:1px solid var(--line);padding:13px 15px;margin:8px 0 18px;line-height:1.55;display:block;font-size:15px}
+#tga-store .text.csv{font:13px/1.5 monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+#tga-store .stamp{width:75px;height:82px;display:grid;place-items:center;background:#f64b24;color:#351913;outline:3px dotted #f64b24;transform:rotate(8deg)}
+#tga-store .stamp .mark{width:52px;height:52px;--paper:#f64b24;--ink:#351913}
+#tga-store .postcard .message{white-space:pre-wrap;font:italic 20px/1.45 Georgia,serif}
+#tga-store .stack{display:flex;flex-direction:column;gap:18px;align-items:flex-start}
+#tga-store .stack p{line-height:1.55}
+#tga-store .tip{border-top:1px solid var(--line);padding-top:14px;width:100%}
+#tga-store .stack .title{font-size:clamp(31px,4cqw,47px)}
+#tga-store .thumbs button{overflow-wrap:anywhere}
+#tga-store .track .name,#tga-store .track b,#tga-store .track small,#tga-store .mini .song,#tga-store .programme,#tga-store .lineup .act b,#tga-store .mini small,#tga-store .postcard,#tga-store .stack{min-width:0;overflow-wrap:anywhere}
+#tga-store .exportImg{display:block;width:100%;height:auto;margin:20px auto 0}
+#tga-store .shop .hero .source{min-height:24px;display:inline-flex}
+#tga-store .title{overflow-wrap:anywhere;max-width:100%}
+#tga-store .wrap .end>div{min-width:0}
+#tga-store .lineup .act .artist{min-width:0}
+#tga-store .row .tick{font-size:11px}
+#tga-store .lineup .act .artist b{text-align:left}
+#tga-store .shop .mini .primary{padding:0}
+#tga-store .title+.copytext{overflow-wrap:anywhere}
+#tga-store .mini .source{min-width:max-content}
+@container(max-width:805px){
+ #tga-store .head{gap:1.2cqw}
+ #tga-store .logo{font-size:18px}
+ #tga-store nav{gap:12px}
+ #tga-store .track{gap:10px}
+ #tga-store .banner canvas{right:11%}
+}
+@container(max-width:670px){
+ #tga-store .head{grid-template-columns:1fr auto auto;gap:4px 8px}
+ #tga-store .shop .hero{padding-block:25px}
+ #tga-store .track{grid-template-columns:40px minmax(0,1fr) 34px 34px;gap:8px}
+ #tga-store .tools .field{flex-basis:100%}
+ #tga-store .galleryBar .tabs{order:3;flex-basis:100%}
+ #tga-store .galleryBar .tabs button{flex:1}
+ #tga-store .mini .song{max-width:54%}
+ #tga-store .shop .hero .choice{margin-top:6px}
+ #tga-store .shelf .choice{max-width:50%;text-align:right}
+ #tga-store .title{font-size:clamp(36px,8cqw,47px)}
+ #tga-store .twocol,#tga-store .listen{grid-template-columns:1fr}
+ #tga-store .listen .cover{max-width:200px;margin:auto}
+ #tga-store .postcard{padding:19px}
+ #tga-store .banner canvas{width:28%;right:15%}
+ #tga-store .banner .cap{font-size:10px;letter-spacing:.05em}
+ #tga-store .posters{grid-template-columns:1fr;gap:21px}
+ #tga-store .posters button{display:grid;grid-template-columns:39% 1fr;gap:6%;border-top:1px solid var(--line);padding-top:18px}
+ #tga-store .posters .note{flex-direction:column;gap:9px;justify-content:center;align-items:flex-start}
+ #tga-store .posters .note b{font-size:21px}
+ #tga-store .posters .note span{display:block}
+ #tga-store .smallTitle h1{font-size:9.2cqw}
+ #tga-store .bill .sub{font-size:6cqw}
+ #tga-store .programme{gap:14px}
+ #tga-store .mini .source{display:none}
+ #tga-store .mini .song{min-width:0}
+ #tga-store .mini small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ #tga-store .mini .circle{width:34px;height:34px}
+ #tga-store .mini .primary{width:38px;min-height:38px}
+ #tga-store .slot{padding:4px;font-size:12px}
+ #tga-store .slot small{font-size:11px}
+ #tga-store .abc{grid-template-columns:repeat(9,minmax(0,1fr))}
+ #tga-store .abc button{min-height:36px}
+ #tga-store .wrap{padding-block:22px}
+ #tga-store .text,#tga-store .field input{font-size:16px}
+ #tga-store .banner .caption{max-width:68%}
+}
+@container(max-width:380px){
+ #tga-store .head{gap:4px}
+ #tga-store .head .logo{font-size:16px}
+ #tga-store .head .mark{width:24px;height:24px}
+ #tga-store .banner canvas{display:none}
+ #tga-store .banner .caption{max-width:none}
+ #tga-store .rating{letter-spacing:0;padding:4px 5px}
+ #tga-store .mini .cover{display:none}
+}
+#tga-store .pressings{margin:18px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2.1cqw}
+#tga-store .pressings button,#tga-store .printdetail .cover{box-shadow:2px 3px 6px #160d1524}
+#tga-store .pressings button:hover{opacity:1;transform:translateY(-4px) rotate(1deg)}
+#tga-store .printdetail{display:grid;grid-template-columns:52% 1fr;gap:4cqw;align-items:center;margin:32px 0}
+#tga-store .printdetail h1{font-size:clamp(34px,5cqw,56px);margin:14px 0}
+#tga-store .printdetail .details{font-size:17px}
+#tga-store .proofinfo{margin:24px 0;border-bottom:1px solid var(--line)}
+#tga-store .proofinfo>div{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 0;border-top:1px solid var(--line)}
+#tga-store .proofinfo b{text-align:right}
+#tga-store .proofinfo .row{gap:6px}
+#tga-store .proofinfo i{width:18px;height:18px;border-radius:50%;display:block}
+#tga-store .shelfnav{gap:20px}
+#tga-store .shelfnav .choice{max-width:none}
+@container(max-width:670px){
+ #tga-store .pressings{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #tga-store .printdetail{grid-template-columns:1fr}
+ #tga-store .printdetail .cover{max-width:380px;margin:auto}
+ #tga-store .shelf>.spread{flex-wrap:wrap}
+ #tga-store .shelfnav{justify-content:space-between;flex-wrap:wrap}
+}
+@container(max-width:480px){
+ #tga-store .pressings{grid-template-columns:repeat(2,minmax(0,1fr));gap:3.2cqw}
+ #tga-store .shelfnav{width:100%}
+}
+</style>
+<script>
+(()=>{
+const root=document.getElementById('tga-store');
+const el=root.querySelector('.shop');
+const sets=[
+["Folamour","Boiler Room × FLY Open Air 2019","Disco & Funky House",3],
+["KI/KI","Boiler Room × AVA Festival 2024","Trance & High Energy Rave",3],
+["Palms Trax","Boiler Room × Dekmantel 2022","Classic House & Garage",3],
+["Overmono","Boiler Room Manchester","Breaks & Experimental",3],
+["Carista","Boiler Room × Dekmantel 2018","Disco & Funky House",3],
+["Job Jobse","Boiler Room × AVA Festival","Trance & High Energy Rave",3],
+["Peggy Gou","Boiler Room × Dekmantel","Classic House & Garage",3],
+["DJ Heartstring","Boiler Room × AVA Festival 2023","Trance & High Energy Rave",3],
+["Jayda G","Boiler Room × Dekmantel","Disco & Funky House",3],
+["Dee Diggs","Boiler Room × Dekmantel 2022","Disco & Funky House",3],
+["Hunee","Boiler Room × Dekmantel","Disco & Funky House",3],
+["Or:la","Boiler Room × AVA Festival","Breaks & Experimental",3],
+["Denis Sulta","Boiler Room × AVA Festival","Melodic House & Techno",3],
+["KI/KI","Boiler Room Festival Amsterdam: X","Trance & High Energy Rave",3],
+["Folamour","Boiler Room: Streaming from Isolation","Disco & Funky House",3],
+["Palms Trax","Boiler Room × Dekmantel Festival 2018","Classic House & Garage",3],
+["Four Tet","Boiler Room London DJ Set","Breaks & Experimental",3],
+["Kenny Dope","Gonzalez Boiler Room London DJ Set","Classic House & Garage",3],
+["Bonobo","Boiler Room × DGTL Amsterdam 2023","Chill & Organic Electronica",3],
+["Jamie 3:26","Boiler Room London DJ Set","Disco & Funky House",3],
+["Overmono","London Live Set","Breaks & Experimental",3],
+["KI/KI b2b Marlon Hoffstadt","5 Hours On The Beach","Trance & High Energy Rave",3],
+["Tinzo","80s Pop Club Mix at a School Prom","Pop Edits & Party Remixes",3],
+["Marlon Hoffstadt","Awakenings ADE · Gashouder","Trance & High Energy Rave",3],
+["Eats Everything","Boiler Room Bristol DJ Set","Classic House & Garage",1],
+["TSHA","house & rave set in The Lab LDN","Trance & High Energy Rave",2],
+["Malugi b2b Interplanetary Criminal","Club Set From DJ Mag HQ","Breaks & Experimental",2],
+["DJ Maseo","(De La Soul) Boiler Room London DJ Set","Disco & Funky House",3],
+["Eris Drew & Octo Octa","Mixmag · The Mix 043","Breaks & Experimental",1],
+["ANNĒ","Live at the WORK Warehouse","Hard & Driving Techno",1],
+["Dita & Kamma","Dekmantel Ten","Disco & Funky House",1],
+["Tala","House Mix | Boiler Room Beirut","Classic House & Garage",3],
+["Kyle Starkey b2b Bella Claxton","Intercell Melbourne","Hard & Driving Techno",3],
+["Solomun","Boiler Room DJ Set","Classic House & Garage",3],
+["Kiasmos","live for Cercle at Citadelle de Sisteron, France","Minimal & Deep House",3],
+["De la Swing","Elrow Closing Party At Space Ibiza 2016","Hard & Driving Techno",3],
+["Shanti Celeste","Boiler Room × Bass Coast Festival","Disco & Funky House",3],
+["Colyn","Digital DGTL 2020 Livestream","Melodic House & Techno",3],
+["Rebolledo","Mayan Warrior - Burning Man 2024","Disco & Funky House",1],
+["Chris Stussy","Boiler Room: Edinburgh","Minimal & Deep House",3],
+["Purple Disco Machine","Live from Dresden (Glitterbox Virtual Festival)","Disco & Funky House",3],
+["Carlita","Cinecittà, in Rome, Italy for Cercle","Chill & Organic Electronica",2],
+["INFRAVISION","(Pablo Bozzi & Kendal) | Boiler Room × Ulica Elektryków","Trance & High Energy Rave",3],
+["CamelPhat","Live DJ Set From Ushuaïa Ibiza","Melodic House & Techno",2],
+["Parallelle ft Mathilde Marsal","Live set from Cappadocia (Beyond Festival)","Chill & Organic Electronica",2],
+["Honey Dijon","Boiler Room × Sugar Mountain 2018 DJ Set","Classic House & Garage",3],
+["Bonobo","Boiler Room New York DJ Set","Chill & Organic Electronica",3],
+["Greg Wilson","HÖR 40TH ANNIVERSARY @ THE GARAGE LIVERPOOL 05.12.15","Disco & Funky House",1],
+["BIANKA","x RADION April night 12.04","Melodic House & Techno",1],
+["Fred again..","Boiler Room: London","Pop Edits & Party Remixes",3],
+["Bella Claxton","Intercell x Glitch Festival 2025","Trance & High Energy Rave",3],
+["Oliver Koletzki","Deep House Amsterdam DGTL Podcast #007","Melodic House & Techno",3],
+["Four Tet","Boiler Room: Streaming From Isolation | #8","Breaks & Experimental",3],
+["Barry Can't Swim","Live From O2 Academy Brixton","Disco & Funky House",2],
+["Nicolas Jaar","Boiler Room NYC DJ Set at Clown & Sunset Takeover","Breaks & Experimental",3],
+["FKJ","live at Salar de Uyuni in Bolivia for Cercle","Chill & Organic Electronica",3],
+["Angel D'lite","Live @ Lofi Amsterdam 4 Festimi 22.07.23","Trance & High Energy Rave",1],
+["Pabels","Música para Perderse en la Noche // Mixtape #17 by Pabels","Minimal & Deep House",1],
+["Fafi Abdel Nour","Dekmantel Festival 2022","Classic House & Garage",1],
+["Adriatique","Boiler Room Tulum DJ Set","Melodic House & Techno",3],
+["Mona Yim","HÖR - Jun 27 / 2022","Breaks & Experimental",2],
+["El Búho","Boiler Room Tulum x Comunite Live Set","Chill & Organic Electronica",3],
+["Above & Beyond","Guatape, Colombia for Cercle","Trance & High Energy Rave",3],
+["Marsh","House Of Chill (Sirius XM Chill)","Melodic House & Techno",1],
+["Eats Everything","techno set @ ADE 2018","Hard & Driving Techno",2],
+["Young Marco","Boiler Room × Dekmantel 2022","Chill & Organic Electronica",3],
+["Many Møre","Radio w/ Gauss","Minimal & Deep House",1],
+["DJ Tennis","Robot Heart Residency - Oakland 2024","Melodic House & Techno",1],
+["Tinzo","Groovy Disco and R&B Mix at a New York Basement Party","Disco & Funky House",3],
+["Lola Haro","/ June 1 / 4pm-5pm","Disco & Funky House",3],
+["Dixon b2b Âme","Boiler Room × Innervisions DJ Set at ADE 2012","Melodic House & Techno",2],
+["Tale of Us","Boiler Room × Nuits Sonores DJ Set","Melodic House & Techno",3],
+["LAMMER","Euphoric House & Trance DJ Set @ club TURN w/ Friends","Trance & High Energy Rave",3],
+["Derrick Carter","Soulful House | Boiler Room × Ballantine's True Music","Classic House & Garage",3],
+["Stephan Bodzin","Boiler Room Berlin Live Set","Melodic House & Techno",3],
+["KiNK","Boiler Room London Live Set","Classic House & Garage",3],
+["Deborah de Luca","Château de Chambord for Cercle","Hard & Driving Techno",3],
+["Shanti Celeste","Lente Kabinet Festival (28/05/2016)","Disco & Funky House",3],
+["Colyn","Jatayu Earth's Center, in Kerala, India for Cercle","Melodic House & Techno",3],
+["Ross From Friends","Boiler Room London Live Set","Breaks & Experimental",3],
+["Joris Voorn","Grand Palais for Cercle","Melodic House & Techno",3],
+["Claptone","BBC Radio 1 mix (SoundCloud)","Classic House & Garage",3],
+["Purple Disco Machine","The Lab LA","Disco & Funky House",3],
+["Jimi Jules","BBC Radio 1 Essential Mix","Minimal & Deep House",2],
+["Casper Tielrooij","Boiler Room × Dekmantel Festival DJ Set","Classic House & Garage",2],
+["Peggy Gou","Montblanc × Maison Kitsuné · Paris","Classic House & Garage",3],
+["Caribou","Boiler Room: Belfast","Breaks & Experimental",3],
+["Patrice Baumel","Live at Desert Heart Spring 2016","Melodic House & Techno",3],
+["Hunee","Live at Trouw (ADE Closing Night - October 2013)","Disco & Funky House",1],
+["Bonobo","Live At Royal Albert Hall","Chill & Organic Electronica",3],
+["Gui Boratto","Boiler Room São Paulo DJ Set","Melodic House & Techno",3],
+["Bonobo","Mixmag Live 2017 (DJ set)","Chill & Organic Electronica",3],
+["Funk Tribu b2b Pegassi","Intercell x Klokgebouw 2025","Trance & High Energy Rave",3],
+["Ben Böhmer","(Live) | Anjunadeep Open Air: London at The Drumsheds (Official 4K Set)","Melodic House & Techno",3],
+["Oliver Koletzki","Boiler Room Berlin DJ Set","Melodic House & Techno",3],
+["Be Svendsen","live at Mount Nemrut, in Türkiye for Cercle","Chill & Organic Electronica",3],
+["Niconé","Live at Hippie New Year 2016/17","Minimal & Deep House",1],
+["Anja Schneider","Boiler Room Berlin DJ Set","Minimal & Deep House",3],
+["N'to","Jacques in Paris France for cercle","Melodic House & Techno",3],
+["Fatboy Slim","British Airways i360 for Cercle","Breaks & Experimental",3],
+["Alan Fitzpatrick b2b Skream","The Lab LDN 2.0","Hard & Driving Techno",2],
+["Moodman","Boiler Room Tokyo DJ Set","Minimal & Deep House",3],
+["Eli Escobar","House of Yes 3.3.23 · House of Grooves","Disco & Funky House",1],
+["Adriatique","Signal 2108 Alpe d'Huez for Cercle","Melodic House & Techno",3],
+["Mees Salomé","live from De Marktkantine - 27 March 2020","Melodic House & Techno",3],
+["Eelke Kleijn","live at Mont Saint-Michel in Manche, France for Cercle","Melodic House & Techno",3],
+["Young Marco","Lentekabinet 2024 - dekmantel","Chill & Organic Electronica",1],
+["Marlon Hoffstadt","HÖR - Feb 1 / 2023","Trance & High Energy Rave",3],
+["Luuk van Dijk","Dutch Dance Days: Luuk van Dijk SLAM!","Classic House & Garage",2],
+["Tom Trago","Boiler Room DJ Set at ADE","Disco & Funky House",2],
+["Maceo Plex","Boiler Room Berlin DJ Set","Melodic House & Techno",3],
+["Claptone","DJ Awards Exclusive Sunset 2019 - Claptone live @ OD Ocean Drive Sky Bar","Classic House & Garage",2],
+["Technasia","Luciano & Friends, Ushuaia Ibiza 31.08.2012","Hard & Driving Techno",1],
+["Laura Meester","Lowlands · Haciënda","Minimal & Deep House",1],
+["Disclosure","Boiler Room: Streaming From Isolation #13","Classic House & Garage",3],
+["Sven Väth","Boiler Room Berlin Groove Magazine DJ set","Trance & High Energy Rave",3],
+["Kléo","Boiler Room × Eristoff x United Identities: Amsterdam","Disco & Funky House",3],
+["sim0ne","Boiler Room: Melbourne","Trance & High Energy Rave",3],
+["Colyn","for Audio Obscura: Revere Series at Het Scheepvaartmuseum","Melodic House & Techno",3],
+["salute b2b Barry Can't Swim","Live at Lost Sundays (Sydney) 2024","Disco & Funky House",3],
+["Joris Voorn","All Night at Fabric London 08.01.2022 Pt.1","Melodic House & Techno",3],
+["Claptone","The Lab LDN","Classic House & Garage",3],
+["Barry Can't Swim","RA.968","Disco & Funky House",3],
+["Job Jobse","Sleepless Floor, Melt! Festival 2015","Trance & High Energy Rave",1],
+["Charlotte de Witte","Tomorrowland Belgium 2018","Hard & Driving Techno",3],
+["Perdu","... IsBurning #102","Classic House & Garage",1],
+["Jamie xx","Boiler Room Reykjavík DJ Set","Breaks & Experimental",3],
+["Pegassi","FULL SET | DGTL AMSTERDAM 2025 | 19.4.2025","Trance & High Energy Rave",3],
+["Boris Brejcha","Grand Palais in Paris, France for Cercle","Hard & Driving Techno",3],
+["Palms Trax","Boiler Room: Streaming From Isolation | #11","Classic House & Garage",3],
+["Henrik Schwarz","Boiler Room Berlin Live Set","Minimal & Deep House",3],
+["Bonobo & Totally Enormous Extinct Dinosaurs","BBC-R1 Essential Mix - 17/10/2020","Melodic House & Techno",3],
+["Gerd Janson","Boiler Room × Eristoff Belgium - Day/Night","Classic House & Garage",3],
+["Ben Böhmer","live above Cappadocia in Turkey for Cercle","Melodic House & Techno",3],
+["Oliver Koletzki","Time Warp Live Mix","Melodic House & Techno",3],
+["Four Tet","Boiler Room London Live Set","Breaks & Experimental",3],
+["Be Svendsen","Live on Icarus - Burning Man 2016","Chill & Organic Electronica",3],
+["Nightmares on Wax","Boiler Room London DJ Set","Disco & Funky House",3],
+["ARTBAT","Bondinho Pão de Açúcar in Rio de Janeiro, Brazil for Cercle","Melodic House & Techno",3],
+["Nicky Elisabeth","DGTL ADE 2024 17.10.2024","Melodic House & Techno",3],
+["Fatima Yamaha","Boiler Room × Dekmantel Festival Live Set","Melodic House & Techno",3],
+["Alan Fitzpatrick","quality techno DJ set in The Lab LDN","Hard & Driving Techno",2],
+["Moody Mehran","Wildeburg 2024","Trance & High Energy Rave",1],
+["Ellen Allien","Boiler Room Ibiza DJ Set","Hard & Driving Techno",3],
+["Adriatique & Magdalena","Diynamic ADE showcase","Melodic House & Techno",2],
+["Melé","The Lab LA","Disco & Funky House",2],
+["Eelke Kleijn","melodic house set in The Lab LA","Melodic House & Techno",3],
+["ZHU","Hakuba Iwatake in Nagano, Japan for Cercle","Classic House & Garage",3],
+["Marlon Hoffstadt b2b Malugi","Boiler Room London: Club Heart Broken","Trance & High Energy Rave",3],
+["Tinzo","Early 2000s Pop Club Mix at a New York House Party","Pop Edits & Party Remixes",1],
+["Tsepo","STRAF_WERK Rooftop Session - 12-7-2015","Minimal & Deep House",2],
+["Madmotormiquel b2b Nacho Isa","Pink Mammoth - Burning Man 2024","Melodic House & Techno",1],
+["The Blaze","Nuits de Fourvière (Full Show HiRes) - ARTE Concert","Melodic House & Techno",3],
+["Demi Riquísimo b2b Nyra","Live from Lost Village","Disco & Funky House",3],
+["Disclosure","Boiler Room Shanghai DJ Set","Classic House & Garage",3],
+["Sweely","(live) for Mixmag x La Relève présentent : Electronic Subculture","Disco & Funky House",3],
+["Kölsch","Tour Eiffel for Cercle","Melodic House & Techno",2],
+["THC","Dekmantel Podcast 470","Trance & High Energy Rave",1],
+["Solomun","Théâtre Antique d'Orange for Cercle","Classic House & Garage",3],
+["Dave Lee","FKA Joey Negro house & disco set","Disco & Funky House",3],
+["Schrotthagen","Full Set at Ritter Butzke","Hard & Driving Techno",3],
+["Joris Voorn","Live Stream | Audio Obscura at Kinderdijk, Netherlands","Melodic House & Techno",3],
+["Colin Benders","Live Modular Techno Set | Mysteryland 2020 | Modular Mayhem","Hard & Driving Techno",2],
+["Narciss","RA Live - Narciss - Pitch Music & Arts 2024, Australia","Trance & High Energy Rave",1],
+["Job Jobse","Lente Kabinet 2019","Trance & High Energy Rave",1],
+["Charlotte de Witte","Charlotte de Witte @ Dour Festival 2017 on Cercle","Hard & Driving Techno",2],
+["Prunk b2b Chris Stussy","LOVELAND Rooftop Sessions | KINGSDAY APRIL 2020","Minimal & Deep House",3],
+["Jan Blomqvist","live at Tossa de Mar in Spain for Cercle","Melodic House & Techno",3],
+["Carl Cox","Boiler Room Ibiza Villa Takeovers DJ Set","Hard & Driving Techno",3],
+["Peggy Gou","Boiler Room: Streaming From Isolation | #21","Classic House & Garage",3],
+["HVOB","Boiler Room Vienna Live Set","Minimal & Deep House",3],
+["Boris Brejcha","Arènes de Nîmes, in France for Cercle","Hard & Driving Techno",3],
+["Pan-Pot","Musée de l'Air et de l'Espace for Cercle","Hard & Driving Techno",3],
+["Henrik Schwarz","live at Cathédrale de Chartres in France for Cercle","Minimal & Deep House",3],
+["Pablo Bozzi","Boiler Room × Khidi: Tbilisi","Trance & High Energy Rave",3],
+["Gerd Janson","Boiler Room × Sugar Mountain 2018 DJ Set","Classic House & Garage",3],
+["Benwal","Wildeburg 2024","Trance & High Energy Rave",1],
+["Olympe","live set for Klapster at Fabbrica del Vapore Milan","Melodic House & Techno",2],
+["Fred again..","Rooftop Live (Arun’s Roof, London)","Pop Edits & Party Remixes",3],
+["Bella Claxton","Live @ A3 Festival Sunday 1.12.24 (Party Pumpers Mix)","Trance & High Energy Rave",3],
+["Oden & Fatzo","Live Set | Boiler Room × FLY Open Air 2022","Minimal & Deep House",3],
+["Folamour","House, Funk & Disco DJ Set Live From DJ Mag HQ","Disco & Funky House",2],
+["Baba Stiltz","Boiler Room Sugar Mountain Melbourne DJ Set","Minimal & Deep House",3],
+["Nicola Cruz","Boiler Room Tulum x Comunite Live Set","Chill & Organic Electronica",3],
+["FKA.M4A","HÖR 1 Year Anniversary","Trance & High Energy Rave",2],
+["André dancekowski","HÖR - November 6 / 2023","Minimal & Deep House",3],
+["Mr. Mendel","Shourai Sessions, RADION, Amsterdam","Disco & Funky House",2],
+["Essy","Lowlands 2024 (Het Magazijn)","Trance & High Energy Rave",1],
+["Adriatique","Hatshepsut temple, in Luxor, Egypt for Cercle","Melodic House & Techno",3],
+["Mind Against","Boiler Room Berlin DJ Set","Melodic House & Techno",3],
+["Einmusik b2b Jonas Saalbach","live at Preikestolen in Norway for Cercle","Melodic House & Techno",3],
+["Olive Anguz","Awakenings Podcast S400","Classic House & Garage",1],
+["Soul Mass Transit System","Boiler Room: Leeds","Classic House & Garage",3],
+["Kyle Starkey","Soenda Festival (31/05/2025)","Classic House & Garage",1],
+["Gerd Janson","Live from Lost Village","Classic House & Garage",1],
+["Kamma & Masalo","KALA FESTIVAL 2024 - GJIPE BEACH, ALBANIA","Disco & Funky House",1],
+["Kyle Starkey b2b Milion","Intercell x Glitch Festival 2026 (14/08/2026)","Trance & High Energy Rave",3],
+["Novah","Boiler Room x Teletech: London","Hard & Driving Techno",3],
+["Natalie Robinson","Fusion Festival 2023 @ Panne Eichel / Bachstelzen","Classic House & Garage",1],
+["Kyle Starkey","Mixmag Lab London","Trance & High Energy Rave",2],
+["Saidah","Hacienda Lowlands Festival Set 2025","Classic House & Garage",1],
+["NewTone","Wildeburg Helling Sunrise Set 2026","Trance & High Energy Rave",1],
+["Yu Su","Live From The Village","Chill & Organic Electronica",1],
+["Carista","Lago Lago Festival 2026","Disco & Funky House",2],
+["Novah","ERFURT, UNREAL GERMANY (FULL SET)","Hard & Driving Techno",3],
+["Diffrent","Boiler Room: Sheffield Saturday","Classic House & Garage",1],
+["CC:DISCO!","BARBARELLAS CROATIA 2025","Disco & Funky House",1],
+["TDJ","Igloofest Boiler Room","Trance & High Energy Rave",3],
+["Folamour","Cathédrale Saint-Pierre, Geneva, Switzerland for Cercle","Disco & Funky House",3],
+["Héctor Oaks","Cadency × HÖR Radio · 23 Apr 2021","Hard & Driving Techno",1],
+["FJAAK","Awakenings Festival 2025","Hard & Driving Techno",3],
+["Job Jobse","Pitch Music & Arts 2026","Trance & High Energy Rave",3],
+["BELLA","Boiler Room x DGTL Amsterdam 2024","Trance & High Energy Rave",3],
+["ANOTR","Boiler Room: Milan","Disco & Funky House",3],
+["Helena Lauwaert","Wildeburg 2025","Classic House & Garage",1],
+["Tinzo + Jojo","Feel Good Funky House Mix Inside a Circus","Disco & Funky House",2]
+];
+const short=['Pop','Trance','Melodic','Techno','Deep','Disco','Chill','Breaks','House'];
+const categories=["Pop Edits & Party Remixes","Trance & High Energy Rave","Melodic House & Techno","Hard & Driving Techno","Minimal & Deep House","Disco & Funky House","Chill & Organic Electronica","Breaks & Experimental","Classic House & Garage"];
+const genre=i=>short[categories.indexOf(sets[i][2])];
+const all=sets.map((s,i)=>i),pad=n=>String(n).padStart(2,'0'),tau=2*Math.PI;
+const sleeves=[{"number":"001","artist":"Folamour","caption":"FLY Open Air","code":"2019","seed":1,"family":5,"colour":0},{"number":"002","artist":"KI/KI","caption":"AVA Festival","code":"2024","seed":2,"family":1,"colour":1},{"number":"003","artist":"Palms Trax","caption":"Dekmantel","code":"2022","seed":3,"family":8,"colour":2},{"number":"004","artist":"Overmono","caption":"Manchester","code":"Breaks","seed":3581220943,"family":7,"colour":3},{"number":"005","artist":"Carista","caption":"Dekmantel","code":"2018","seed":3353086217,"family":5,"colour":4},{"number":"006","artist":"Job Jobse","caption":"AVA Festival","code":"Trance","seed":88240593,"family":1,"colour":5},{"number":"007","artist":"Peggy Gou","caption":"Dekmantel","code":"House","seed":110189877,"family":8,"colour":6},{"number":"008","artist":"DJ Heartstring","caption":"AVA Festival","code":"2023","seed":865769761,"family":1,"colour":7},{"number":"009","artist":"Jayda G","caption":"Dekmantel","code":"Disco","seed":4045017850,"family":5,"colour":10},{"number":"010","artist":"Dee Diggs","caption":"Dekmantel","code":"2022","seed":2457811645,"family":5,"colour":8},{"number":"011","artist":"Hunee","caption":"Dekmantel","code":"Disco","seed":720587712,"family":5,"colour":9},{"number":"012","artist":"Or:la","caption":"AVA Festival","code":"Breaks","seed":3888762242,"family":7,"colour":11},{"number":"013","artist":"Denis Sulta","caption":"AVA Festival","code":"Melodic","seed":2872634064,"family":2,"colour":0},{"number":"014","artist":"KI/KI","caption":"Amsterdam X","code":"Trance","seed":139624899,"family":1,"colour":6},{"number":"015","artist":"Folamour","caption":"Isolation","code":"Disco","seed":3730851669,"family":5,"colour":1},{"number":"016","artist":"Palms Trax","caption":"Dekmantel","code":"2018","seed":716836093,"family":8,"colour":3},{"number":"017","artist":"Four Tet","caption":"London","code":"Breaks","seed":3441350582,"family":7,"colour":2},{"number":"018","artist":"Kenny Dope","caption":"London","code":"House","seed":2140116995,"family":8,"colour":4},{"number":"019","artist":"Bonobo","caption":"DGTL Amsterdam","code":"2023","seed":3313218290,"family":6,"colour":5},{"number":"020","artist":"Jamie 3:26","caption":"London","code":"Disco","seed":3194893678,"family":5,"colour":11},{"number":"021","artist":"Overmono","caption":"London Live","code":"Breaks","seed":243928038,"family":7,"colour":7},{"number":"022","artist":"KI/KI b2b Marlon Hoffstadt","caption":"On the Beach","code":"Trance","seed":2108698297,"family":1,"colour":8},{"number":"023","artist":"Tinzo","caption":"School Prom","code":"Pop","seed":2735754357,"family":0,"colour":9},{"number":"024","artist":"Marlon Hoffstadt","caption":"Gashouder","code":"Trance","seed":1231188566,"family":1,"colour":10},{"number":"025","artist":"Eats Everything","caption":"Bristol","code":"House","seed":4121568643,"family":8,"colour":11},{"number":"026","artist":"TSHA","caption":"The Lab LDN","code":"Trance","seed":2707059748,"family":1,"colour":0},{"number":"027","artist":"Malugi b2b Interplanetary Criminal","caption":"DJ Mag HQ","code":"Breaks","seed":287333673,"family":7,"colour":1},{"number":"028","artist":"DJ Maseo","caption":"London","code":"Disco","seed":143758880,"family":5,"colour":2},{"number":"029","artist":"Eris Drew & Octo Octa","caption":"Mixmag 043","code":"Breaks","seed":884709569,"family":7,"colour":5},{"number":"030","artist":"ANNĒ","caption":"WORK Warehouse","code":"Techno","seed":3382752273,"family":3,"colour":9},{"number":"031","artist":"Dita & Kamma","caption":"Dekmantel Ten","code":"Disco","seed":2101322733,"family":5,"colour":3},{"number":"032","artist":"Tala","caption":"Beirut","code":"House","seed":3817038056,"family":8,"colour":8},{"number":"033","artist":"Kyle Starkey b2b Bella Claxton","caption":"Intercell","code":"Techno","seed":3949650245,"family":3,"colour":6},{"number":"034","artist":"Solomun","caption":"Boiler Room","code":"House","seed":1911846347,"family":8,"colour":7},{"number":"035","artist":"Kiasmos","caption":"Sisteron","code":"Deep","seed":2653530908,"family":4,"colour":10},{"number":"036","artist":"De la Swing","caption":"Space Ibiza","code":"2016","seed":2331412900,"family":3,"colour":4},{"number":"037","artist":"Shanti Celeste","caption":"Bass Coast","code":"Disco","seed":28074730,"family":5,"colour":5},{"number":"038","artist":"Colyn","caption":"Digital DGTL","code":"2020","seed":1459048573,"family":2,"colour":6},{"number":"039","artist":"Rebolledo","caption":"Mayan Warrior","code":"2024","seed":2357299240,"family":5,"colour":7},{"number":"040","artist":"Chris Stussy","caption":"Edinburgh","code":"Deep","seed":2587721322,"family":4,"colour":8},{"number":"041","artist":"Purple Disco Machine","caption":"Glitterbox","code":"Disco","seed":969371711,"family":5,"colour":2},{"number":"042","artist":"Carlita","caption":"Cinecittà","code":"Chill","seed":1274402208,"family":6,"colour":0},{"number":"043","artist":"INFRAVISION","caption":"Ulica Elektryków","code":"Trance","seed":2723027854,"family":1,"colour":3},{"number":"044","artist":"CamelPhat","caption":"Ushuaïa","code":"Melodic","seed":1793874147,"family":2,"colour":4},{"number":"045","artist":"Parallelle ft Mathilde Marsal","caption":"Cappadocia","code":"Chill","seed":114306656,"family":6,"colour":9},{"number":"046","artist":"Honey Dijon","caption":"Sugar Mountain","code":"2018","seed":1724549928,"family":8,"colour":10},{"number":"047","artist":"Bonobo","caption":"New York","code":"Chill","seed":644023855,"family":6,"colour":1},{"number":"048","artist":"Greg Wilson","caption":"The Garage","code":"Disco","seed":1249470753,"family":5,"colour":6},{"number":"049","artist":"BIANKA","caption":"RADION","code":"Melodic","seed":1114524479,"family":2,"colour":11},{"number":"050","artist":"Fred again..","caption":"London","code":"Pop","seed":1911624583,"family":0,"colour":7},{"number":"051","artist":"Bella Claxton","caption":"Glitch Festival","code":"2025","seed":3880980500,"family":1,"colour":2},{"number":"052","artist":"Oliver Koletzki","caption":"DGTL 007","code":"Melodic","seed":3269319150,"family":2,"colour":10},{"number":"053","artist":"Four Tet","caption":"Isolation 08","code":"Breaks","seed":330117625,"family":7,"colour":8},{"number":"054","artist":"Barry Can't Swim","caption":"O2 Brixton","code":"Disco","seed":971097455,"family":5,"colour":3},{"number":"055","artist":"Nicolas Jaar","caption":"Clown & Sunset","code":"Breaks","seed":1070968796,"family":7,"colour":9},{"number":"056","artist":"FKJ","caption":"Salar de Uyuni","code":"Chill","seed":3169574640,"family":6,"colour":4},{"number":"057","artist":"Angel D'lite","caption":"Lofi Amsterdam","code":"Trance","seed":3809772303,"family":1,"colour":11},{"number":"058","artist":"Pabels","caption":"Mixtape 17","code":"Deep","seed":3963705392,"family":4,"colour":1},{"number":"059","artist":"Fafi Abdel Nour","caption":"Dekmantel","code":"2022","seed":17575962,"family":8,"colour":5},{"number":"060","artist":"Adriatique","caption":"Tulum","code":"Melodic","seed":39232600,"family":2,"colour":7},{"number":"061","artist":"Mona Yim","caption":"HÖR","code":"2022","seed":1786163392,"family":7,"colour":0},{"number":"062","artist":"El Búho","caption":"Comunite","code":"Chill","seed":3368081250,"family":6,"colour":10},{"number":"063","artist":"Above & Beyond","caption":"Guatape","code":"Trance","seed":4270949361,"family":1,"colour":9},{"number":"064","artist":"Marsh","caption":"House of Chill","code":"Melodic","seed":1140217203,"family":2,"colour":5},{"number":"065","artist":"Eats Everything","caption":"ADE","code":"2018","seed":2320506268,"family":3,"colour":8},{"number":"066","artist":"Young Marco","caption":"Dekmantel","code":"2022","seed":4016593601,"family":6,"colour":6},{"number":"067","artist":"Many Møre","caption":"Gauss","code":"Deep","seed":1062640085,"family":4,"colour":11},{"number":"068","artist":"DJ Tennis","caption":"Robot Heart","code":"2024","seed":4087538406,"family":2,"colour":1},{"number":"069","artist":"Tinzo","caption":"Basement Party","code":"Disco","seed":3512692393,"family":5,"colour":4},{"number":"070","artist":"Lola Haro","caption":"June 1","code":"Disco","seed":2559726194,"family":5,"colour":5},{"number":"071","artist":"Dixon b2b Âme","caption":"Innervisions","code":"2012","seed":619752985,"family":2,"colour":2},{"number":"072","artist":"Tale of Us","caption":"Nuits Sonores","code":"Melodic","seed":3420017554,"family":2,"colour":3},{"number":"073","artist":"LAMMER","caption":"Club Turn","code":"Trance","seed":1265869099,"family":1,"colour":0},{"number":"074","artist":"Derrick Carter","caption":"True Music","code":"House","seed":2944169058,"family":8,"colour":1},{"number":"075","artist":"Stephan Bodzin","caption":"Berlin Live","code":"Melodic","seed":3488706219,"family":2,"colour":8},{"number":"076","artist":"KiNK","caption":"London Live","code":"House","seed":3745315729,"family":8,"colour":9},{"number":"077","artist":"Deborah de Luca","caption":"Chambord","code":"Techno","seed":2122038593,"family":3,"colour":7},{"number":"078","artist":"Shanti Celeste","caption":"Lente Kabinet","code":"2016","seed":1112370506,"family":5,"colour":6},{"number":"079","artist":"Colyn","caption":"Kerala","code":"Melodic","seed":717733374,"family":2,"colour":2},{"number":"080","artist":"Ross From Friends","caption":"London Live","code":"Breaks","seed":345843389,"family":7,"colour":10},{"number":"081","artist":"Joris Voorn","caption":"Grand Palais","code":"Melodic","seed":440106797,"family":2,"colour":9},{"number":"082","artist":"Claptone","caption":"BBC Radio 1","code":"House","seed":1767546308,"family":8,"colour":0},{"number":"083","artist":"Purple Disco Machine","caption":"The Lab LA","code":"Disco","seed":154950332,"family":5,"colour":11},{"number":"084","artist":"Jimi Jules","caption":"Essential Mix","code":"Deep","seed":2682183131,"family":4,"colour":3},{"number":"085","artist":"Casper Tielrooij","caption":"Dekmantel","code":"House","seed":2890173112,"family":8,"colour":4},{"number":"086","artist":"Peggy Gou","caption":"Paris","code":"House","seed":2323001823,"family":8,"colour":1},{"number":"087","artist":"Caribou","caption":"Belfast","code":"Breaks","seed":1138119458,"family":7,"colour":6},{"number":"088","artist":"Patrice Baumel","caption":"Desert Heart","code":"2016","seed":405663188,"family":2,"colour":7},{"number":"089","artist":"Hunee","caption":"Trouw","code":"2013","seed":2242439637,"family":5,"colour":8},{"number":"090","artist":"Bonobo","caption":"Royal Albert Hall","code":"Chill","seed":244301752,"family":6,"colour":11},{"number":"091","artist":"Gui Boratto","caption":"São Paulo","code":"Melodic","seed":2157282483,"family":2,"colour":10},{"number":"092","artist":"Bonobo","caption":"Mixmag Live","code":"2017","seed":2427401393,"family":6,"colour":3},{"number":"093","artist":"Funk Tribu b2b Pegassi","caption":"Klokgebouw","code":"2025","seed":3130560347,"family":1,"colour":4},{"number":"094","artist":"Ben Böhmer","caption":"Drumsheds","code":"Melodic","seed":4229231774,"family":2,"colour":5},{"number":"095","artist":"Oliver Koletzki","caption":"Berlin","code":"Melodic","seed":913837154,"family":2,"colour":9},{"number":"096","artist":"Be Svendsen","caption":"Mount Nemrut","code":"Chill","seed":3186350824,"family":6,"colour":2},{"number":"097","artist":"Niconé","caption":"Hippie New Year","code":"2016","seed":180642382,"family":4,"colour":0},{"number":"098","artist":"Anja Schneider","caption":"Berlin","code":"Deep","seed":3567594964,"family":4,"colour":4},{"number":"099","artist":"N'to","caption":"Jacques in Paris","code":"Melodic","seed":740040626,"family":2,"colour":3},{"number":"100","artist":"Fatboy Slim","caption":"i360","code":"Breaks","seed":2441238661,"family":7,"colour":6},{"number":"101","artist":"Alan Fitzpatrick b2b Skream","caption":"The Lab LDN","code":"Techno","seed":2453125775,"family":3,"colour":11},{"number":"102","artist":"Moodman","caption":"Tokyo","code":"Deep","seed":388240046,"family":4,"colour":5},{"number":"103","artist":"Eli Escobar","caption":"House of Yes","code":"Disco","seed":241675685,"family":5,"colour":0},{"number":"104","artist":"Adriatique","caption":"Alpe d’Huez","code":"Melodic","seed":2086699227,"family":2,"colour":8},{"number":"105","artist":"Mees Salomé","caption":"De Marktkantine","code":"2020","seed":1658241799,"family":2,"colour":1},{"number":"106","artist":"Eelke Kleijn","caption":"Mont St-Michel","code":"Melodic","seed":775273703,"family":2,"colour":11},{"number":"107","artist":"Young Marco","caption":"Lente Kabinet","code":"2024","seed":950995,"family":6,"colour":7},{"number":"108","artist":"Marlon Hoffstadt","caption":"HÖR","code":"2023","seed":3748355648,"family":1,"colour":2},{"number":"109","artist":"Luuk van Dijk","caption":"Dutch Dance Days","code":"House","seed":447780964,"family":8,"colour":10},{"number":"110","artist":"Tom Trago","caption":"ADE","code":"Disco","seed":3703827534,"family":5,"colour":9},{"number":"111","artist":"Maceo Plex","caption":"Berlin","code":"Melodic","seed":3251102698,"family":2,"colour":6},{"number":"112","artist":"Claptone","caption":"DJ Awards","code":"2019","seed":3912859592,"family":8,"colour":5},{"number":"113","artist":"Technasia","caption":"Ushuaia Ibiza","code":"2012","seed":344569761,"family":3,"colour":0},{"number":"114","artist":"Laura Meester","caption":"Lowlands","code":"Deep","seed":2636615662,"family":4,"colour":7},{"number":"115","artist":"Disclosure","caption":"Isolation 13","code":"House","seed":3110837527,"family":8,"colour":2},{"number":"116","artist":"Sven Väth","caption":"Berlin","code":"Trance","seed":1217808443,"family":1,"colour":3},{"number":"117","artist":"Kléo","caption":"United Identities","code":"Disco","seed":4133386975,"family":5,"colour":1},{"number":"118","artist":"sim0ne","caption":"Melbourne","code":"Trance","seed":3557880107,"family":1,"colour":4},{"number":"119","artist":"Colyn","caption":"Audio Obscura","code":"Melodic","seed":4115444833,"family":2,"colour":0},{"number":"120","artist":"salute b2b Barry Can't Swim","caption":"Lost Sundays","code":"2024","seed":3969614945,"family":5,"colour":5},{"number":"121","artist":"Joris Voorn","caption":"Fabric","code":"2022","seed":254820946,"family":2,"colour":10},{"number":"122","artist":"Claptone","caption":"The Lab LDN","code":"House","seed":1758292883,"family":8,"colour":8},{"number":"123","artist":"Barry Can't Swim","caption":"RA.968","code":"Disco","seed":3426820805,"family":5,"colour":7},{"number":"124","artist":"Job Jobse","caption":"Melt! Festival","code":"2015","seed":1013799741,"family":1,"colour":9},{"number":"125","artist":"Charlotte de Witte","caption":"Tomorrowland","code":"2018","seed":1951005497,"family":3,"colour":2},{"number":"126","artist":"Perdu","caption":"IsBurning 102","code":"House","seed":716110424,"family":8,"colour":11},{"number":"127","artist":"Jamie xx","caption":"Reykjavík","code":"Breaks","seed":741013372,"family":7,"colour":4},{"number":"128","artist":"Pegassi","caption":"DGTL Amsterdam","code":"2025","seed":2741618357,"family":1,"colour":10},{"number":"129","artist":"Boris Brejcha","caption":"Grand Palais","code":"Techno","seed":993337452,"family":3,"colour":1},{"number":"130","artist":"Palms Trax","caption":"Isolation 11","code":"House","seed":3605039948,"family":8,"colour":6},{"number":"131","artist":"Henrik Schwarz","caption":"Berlin Live","code":"Deep","seed":2570788813,"family":4,"colour":9},{"number":"132","artist":"Bonobo & Totally Enormous Extinct Dinosaurs","caption":"Essential Mix","code":"2020","seed":1521170021,"family":2,"colour":4},{"number":"133","artist":"Gerd Janson","caption":"Belgium","code":"House","seed":1598792745,"family":8,"colour":3},{"number":"134","artist":"Ben Böhmer","caption":"Cappadocia","code":"Melodic","seed":4055219287,"family":2,"colour":2},{"number":"135","artist":"Oliver Koletzki","caption":"Time Warp","code":"Melodic","seed":13465431,"family":2,"colour":1},{"number":"136","artist":"Four Tet","caption":"London Live","code":"Breaks","seed":2495385034,"family":7,"colour":5},{"number":"137","artist":"Be Svendsen","caption":"Burning Man","code":"2016","seed":3806741287,"family":6,"colour":8},{"number":"138","artist":"Nightmares on Wax","caption":"London","code":"Disco","seed":58137,"family":5,"colour":10},{"number":"139","artist":"ARTBAT","caption":"Rio de Janeiro","code":"Melodic","seed":153881395,"family":2,"colour":6},{"number":"140","artist":"Nicky Elisabeth","caption":"DGTL ADE","code":"2024","seed":3752321,"family":2,"colour":11},{"number":"141","artist":"Fatima Yamaha","caption":"Dekmantel","code":"Melodic","seed":2893602983,"family":2,"colour":0},{"number":"142","artist":"Alan Fitzpatrick","caption":"The Lab LDN","code":"Techno","seed":2289489705,"family":3,"colour":3},{"number":"143","artist":"Moody Mehran","caption":"Wildeburg","code":"2024","seed":421801595,"family":1,"colour":7},{"number":"144","artist":"Ellen Allien","caption":"Ibiza","code":"Techno","seed":862597039,"family":3,"colour":5},{"number":"145","artist":"Adriatique & Magdalena","caption":"Diynamic ADE","code":"Melodic","seed":1260370804,"family":2,"colour":9},{"number":"146","artist":"Melé","caption":"The Lab LA","code":"Disco","seed":604021658,"family":5,"colour":6},{"number":"147","artist":"Eelke Kleijn","caption":"The Lab LA","code":"Melodic","seed":1910123613,"family":2,"colour":4},{"number":"148","artist":"ZHU","caption":"Hakuba","code":"House","seed":3250305939,"family":8,"colour":0},{"number":"149","artist":"Marlon Hoffstadt b2b Malugi","caption":"Club Heart Broken","code":"Trance","seed":1945384395,"family":1,"colour":8},{"number":"150","artist":"Tinzo","caption":"NY House Party","code":"Pop","seed":1877907187,"family":0,"colour":10},{"number":"151","artist":"Tsepo","caption":"Straf_Werk","code":"2015","seed":2156568359,"family":4,"colour":2},{"number":"152","artist":"Madmotormiquel b2b Nacho Isa","caption":"Burning Man","code":"2024","seed":3481594828,"family":2,"colour":7},{"number":"153","artist":"The Blaze","caption":"Fourvière","code":"Melodic","seed":505646939,"family":2,"colour":3},{"number":"154","artist":"Demi Riquísimo b2b Nyra","caption":"Lost Village","code":"Disco","seed":1493435265,"family":5,"colour":8},{"number":"155","artist":"Disclosure","caption":"Shanghai","code":"House","seed":1362618311,"family":8,"colour":1},{"number":"156","artist":"Sweely","caption":"Mixmag","code":"Disco","seed":466336518,"family":5,"colour":0},{"number":"157","artist":"Kölsch","caption":"Tour Eiffel","code":"Melodic","seed":4085787597,"family":2,"colour":5},{"number":"158","artist":"THC","caption":"Dekmantel 470","code":"Trance","seed":2115624790,"family":1,"colour":11},{"number":"159","artist":"Solomun","caption":"Orange","code":"House","seed":2465928845,"family":8,"colour":9},{"number":"160","artist":"Dave Lee","caption":"House & Disco","code":"Disco","seed":3857054723,"family":5,"colour":3},{"number":"161","artist":"Schrotthagen","caption":"Ritter Butzke","code":"Techno","seed":2860608340,"family":3,"colour":10},{"number":"162","artist":"Joris Voorn","caption":"Kinderdijk","code":"Melodic","seed":1756713829,"family":2,"colour":5},{"number":"163","artist":"Colin Benders","caption":"Mysteryland","code":"2020","seed":3251055052,"family":3,"colour":11},{"number":"164","artist":"Narciss","caption":"Pitch","code":"2024","seed":814547211,"family":1,"colour":1},{"number":"165","artist":"Job Jobse","caption":"Lente Kabinet","code":"2019","seed":1889654324,"family":1,"colour":6},{"number":"166","artist":"Charlotte de Witte","caption":"Dour Festival","code":"2017","seed":2224349649,"family":3,"colour":7},{"number":"167","artist":"Prunk b2b Chris Stussy","caption":"Loveland","code":"2020","seed":4050317303,"family":4,"colour":2},{"number":"168","artist":"Jan Blomqvist","caption":"Tossa de Mar","code":"Melodic","seed":1545822655,"family":2,"colour":8},{"number":"169","artist":"Carl Cox","caption":"Ibiza","code":"Techno","seed":2907622089,"family":3,"colour":4},{"number":"170","artist":"Peggy Gou","caption":"Isolation 21","code":"House","seed":275914370,"family":8,"colour":11},{"number":"171","artist":"HVOB","caption":"Vienna","code":"Deep","seed":2993671271,"family":4,"colour":6},{"number":"172","artist":"Boris Brejcha","caption":"Nîmes","code":"Techno","seed":760875418,"family":3,"colour":10},{"number":"173","artist":"Pan-Pot","caption":"Musée de l’Air","code":"Techno","seed":3222651456,"family":3,"colour":1},{"number":"174","artist":"Henrik Schwarz","caption":"Chartres","code":"Deep","seed":1738915319,"family":4,"colour":0},{"number":"175","artist":"Pablo Bozzi","caption":"Khidi","code":"Trance","seed":2032452923,"family":1,"colour":5},{"number":"176","artist":"Gerd Janson","caption":"Sugar Mountain","code":"2018","seed":4151574460,"family":8,"colour":7},{"number":"177","artist":"Benwal","caption":"Wildeburg","code":"2024","seed":234354884,"family":1,"colour":4},{"number":"178","artist":"Olympe","caption":"Milan","code":"Melodic","seed":1666028961,"family":2,"colour":0},{"number":"179","artist":"Fred again..","caption":"Rooftop Live","code":"Pop","seed":2437251894,"family":0,"colour":2},{"number":"180","artist":"Bella Claxton","caption":"A3 Festival","code":"Trance","seed":18763669,"family":1,"colour":9},{"number":"181","artist":"Oden & Fatzo","caption":"FLY Open Air","code":"2022","seed":2700751929,"family":4,"colour":3},{"number":"182","artist":"Folamour","caption":"DJ Mag HQ","code":"Disco","seed":2595312889,"family":5,"colour":10},{"number":"183","artist":"Baba Stiltz","caption":"Sugar Mountain","code":"Deep","seed":3580652294,"family":4,"colour":8},{"number":"184","artist":"Nicola Cruz","caption":"Comunite","code":"Chill","seed":2533782875,"family":6,"colour":7},{"number":"185","artist":"FKA.M4A","caption":"HÖR 01","code":"Trance","seed":223465681,"family":1,"colour":11},{"number":"186","artist":"André dancekowski","caption":"HÖR","code":"2023","seed":1349340310,"family":4,"colour":6},{"number":"187","artist":"Mr. Mendel","caption":"Radion","code":"Disco","seed":2655773230,"family":5,"colour":2},{"number":"188","artist":"Essy","caption":"Lowlands","code":"2024","seed":1240914155,"family":1,"colour":1},{"number":"189","artist":"Adriatique","caption":"Luxor","code":"Melodic","seed":4005990847,"family":2,"colour":3},{"number":"190","artist":"Mind Against","caption":"Berlin","code":"Melodic","seed":2074068947,"family":2,"colour":4},{"number":"191","artist":"Einmusik b2b Jonas Saalbach","caption":"Preikestolen","code":"Melodic","seed":971133585,"family":2,"colour":8},{"number":"192","artist":"Olive Anguz","caption":"Awakenings S400","code":"House","seed":491649619,"family":8,"colour":9},{"number":"193","artist":"Soul Mass Transit System","caption":"Leeds","code":"House","seed":126369740,"family":8,"colour":0},{"number":"194","artist":"Kyle Starkey","caption":"Soenda","code":"2025","seed":3258682736,"family":8,"colour":5},{"number":"195","artist":"Gerd Janson","caption":"Lost Village","code":"House","seed":4169201506,"family":8,"colour":10},{"number":"196","artist":"Kamma & Masalo","caption":"Kala Festival","code":"2024","seed":192105637,"family":5,"colour":7},{"number":"197","artist":"Kyle Starkey b2b Milion","caption":"Glitch Festival","code":"2026","seed":2366254392,"family":1,"colour":3},{"number":"198","artist":"Novah","caption":"Teletech","code":"Techno","seed":965944344,"family":3,"colour":2},{"number":"199","artist":"Natalie Robinson","caption":"Fusion Festival","code":"2023","seed":4273724398,"family":8,"colour":6},{"number":"200","artist":"Kyle Starkey","caption":"Mixmag Lab","code":"Trance","seed":1061401420,"family":1,"colour":8},{"number":"201","artist":"Saidah","caption":"Lowlands","code":"2025","seed":1169305178,"family":8,"colour":4},{"number":"202","artist":"NewTone","caption":"Wildeburg","code":"2026","seed":809739518,"family":1,"colour":7},{"number":"203","artist":"Yu Su","caption":"The Village","code":"Chill","seed":641693422,"family":6,"colour":1},{"number":"204","artist":"Carista","caption":"Lago Lago","code":"2026","seed":2001845370,"family":5,"colour":9},{"number":"205","artist":"Novah","caption":"Erfurt","code":"Techno","seed":368039153,"family":3,"colour":5},{"number":"206","artist":"Diffrent","caption":"Sheffield","code":"House","seed":1586450062,"family":8,"colour":8},{"number":"207","artist":"CC:DISCO!","caption":"Barbarellas","code":"2025","seed":1761859980,"family":5,"colour":11},{"number":"208","artist":"TDJ","caption":"Igloofest","code":"Trance","seed":571150994,"family":1,"colour":2},{"number":"209","artist":"Folamour","caption":"Geneva","code":"Disco","seed":945052029,"family":5,"colour":4},{"number":"210","artist":"Héctor Oaks","caption":"HÖR","code":"2021","seed":1460102961,"family":3,"colour":0},{"number":"211","artist":"FJAAK","caption":"Awakenings","code":"2025","seed":3225068562,"family":3,"colour":3},{"number":"212","artist":"Job Jobse","caption":"Pitch","code":"2026","seed":964473288,"family":1,"colour":10},{"number":"213","artist":"BELLA","caption":"DGTL Amsterdam","code":"2024","seed":3523174298,"family":1,"colour":6},{"number":"214","artist":"ANOTR","caption":"Milan","code":"Disco","seed":3516960293,"family":5,"colour":1},{"number":"215","artist":"Helena Lauwaert","caption":"Wildeburg","code":"2025","seed":3581299286,"family":8,"colour":7},{"number":"216","artist":"Tinzo + Jojo","caption":"Circus","code":"Disco","seed":4248028822,"family":5,"colour":2}];
+const posters=[{"artist":"Dekmantel","caption":"Amsterdam","code":"NL","colour":1,"number":"F01","festival":true,"family":0},{"artist":"AVA","caption":"Belfast","code":"UK","colour":4,"number":"F02","festival":true,"family":1},{"artist":"Overbruggen","caption":"Pllek","code":"Amsterdam","colour":5,"number":"F03","festival":true,"family":2}];
+const inks=[
+ ['Vermilion','#ff6039','#411917','#ffb8a6'],
+ ['Iris','#ad91f7','#241151','#f2e8ff'],
+ ['Marigold','#f8ca45','#113c32','#f56b36'],
+ ['Glacier','#9dd2e8','#192354','#f5ffd7'],
+ ['Peony','#f394ba','#5c142f','#ffe0ac'],
+ ['Chartreuse','#d6e861','#143e33','#fd8648'],
+ ['Pine','#154937','#ddf080','#fe9b69'],
+ ['Ultramarine','#3534a2','#f6e8c2','#f8969d'],
+ ['Carbon','#272429','#ffd4ad','#ff6b45'],
+ ['Clay','#ffab83','#612137','#f7e894'],
+ ['Lagoon','#78d8c6','#163542','#f9ff9d'],
+ ['Orchid','#662056','#fac0e4','#fb862e']
+];
+const families=['Confetti','Orbit','Contour','Teeth','Echo','Bloom','Tide','Cut','Tile'];
+function design(g,d){
+ const {family:k,seed,colour}=d;
+ const [,paper,ink,pop]=inks[colour];
+ let x=seed;
+ function unit(){x=(Math.imul(x,1664525)+1013904223)>>>0;return x/4294967296}
+ const a=unit(),b=unit(),c=unit(),u=unit(),twist=(unit()-.5)*1.8;
+ const tau=Math.PI*2;
+ function oval(x,y,r,h,angle,fill){g.fillStyle=fill;g.beginPath();g.ellipse(x,y,r,h,angle,0,tau);g.fill()}
+ function dot(x,y,r,f){oval(x,y,r,r,0,f)}
+ function rect(x,y,w,h,f){g.fillStyle=f;g.fillRect(x,y,w,h)}
+ function path(col,width){g.lineWidth=width;g.strokeStyle=col;g.stroke()}
+ g.save();g.translate(500,d.artist.length>=18?385:411);if(d.artist.length>=18)g.scale(.86,.86);
+ g.save();
+ if(k===5){
+  const petals=seed===1?23:9+Math.floor(a*17),angle=seed===1?.52:twist*.77;
+  for(let i=0;i<petals;i++){g.rotate(tau/petals);oval(145,0,161,Math.min(83,760/petals),angle,ink)}
+  const m=seed===1?23:Math.floor(petals*(.59+.62*b));
+  g.rotate(c);
+  for(let i=0;i<m;i++){g.rotate(tau/m);oval(86,0,102+b*18,Math.min(45,458/m),angle*1.14,pop)}
+  dot(0,0,49+42*u,ink);dot(0,0,16+26*c,paper)
+ }else if(k===1){
+  g.rotate(twist);
+  const n=seed===2?24:13+Math.floor(a*18);
+  dot(0,0,145+b*110,pop);
+  for(let i=0;i<n;i++){
+   g.rotate((seed===2?.095:Math.PI*(.55+.67*u)/n));
+   g.beginPath();g.ellipse(0,0,300-i*.65,43+119*c+i*(2.5+b),0,0,tau);path(ink,5.6+2*b)
+  }
+  dot(0,0,42+38*a,paper);dot(0,0,22+10*a,ink)
+ }else if(k===8){
+  const count=seed===3?2:a<.44?2:a<.84?3:4,sz=580/count;
+  for(let ix=0;ix<count;ix++)for(let iy=0;iy<count;iy++){
+   const offX=(ix-(count-1)/2)*sz,offY=(iy-(count-1)/2)*sz;
+   g.save();g.translate(offX,offY);g.rotate(seed===3?Math.atan2(offY,offX):twist+ix*(.62+c*1.7)+iy*(1.1+b));
+   const r=sz*(.45+.076*u);
+   dot(0,0,r,ink);dot(r*.32,0,r*(.58+.07*b),pop);dot(r*.58,0,r*.31,paper);
+   if(u>.3)dot(r*.67,0,r*.16,ink);g.restore()
+  }
+ }else if(k===2){
+  const n=17+Math.floor(10*b),peaks=3+Math.floor(6*a);
+  g.rotate(twist);dot(0,0,132+61*u,pop);
+  for(let i=0;i<n;i++){
+   g.beginPath();for(let j=0;j<=300;j++){
+    const t=j/300*tau,r=(60+200*i/n)*(1+.11*Math.cos(peaks*t+i*(.07+c*.13))+.077*Math.sin(3*t-twist*i*.26));
+    g.lineTo(r*Math.cos(t),r*Math.sin(t))
+   }
+   g.closePath();path(ink,5+u*2)
+  }
+  dot(0,0,24,ink)
+ }else if(k===3){
+  const n=10+Math.floor(20*b);
+  g.rotate(twist);dot(0,0,267,ink);
+  for(let i=0;i<n;i++){
+   g.rotate(tau/n);g.save();g.translate(204,0);g.rotate(twist*.52);rect(-88,-340/n,189,680/n,paper);rect(-3,-300/n,108,390/n,pop);g.restore()
+  }
+  dot(0,0,99+30*a,pop);dot(0,0,80+18*c,ink);dot(0,0,22,paper)
+ }else if(k===4){
+  const n=7+Math.floor(8*b);
+  g.rotate(twist);g.scale(.96,.96);
+  for(const sign of [1,-1]){
+   g.save();g.scale(sign,sign);g.translate(128,0);g.rotate(a*.8);
+   for(let j=0;j<n;j++){
+    g.beginPath();g.arc(0,0,174-j*147/n,Math.PI*(.5+c*.22),Math.PI*(2.47-u*.25));
+    path(j===Math.floor(n/2)?pop:ink,96/n)
+   }
+   dot(0,0,20,pop);g.restore()
+  }
+ }else if(k===6){
+  const n=15+Math.floor(9*b);
+  g.rotate(twist*.45);dot(0,0,284,pop);
+  g.beginPath();g.arc(0,0,284,0,tau);g.clip();
+  for(let i=-n;i<=n;i++){
+   g.beginPath();for(let j=-290;j<=290;j+=2){
+    g.lineTo(j,i*355/n+Math.cos(j*(.01+.009*a)+i*(.18+.16*c))*58+Math.sin(j*.025+u*6)*22)
+   }path(ink,202/n)
+  }
+ }else if(k===7){
+  const n=11+Math.floor(10*b);
+  g.rotate(twist*.54);dot(0,0,260,pop);
+  for(let i=0;i<n;i++){
+   const y=-275+(i+.5)*550/n,w=Math.sqrt(282*282-y*y),delta=Math.sin(i*(a*2+.6)+c*tau)*50;
+   rect(-w+delta,y-251/n,w*2,502/n,ink);
+   rect(-w*.5+delta,y-251/n,w*.3,502/n,paper)
+  }
+ }else{
+  const n=5+Math.floor(a*6);
+  g.rotate(twist);
+  for(let j=0;j<n;j++){
+   g.rotate(tau/n);oval(138,0,171,24+55*b,twist*.45,ink);
+   dot(228,0,19+13*c,pop);dot(123,0,19,paper)
+  }
+  dot(0,0,76,pop);dot(0,0,28,ink)
+ }
+ g.restore();
+ if(seed>3){
+  const cut=(seed>>>5)%7;
+  if(cut===1||cut===2||cut===3){
+   g.save();g.rotate(twist*1.6);rect(-360,-14,720,28,paper);
+   if(cut===2){
+    rect(-14,-355,28,710,paper);dot(0,0,66,paper);dot(0,0,37,ink)
+   }else if(cut===3){
+    rect(-360,93,720,22,paper);rect(-360,-115,720,22,paper);
+    dot(0,0,73,ink);dot(0,0,46,pop)
+   }
+   g.restore()
+  }else if(cut===4){
+   dot(0,0,104+54*b,paper);dot(0,0,76+35*b,ink);dot(0,0,32+25*c,pop);
+   dot(0,0,14,paper)
+  }else if(cut===5){
+   g.save();g.rotate(twist);
+   g.beginPath();g.moveTo(0,0);g.arc(0,0,354,0,.62*Math.PI);g.closePath();g.fillStyle=paper;g.fill();
+   dot(99,154,89,pop);dot(99,154,30,ink);g.restore()
+  }
+ }
+ g.restore()
+}
+function letterpress(g,d){
+ const [,paper,ink]=inks[d.colour];
+ function write(str,x,y,sz,w,style='mono',align='left'){
+  g.font='bold '+sz+'px '+(style==='mono'?'monospace':'Arial');g.textAlign=align;
+  g.letterSpacing=style==='mono'?'1px':(-sz*.071)+'px';g.fillStyle=ink;g.fillText(str,x,y,w)
+ }
+ for(let k=0;k<4;k++){g.strokeStyle=ink;g.lineWidth=3.8;g.beginPath();g.arc(69,53,5+6*k,0,Math.PI*2);g.stroke()}
+ write(d.festival?'TGA  /  FESTIVAL EDITION':'TGA  /  DJ SET',113,66,35,670);
+ write('Nº '+d.number,954,66,35,174,'mono','right');
+ if(d.artist.length<18)write(d.artist,38,866,163,915,'title');
+ else{
+  const words=d.artist.split(' ');let best=1,score=Infinity;
+  for(let j=1;j<words.length;j++){
+    let left=words.slice(0,j).join(' '),right=words.slice(j).join(' ');
+    let weight=Math.abs(left.length-right.length)-(['&','b2b','ft'].includes(words[j])?6:0);
+    if(weight<score){score=weight;best=j}
+  }
+  write(words.slice(0,best).join(' '),42,784,89,909,'title');
+  write(words.slice(best).join(' '),42,872,89,909,'title')
+ }
+ g.fillStyle=ink;g.fillRect(46,909,908,4);
+ write(d.caption.toUpperCase(),46,964,35,570);write(d.code.toUpperCase(),954,964,35,303,'mono','right')
+}
+function sleeve(g,d,shapeOnly=false){
+ g.save();g.scale(g.canvas.width/1000,g.canvas.height/1000);
+ g.fillStyle=inks[d.colour][1];g.fillRect(0,0,1000,1000);
+ if(d.festival)motif(g,d.family,500,411,256);
+ else design(g,d);
+ if(!shapeOnly){
+  noise(g,g.canvas.width,g.canvas.height,29);
+  letterpress(g,d)
+ }
+ g.restore()
+}
+const symbols={'play':'▶','pause':'Ⅱ','skip-forward':'▸▸','skip-back':'◂◂','arrow-left':'←','arrow-right':'→','arrow-up-right':'↗','plus':'+','shuffle':'⤨','chevron-down':'⌄','x':'×','mail':'✉','list-music':'☷','list-plus':'+','check':'✓','search':'⌕','minus':'−','download':'↓','upload':'↑','maximize-2':'↗','trash-2':'×','chevron-up':'⌃'};
+const ic=n=>`<i data-lucide="${n}" aria-hidden="true">${symbols[n]||''}</i>`;
+const cover=i=>`<canvas class="cover" width="600" height="600" data-cover="${i}" aria-hidden="true"></canvas>`;
+const btn=(a,icon,label,cls='circle')=>`<button class="${cls}" data-act="${a}" aria-label="${label}">${ic(icon)}</button>`;
+const select=(key,label,opts,value)=>`<label class="choice ${key==='source'?'source':''}">${value}${ic('chevron-down')}<select data-change="${key}" aria-label="${label}">${opts.map(o=>`<option ${o===value?'selected':''}>${o}</option>`).join('')}</select></label>`;
+const artCache=new Map();
+function noise(c,w,h,amount){
+ const pixels=c.getImageData(0,0,w,h),a=pixels.data;
+ let seed=71234;
+ for(let j=0;j<a.length;j+=4){
+  seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+  let n=(seed/4294967296-.5)*amount;
+  a[j]+=n;a[j+1]+=n;a[j+2]+=n
+ }
+ c.putImageData(pixels,0,0)
+}
+function paint(el){
+ const i=+el.dataset.cover,ctx=el.getContext('2d');
+ if(!artCache.has(i)){
+  const c=document.createElement('canvas');c.width=c.height=600;
+  sleeve(c.getContext('2d'),sleeves[i]);
+  if(artCache.size>=26)artCache.delete(artCache.keys().next().value);
+  artCache.set(i,c)
+ }
+ ctx.drawImage(artCache.get(i),0,0)
+}
+function canvasSize(el){
+ const w=el.clientWidth,h=el.clientHeight;
+ if(!w||!h)return;
+ el.width=w*2;el.height=h*2;
+ const g=el.getContext('2d');g.scale(2,2);
+ return {g,w,h}
+}
+function poster(el,stock,which){
+ const size=canvasSize(el);if(!size)return;
+ const {g,w,h}=size,small=root.clientWidth<=670;
+ g.fillStyle=stock;g.fillRect(0,0,w,h);
+ const top=el.nextElementSibling.offsetTop+el.nextElementSibling.offsetHeight+6;
+ const bottom=el.parentElement.lastElementChild.offsetTop-5;
+ g.save();g.translate(w*(small?.802:.51),small?h*.475:(top+bottom)/2);
+ const r=small?Math.min(w*.202,h*.203):Math.min(w*.419,(bottom-top)*.422);
+ g.scale(r,r);g.rotate(-.26);
+ g.fillStyle=which?'#ffcd17':'#ff5124';g.beginPath();g.arc(.35,-.18,.74,0,tau);g.fill();
+ g.fillStyle='#251675';
+ const n=which?11:16;
+ for(let j=0;j<n;j++){
+  g.rotate(tau/n);g.beginPath();g.moveTo(0,0);g.bezierCurveTo(.47,-.02,.92,-.72,1.14,-.27);g.bezierCurveTo(.92,-.45,.42,.39,0,0);g.fill()
+ }
+ g.fillStyle='#fffbca';g.beginPath();g.arc(0,0,.26,0,tau);g.fill();
+ g.fillStyle='#251675';g.beginPath();g.arc(0,0,.118,0,tau);g.fill();
+ g.restore();noise(g,el.width,el.height,33)
+}
+const titles=['Record bin','List','Artists','Heatmaps','Suggest'];
+
+const html=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const norm=v=>v.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().trim();
+const artists=[...new Set(sets.flatMap(a=>a[0].split(' b2b ')))].sort((a,b)=>a.localeCompare(b,'en'));
+const members=a=>all.filter(i=>sets[i][0].split(' b2b ').includes(a));
+const byArtist=a=>members(a).length;
+const heat=['Blazing','Hot','OK','Nahh','Unrated'];
+const paints=['#ce351d','#ffae38','#fae292','#a1b7ff','#e1dfd7'];
+const structure=(name,city,stock,ids)=>({name,city,stock,date:'Archive picks · All years',rows:ids.map((id,j)=>({artist:sets[id][0],id,rating:Math.floor(j/2),stage:['Grove','Hall','Garden'][j%3],start:[840,870,840,930,960,945][j],end:[930,960,945,1020,1050,1050][j]}))});
+const festivals=[structure('Dekmantel','Amsterdam','#c3afff',[2,4,8,6,9,10]),structure('AVA','Belfast','#ff9d87',[1,7,5,11,12]),{name:'Overbruggen',city:'Pllek, Amsterdam',stock:'#e3e87c',date:'24 Oct 2026',rows:['Kyle Starkey','Olive Anguz','Club Angel','CVNTS','Entasia','Ned Bennett','Inafekt','Sensu','NewTone','STÜM','WOLTERS'].map((artist,j)=>({artist,rating:j<2?0:4,id:members(artist)[0]}))}];
+const state={format:"Rows",page:0,tab:'',id:0,current:null,mode:'',playing:false,progress:0,source:'SoundCloud',filter:'All genres',q:'',cat:'All genres',sort:'Featured',artist:'',letter:'All',aQuery:'',pageNo:0,artistPage:0,f:0,view:'Lineup',order:'By heat',queue:[],history:[],csv:'',err:'',form:['','',''],draft:false,custom:null,notice:'',stage:0,artistSort:'Picks',exp:false};
+const s=state;
+const currentFest=()=>s.f===3?s.custom:festivals[s.f];
+const possible=i=>[['SoundCloud',1],['YouTube',2]].filter(([n,b])=>sets[i][3]&b).map(v=>v[0]);
+const choose=i=>{const a=possible(i);return a.length===1?`<span class="source">${a[0]}</span>`:select('source','Playback source',a,s.source)};
+const cycle=(ids,id)=>{let ix=ids.indexOf(id);return ix<0?ids:[...ids.slice(ix+1),...ids.slice(0,ix)]};
+const action=(a,label,cls='plain')=>`<button data-act="${a}" class="${cls}">${label}</button>`;
+const tabset=(key,values,v)=>`<div class="row tabs">${values.map(o=>`<button data-act="${key}:${o}" aria-pressed="${v===o}">${o}</button>`).join('')}</div>`;
+const title=(label,n)=>`<div><div class="cap hot serial">${label}</div><h1 class="title">${n}</h1></div>`;
+const search=(field,placeholder)=>`<label class="field">${ic('search')}<input type="search" data-input="${field}" value="${html(s[field])}" aria-label="${placeholder}" placeholder="${placeholder}"></label>`;
+const pickbox=(k,n,options,v)=>select(k,n,options,v).replace('class="choice','class="selectbox choice');
+const bin=()=>all.filter(i=>s.filter==='All genres'||genre(i)===s.filter);
+const size=n=>n.length>11?'long':n.length>7?'medium':'';
+const isPlaying=i=>s.current===i&&s.playing;
+const playIcon=i=>isPlaying(i)?'pause':'play';
+const largePlay=i=>action('play:'+i,ic(playIcon(i))+(isPlaying(i)?'Pause':'Play set'),'primary fill');
+const add=i=>s.current===i?btn('player','list-music','Open queue'): `<button class="circle" data-act="add:${i}" aria-label="${s.queue.includes(i)?'Remove from':'Add to'} queue · ${html(sets[i][0])}" aria-pressed="${s.queue.includes(i)}">${ic(s.queue.includes(i)?'check':'list-plus')}</button>`;
+const goNav=(n,cls='')=>`<button class="${cls}" data-act="nav:${n}" ${s.page===n?'aria-current="page"':''}>${n===4?ic('plus'):''}${titles[n]}</button>`;
+function header(){
+ return `<div class="head"><button class="logo" data-act="nav:0"><span class="mark"></span>The Groove Archive</button><nav aria-label="Main">${[0,1,2,3].map(n=>goNav(n)).join('')}</nav>${btn('search','search','Search the archive','searchBtn')}${goNav(4,'suggest')}</div>`
+}
+function home(){
+ const i=s.id,[name,label]=sets[i],picks=cycle(bin(),i).slice(0,6);
+ return `<div class="hero"><div class="copy">
+ <div class="cap hot serial">Record bin &nbsp; / &nbsp; Nº ${sleeves[i].number}</div>
+ <h1 class="display ${size(name)}">${html(name)}</h1>
+ <div class="details">${html(label)}</div><div class="style dim">${sets[i][2]}</div>
+ <div class="row buttons">${largePlay(i)}${btn('prev','arrow-left','Previous sleeve')}${btn('next','arrow-right','Next sleeve')}${btn('random','shuffle','Surprise me')}</div>
+ ${choose(i)}</div><div class="turntable" style="--label:${inks[sleeves[i].colour][1]}"><div class="disk"></div>${cover(i)}</div></div>
+ <div class="shelf"><div class="row spread"><h2>Keep digging</h2><div class="row shelfnav">${select('filter','Filter record bin',['All genres',...short.slice().sort()],s.filter)}${action('wall','All sleeves '+ic('arrow-up-right'),'plain hot')}</div></div>
+ <div class="thumbs">${picks.map(j=>action('pick:'+j,cover(j)+`<span>${html(sets[j][0])}</span>`,'')).join('')}</div></div>
+ <button class="banner" data-act="nav:3"><span class="caption"><span class="cap">Explore the heatmaps</span><strong>Festival Editions</strong></span><canvas class="strip" aria-hidden="true"></canvas><span class="circle">${ic('arrow-up-right')}</span></button>`
+}
+function pagebar(total,number,count,key){
+ if(total<=count)return '';
+ return `<div class="row spread paging"><span class="dim cap">${number*count+1}–${Math.min(total,(number+1)*count)} of ${total}</span><div class="row">${btn(key+':-1','arrow-left','Previous page').replace('<button',number===0?'<button disabled':'<button')}${btn(key+':1','arrow-right','Next page').replace('<button',total<=(number+1)*count?'<button disabled':'<button')}</div></div>`
+}
+function track(i){
+ const [a,t,g]=sets[i];
+ return `<div class="track"><span class="cap num dim">${sleeves[i].number}</span>${cover(i)}<button class="name" data-act="detail:${i}"><b class="${s.current===i?'hot':''}">${html(a)}</b><small>${html(t)}</small></button>${action('genre:'+i,g,'genre')}${btn('play:'+i,playIcon(i),(isPlaying(i)?'Pause ':'Play ')+html(a),'circle fill')}${add(i)}</div>`
+}
+function filtered(){
+ const qs=norm(s.q).split(/\s+/);
+ const ids=all.filter(i=>(!s.artist||sets[i][0].split(' b2b ').includes(s.artist))&&(s.cat==='All genres'||sets[i][2]===s.cat)&&qs.every(q=>norm(sets[i].slice(0,3).join(' ')).includes(q)));
+ if(s.sort==='Artist A–Z')ids.sort((a,b)=>sets[a][0].localeCompare(sets[b][0]));
+ return ids
+}
+function results(){
+ const ids=filtered(),wall=s.format==='Sleeves',limit=wall?12:6;
+ const chunk=ids.slice(s.pageNo*limit,(s.pageNo+1)*limit);
+ const art=wall?'<div class="pressings">'+chunk.map(i=>'<button data-act="inspect:'+i+'" aria-label="'+html(sets[i][0]+' · '+sets[i][1])+'">'+cover(i)+'</button>').join('')+'</div>':'<div>'+chunk.map(track).join('')+'</div>';
+ return `<div class="row spread wraprow"><div class="cap dim">${ids.length} ${ids.length===1?'set':'sets'}</div>${s.artist||s.q||s.cat!=='All genres'?action('clear','Clear filters','plain hot'):''}${tabset('format',['Rows','Sleeves'],s.format)}</div>`+(ids.length?art+pagebar(ids.length,s.pageNo,limit,'listpage'):`<p class="empty">No sets found. Try a different artist or genre.</p>`)
+}
+function list(){
+ return `<div class="wrap"><div class="row spread end">${title(s.artist?'Artist collection':'The catalogue',html(s.artist||(s.format==='Rows'?'Set list':'Sleeve gallery')))}${s.artist?action('nav:2',ic('arrow-left')+' Artists'):select('sort','Order sets',['Featured','Artist A–Z'],s.sort)}</div>
+ <div class="row tools">${search('q','Search sets, artists or events')}${pickbox('cat','Filter genre',['All genres',...categories.slice().sort()],s.cat)}</div><div class="results" aria-live="polite">${results()}</div></div>`
+}
+function artistResults(){
+ let ids=artists.map((a,i)=>i).filter(i=>(s.letter==='All'||norm(artists[i]).startsWith(s.letter.toLowerCase()))&&norm(artists[i]).includes(norm(s.aQuery)));
+ if(s.artistSort==='Picks')ids.sort((a,b)=>members(artists[a])[0]-members(artists[b])[0]);
+ const per=18;
+ return ids.length?`<div class="index">${ids.slice(s.artistPage*per,s.artistPage*per+per).map(i=>action('artist:'+i,`${html(artists[i])}<sup>${byArtist(artists[i])}</sup>`,s.artistSort==='Picks'?members(artists[i])[0]<5?'big':members(artists[i])[0]<12?'':'little':'little')).join('')}</div>`+pagebar(ids.length,s.artistPage,per,'artistpage'):'<p class="empty">No matching artists.</p>'
+}
+function artistIndex(){
+ return `<div class="wrap"><div class="row spread end">${title('The artist index','Artists')}${tabset('artistSort',['Picks','A–Z'],s.artistSort)}</div>
+ <div class="row tools">${search('aQuery','Find an artist')}</div>
+ <div class="abc">${['All',...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map(l=>`<button ${l!=='All'&&!artists.some(a=>norm(a).startsWith(l.toLowerCase()))?'disabled':''} data-act="letter:${l}" aria-pressed="${s.letter===l}">${l}</button>`).join('')}</div>
+ <div class="results" aria-live="polite">${artistResults()}</div></div>`
+}
+function mini(){
+ const i=s.current;if(i===null||s.mode==='player')return '';
+ return `<div class="mini row">${cover(i)}<button class="song" data-act="player" aria-label="Expand player"><b>${html(sets[i][0])}</b><small>${html(sets[i][1])}</small></button>${choose(i)}
+ ${btn('toggle',playIcon(i),s.playing?'Pause':'Play','primary fill')}${btn('skip','skip-forward','Next set')}${btn('player','list-music','Open queue'+(s.queue.length?' · '+s.queue.length:''))}</div>`
+}
+function player(){
+ const i=s.current;
+ const bars=Array.from({length:112},(_,j)=>`<i style="height:${14+Math.round(71*Math.abs(.24+.54*Math.cos(j*.81+i)*Math.sin(j*.159)+.22*Math.sin(j*3.89)))}%"></i>`).join('');
+ const upcoming=[...s.queue,...cycle(all,i).filter(j=>!s.queue.includes(j))];
+ return `<div class="wrap"><div class="row spread"><span class="cap hot serial">Listening room</span>${action('close',ic('minus')+' Minimize')}</div>
+ <div class="listen">${cover(i)}<div><div class="cap dim">${s.playing?'Now playing':'Paused'} &nbsp; / &nbsp; Nº ${sleeves[i].number}</div><h1 class="title">${html(sets[i][0])}</h1><p>${html(sets[i][1])}</p>
+ <div class="wave">${bars}<input type="range" min="0" max="100" value="${s.progress}" data-input="progress" aria-label="Seek through set"></div>
+ <div class="row spread"><span class="cap dim" data-percent>${s.progress}%</span>${choose(i)}</div>
+ <div class="row controls">${btn('backtrack','skip-back','Previous set')}${btn('toggle',playIcon(i),s.playing?'Pause':'Play','primary fill')}${btn('skip','skip-forward','Next set')}</div></div></div>
+ <div class="row spread"><h2 class="subhead">Up next</h2>${s.queue.length?action('empty','Clear queue'):action('nav:1','Find more sets '+ic('arrow-up-right'))}</div><div>${upcoming.slice(0,Math.max(3,s.queue.length)).map(track).join('')}</div></div>`
+}
+const ratingsLabel=r=>`<span class="rating r${r}">${heat[r]}</span>`;
+
+function motif(g,k,x,y,r){
+ g.save();g.translate(x,y);g.scale(r,r);g.rotate(-.27);
+ const disk=(x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,tau);g.fill()};
+ if(k===0){
+  disk(.35,-.18,.74,'#ff5124');g.fillStyle='#251675';
+  for(let n=0;n<16;n++){g.rotate(tau/16);g.beginPath();g.moveTo(0,0);g.bezierCurveTo(.47,-.02,.92,-.72,1.14,-.27);g.bezierCurveTo(.92,-.45,.42,.39,0,0);g.fill()}
+  disk(0,0,.26,'#fffbca');disk(0,0,.118,'#251675')
+ }else if(k===1){
+  disk(0,0,1.03,'#ffdf40');g.strokeStyle='#7f1731';g.lineWidth=.039;
+  for(let i=0;i<22;i++){g.rotate(.15);g.beginPath();g.ellipse(.03,0,1.14,.36,0,0,tau);g.stroke()}
+  disk(0,0,.25,'#ff9d87');disk(0,0,.1,'#7f1731')
+ }else{
+  for(let j=0;j<4;j++){g.rotate(tau/4);disk(.45,.45,.58,'#06463d');disk(.56,.56,.32,'#ff7749');disk(.61,.61,.17,'#e3e87c')}
+ }
+ g.restore()
+}
+function drawPrint(c){
+ if(c.classList.contains('ticketArt')){
+  c.width=c.height=360;motif(c.getContext('2d'),s.f,180,180,144);return
+ }
+ const k=+c.dataset.k||0,f=festivals[k];const g=c.getContext('2d');
+ if(c.classList.contains('strip')){
+  c.width=760;c.height=200;
+  g.fillStyle='#c9b6ff';g.fillRect(0,0,760,200);
+  motif(g,0,420,163,208);noise(g,760,200,25);return
+ }
+ c.width=c.height=720;sleeve(g,posters[k])
+}
+function gallery(){
+ return `<div class="wrap"><div class="row spread end">${title('Heatmaps','Festival Editions')}${action('custom',ic('plus')+' Make your own','primary')}</div>
+ <div class="posters">${festivals.map((f,k)=>`<button data-act="festival:${k}" aria-label="Open ${f.name}"><canvas class="flyer" data-k="${k}" aria-hidden="true"></canvas>
+ <span class="row spread note"><b>${f.name}</b>${ic('arrow-up-right')}</span><span class="note">${k===2?'24 Oct 2026 · Lineup':'Lineup & sample timetable'}</span></button>`).join('')}</div>
+ <div class="row spread tip wraprow"><p class="copytext">Turn a festival lineup or schedule into a colour-coded poster.</p>${action('custom','Open generator '+ic('arrow-right'))}</div></div>`
+}
+const timed=f=>f.rows.every(r=>r.stage&&Number.isFinite(r.start)&&Number.isFinite(r.end));
+const ordered=f=>f.rows.slice().sort((a,b)=>(s.order==='By heat'?a.rating-b.rating:0)||a.artist.localeCompare(b.artist));
+function legend(){return `<div class="legend">${heat.map((r,j)=>ratingsLabel(j)).join('')}</div>`}
+const clock=m=>pad(Math.floor(m/60)%24)+':'+pad(m%60);
+function gridInfo(f){
+ const rows=f.rows.map(r=>({...r}));
+ if(rows.some(r=>r.start>=1080)&&rows.every(r=>r.start>=720||r.start<480))rows.forEach(r=>{if(r.start<480){r.start+=1440;r.end+=1440}});
+ return {rows,stages:[...new Set(rows.map(r=>r.stage))],start:Math.floor(Math.min(...rows.map(r=>r.start))/60)*60,end:Math.ceil(Math.max(...rows.map(r=>r.end))/60)*60}
+}
+function timetable(f){
+ const {rows,stages,start,end}=gridInfo(f);
+ const per=root.clientWidth<590?2:4;
+ const shown=stages.slice(s.stage*per,s.stage*per+per);
+ if(!shown.length){s.stage=0;return timetable(f)}
+ const unit=Math.max(1.38,70/Math.min(...rows.map(r=>r.end-r.start)));
+ let cells=`<div class="timecol" style="background:none">${Array.from({length:1+(end-start)/60},(_,j)=>`<span class="cap tick" style="top:${j*60*unit}px">${clock(start+j*60)}</span>`).join('')}</div>`;
+ shown.forEach(stage=>{
+  cells+='<div class="timecol">'+rows.filter(r=>r.stage===stage).map(r=>{
+   const tag=r.id===undefined?'div':'button';
+   return `<${tag} ${tag==='button'?'data-act="play:'+r.id+'"':''} class="slot rating r${r.rating}" style="top:${(r.start-start)*unit}px;height:${(r.end-r.start)*unit-4}px;display:flex" aria-label="${html(r.artist)} · ${heat[r.rating]}">${html(r.artist)}<small>${clock(r.start)} – ${clock(r.end)}</small></${tag}>`
+  }).join('')+'</div>'
+ });
+ return `<div class="tt"><div class="timetable" style="grid-template-columns:44px repeat(${shown.length},minmax(0,1fr));grid-template-rows:auto ${(end-start)*unit}px;--period:${unit*60}px"><div></div>${shown.map(st=>`<div class="stage cap">${html(st)}</div>`).join('')}${cells}</div></div><div class="row spread wraprow spaced">${legend()}${stages.length>per?action('stages','More stages '+ic('arrow-right')):''}</div>`
+}
+function artistRows(f){
+ return `<div class="lineup">${ordered(f).map((r,j)=>`<div class="act"><span class="cap dim num">${pad(j+1)}</span>${r.id===undefined?`<b>${html(r.artist)}</b>`:`<button class="artist ${s.current===r.id?'hot':''}" data-act="play:${r.id}"><b>${html(r.artist)}</b></button>`}${ratingsLabel(r.rating)}${r.id===undefined?'':btn('play:'+r.id,playIcon(r.id),'Play '+html(r.artist),'fill')}</div>`).join('')}</div>`
+}
+function edition(){
+ const f=currentFest(),custom=s.f===3,table=timed(f)&&s.view==='Timetable';
+ const top=`<div class="row galleryBar spread">${action(custom?'custom':'nav:3',ic('arrow-left')+(custom?' Generator':' All heatmaps'))}${timed(f)?tabset('view',['Lineup','Timetable'],s.view):'<span class="cap dim">Lineup only</span>'}${action('export',ic('download')+' PNG')}</div>`;
+ const order=select('order','Artist order',['By heat','A–Z'],s.order);
+ const description=custom?html(f.date):s.f===2?'Kyle Starkey Invites · 24 Oct 2026 · Timetable pending':'Sample ratings and running times · Archive picks across years';
+ if(custom||table){
+  const heading=`<div class="ticket" style="--ticket:${f.stock||'#ffb5a2'}"><div>${title(custom?'Your heatmap':'Festival Editions &nbsp; / &nbsp; Vol. 0'+(s.f+1),html(f.name))}<p class="copytext">${description}</p></div><canvas class="ticketArt" aria-hidden="true"></canvas></div>`;
+  if(table)return top+'<div class="wrap">'+heading+timetable(f)+'</div>';
+  return top+`<div class="wrap"><div class="row spread end">${title(custom?'Your heatmap':'Festival Editions &nbsp; / &nbsp; Vol. 0'+(s.f+1),html(f.name))}${table?'':order}</div><p class="copytext spaced">${description}</p>${table?timetable(f):artistRows(f)}</div>`
+ }
+ return top+`<div class="edition"><div class="bill ${s.f===2?'smallTitle':''}"><canvas class="print" aria-hidden="true"></canvas><div><div class="row spread cap"><span>Festival Editions</span><span>Vol. 0${s.f+1}</span></div><h1>${f.name}</h1><div class="sub">${f.city}</div></div><div class="row spread"><span class="cap">${s.f===2?'24 Oct 2026':'Archive picks<br>All years'}</span><div class="row">${btn('earlier','arrow-left','Previous festival')}${btn('later','arrow-right','Next festival')}</div></div></div>
+ <div class="programme"><div class="row spread"><h2>The lineup</h2>${order}</div>${artistRows(f)}<p class="copytext">${description}</p></div></div>`
+}
+function generator(){
+ return `<div class="wrap"><div class="row spread wraprow">${title('Festival Editions','Make your own')}${action('nav:3',ic('arrow-left')+' Heatmaps')}</div>
+ <div class="twocol"><div class="stack"><h2 class="subhead">Lineup or timetable?</h2><p class="copytext">Use one row per artist. Add stage and start and end times for a timetable. Leave those columns empty for a lineup.</p>
+ <div class="cap">Required columns</div><p>festival, date, artist</p>
+ <div class="cap">Optional columns</div><p>stage, start, end, rating</p>${legend()}
+ <div class="row tip wraprow">${action('example:0','Try a lineup '+ic('arrow-up-right'))}${action('example:1','Try a timetable '+ic('arrow-up-right'))}</div></div>
+ <div class="postcard"><div class="row spread"><label for="tga-csv" class="cap">Schedule CSV</label>${action('upload',ic('upload')+' Upload CSV')}<input type="file" accept=".csv,text/csv" hidden></div>
+ <textarea id="tga-csv" class="text csv" data-input="csv" rows="9" placeholder="Paste your rows here">${html(s.csv)}</textarea>
+ ${s.err?`<p class="hot spaced" role="alert">${html(s.err)}</p>`:''}${action('build','Create heatmap '+ic('arrow-right'),'primary')}</div></div></div>`
+}
+function example(t){
+ const cols=t?['festival','date','artist','stage','start','end','rating']:['festival','date','artist','rating'];
+ s.csv=[cols.join(','),...festivals[0].rows.map(r=>['Example Festival','2026-07-12',r.artist,...(t?[r.stage,clock(r.start),clock(r.end)]:[]),heat[r.rating]].join(','))].join(String.fromCharCode(10));
+ s.err=''
+}
+function build(){
+ try{
+  let cells=[],row=[],field='',q=false;
+  const raw=s.csv.trim()+String.fromCharCode(10);
+  for(let j=0;j<raw.length;j++){
+   const ch=raw[j];
+   if(ch==='"'){if(q&&raw[j+1]==='"'){field+='"';j++}else q=!q}
+   else if(!q&&(ch===','||ch.charCodeAt(0)===10)){row.push(field.trim());field='';if(ch!==','){if(row.some(Boolean))cells.push(row);row=[]}}
+   else field+=ch
+  }
+  if(q||cells.length<2)throw Error('Include headers and at least one artist.');
+  const headers=cells.shift().map(norm);
+  if(['artist','festival','date'].some(v=>!headers.includes(v)))throw Error('Include festival, date and artist columns.');
+  const data=cells.map(r=>Object.fromEntries(headers.map((h,j)=>[h,r[j]||''])));
+  const f={name:data[0].festival,date:data[0].date,rows:[]};
+  const toMin=t=>{if(!/^([01]?\d|2[0-3]):[0-5]\d$/.test(t))throw Error('Use 24-hour times such as 14:30.');const [h,m]=t.split(':');return +h*60+ +m};
+  for(let item of data){
+   if(!item.artist||!item.festival||!item.date)throw Error('Add a festival, date and artist to each row.');
+   if(item.festival!==f.name||item.date!==f.date)throw Error('Preview one festival date at a time.');
+   const {artist,stage}=item,rating=heat.findIndex(h=>norm(h)===norm(item.rating||'unrated'));
+   let start,end;
+   if(stage&&item.start&&item.end){start=toMin(item.start);end=toMin(item.end);if(end<=start)end+=1440}
+   const id=all.find(i=>norm(sets[i][0])===norm(artist));
+   f.rows.push({artist,stage,rating:rating===-1?4:rating,start,end,id})
+  }
+  s.custom=f;s.f=3;s.view=timed(f)?'Timetable':'Lineup';s.tab='edition';s.stage=0;s.err=''
+ }catch(e){s.err=e.message}
+}
+function exportPage(){
+ return `<div class="wrap"><div class="row spread"><h1 class="subhead">Print preview</h1>${action('close','Back '+ic('x'))}</div><p class="copytext spaced">Save the image below as a PNG.</p><img class="exportImg" alt="Festival heatmap poster"></div>`
+}
+function png(){
+ const f=currentFest(),table=timed(f)&&s.view==='Timetable';
+ const c=document.createElement('canvas'),g=c.getContext('2d'),colors=['#c3afff','#ff9d87','#e3e87c','#ffb5a2'];
+ const info=table?gridInfo(f):null;
+ c.width=table?Math.max(1240,info.stages.length*355+200):1240;
+ c.height=table?Math.max(620,(info.end-info.start)*2+448):Math.ceil(f.rows.length/2)*126+362;
+ const w=c.width,h=c.height;
+ function box(x,y,width,height,color){g.fillStyle=color;g.fillRect(x,y,width,height)}
+ function label(v,x,y,max,sz=24,color='#211c21',font='bold'){g.fillStyle=color;g.font=font+' '+sz+'px Arial';g.fillText(v,x,y,max)}
+ box(0,0,w,h,'#f8f2e7');box(0,0,w,234,colors[s.f]);motif(g,s.f,w-150,116,92);
+ label('THE GROOVE ARCHIVE    /    FESTIVAL EDITIONS',45,52,w-320,22);
+ label(f.name,40,142,w-335,80);label(f.date+'    /    '+s.view+(s.f<2?'    /    Illustrative':'') ,45,201,w-310,25);
+ if(!table){
+  ordered(f).forEach((r,j)=>{
+   const x=44+j%2*582,y=271+Math.floor(j/2)*126;
+   box(x,y,570,114,paints[r.rating]);label(r.artist,x+20,y+65,391,33,r.rating===0?'white':'#251c23');
+   label(heat[r.rating],x+432,y+64,120,23,r.rating===0?'white':'#251c23')
+  })
+ }else{
+  const {stages,rows,start,end}=info,dx=(w-178)/stages.length;
+  stages.forEach((v,j)=>label(v,149+dx*j,296,dx-26,32));
+  for(let t=start;t<=end;t+=60){const y=338+(t-start)*2;label(clock(t),40,y+8,80,22);box(130,y,w-166,2,'#dcd3c8')}
+  rows.forEach(r=>{
+   const x=141+dx*stages.indexOf(r.stage),y=338+2*(r.start-start),height=2*(r.end-r.start)-3,color=r.rating===0?'white':'#251c23';
+   box(x,y,dx-8,height,paints[r.rating]);label(r.artist,x+11,y+Math.min(38,height*.68),dx-30,Math.min(28,height*.6),color);
+   if(height>=74)label(clock(r.start)+' – '+clock(r.end),x+11,y+64,dx-30,20,color)
+  })
+ }
+ heat.forEach((v,j)=>{box(44+j*212,h-54,24,24,paints[j]);label(v,78+j*212,h-34,153,23)});
+ el.querySelector('.exportImg').src=c.toDataURL('image/png')
+}
+const mailAddress='tga.suggestions@gmail.com';
+
+function suggest(){
+ const [link,note,email]=s.form;
+ return `<div class="wrap">${title('Community picks','Suggest a set')}
+ <div class="twocol"><div class="stack"><div class="stamp"><span class="mark"></span></div><h2 class="title">What’s on repeat?</h2>
+ <p class="copytext">Send the archive a SoundCloud or YouTube set. Tell us where you heard it, what stood out, or when to put it on.</p>
+ <div class="tip"><span class="cap dim">Send to</span><p>${mailAddress}</p></div></div>
+ <div class="postcard">${s.draft?`<div class="cap">Email preview</div><div class="message spaced">Set suggestion for The Groove Archive<br><br>${html(link)}<br>${html(note)}<br>${html(email)}</div><p class="copytext spaced">Draft only. No email has been sent.</p>${action('edit','Edit suggestion','primary')}`:`
+ <label class="plain">Set link <span class="field"><input type="url" data-input="0" placeholder="SoundCloud or YouTube" value="${html(link)}"></span></label>
+ <label class="plain">Listening notes<textarea class="text" data-input="1" rows="4" placeholder="Why does it belong in the archive?">${html(note)}</textarea></label>
+ <label class="plain">Your email <span class="dim">(optional)</span><span class="field"><input type="email" data-input="2" placeholder="For a heads-up if it’s added" value="${html(email)}"></span></label>
+ ${s.err?`<p class="hot spaced" role="alert">${html(s.err)}</p>`:''}${action('draft',ic('mail')+' Preview email','primary')}`}</div></div></div>`
+}
+function inspect(){
+ const i=s.inspected,d=sleeves[i],p=inks[d.colour],ids=filtered(),index=ids.indexOf(i);
+ return `<div class="wrap"><div class="row spread"><button data-act="close" class="plain">${ic('arrow-left')} All sleeves</button><div class="row">${btn('inspect:'+ids[(index-1+ids.length)%ids.length],'arrow-left','Previous sleeve')}${btn('inspect:'+ids[(index+1)%ids.length],'arrow-right','Next sleeve')}</div></div>
+ <div class="printdetail">${cover(i)}<div><div class="cap hot serial">TGA &nbsp;/&nbsp; Nº ${d.number}</div><h1 class="title">${html(d.artist)}</h1><p class="details">${html(sets[i][1])}</p>
+ <div class="proofinfo"><div><span class="cap dim">Genre</span><b>${sets[i][2]}</b></div><div><span class="cap dim">Motif</span><b>${families[d.family]}</b></div>
+ <div><span class="cap dim">Palette</span><b class="row">${p[0]}${p.slice(1).map(hex=>'<i style="background:'+hex+'"></i>').join('')}</b></div></div>
+ <div class="row wraprow">${largePlay(i)}${action('tocover:'+i,'View in bin '+ic('arrow-right'))}</div>
+ </div></div></div>`
+}
+const screen=()=>s.mode==='inspect'?inspect():s.mode==='player'?player():s.mode==='export'?exportPage():[home,list,artistIndex,()=>s.tab==='edition'?edition():s.tab==='custom'?generator():gallery(),suggest][s.page]();
+function draw(){
+ const p=el.querySelector('.print');
+ if(!p)return;
+ const f=currentFest();
+ if(s.f===0)poster(p,f.stock,0);
+ else{
+  const {g,w,h}=canvasSize(p);g.fillStyle=f.stock;g.fillRect(0,0,w,h);
+  const a=p.nextElementSibling.offsetTop+p.nextElementSibling.offsetHeight,b=p.parentNode.lastElementChild.offsetTop;
+  const small=root.clientWidth<=670;
+  motif(g,s.f,small?w*.795:w*.5,small?h*.49:(a+b)/2,small?Math.min(w*.18,h*.19):Math.min(w*.4,(b-a)*.389));
+  noise(g,p.width,p.height,30)
+ }
+}
+function wave(){
+ const bars=el.querySelectorAll('.wave i');if(!bars.length)return;
+ bars.forEach((v,j)=>v.style.background=100*j/bars.length<s.progress?'var(--pop)':'var(--line)');
+ el.querySelector('[data-percent]').textContent=s.progress+'%'
+}
+function decorate(){
+ el.querySelectorAll('.cover').forEach(paint);
+ if(globalThis.lucide)lucide.createIcons({attrs:{width:16,height:16}})
+}
+function render(){
+ const old=document.activeElement,focus=el.contains(old)?old.dataset.act:null;
+ el.innerHTML=header()+mini()+`<div class="main">${screen()}</div><div class="foot row spread"><span class="cap dim">The Groove Archive &nbsp; / &nbsp; ${sets.length} sets</span>${action('nav:4','Suggest a set '+ic('arrow-up-right'))}</div>`;
+ decorate();el.querySelectorAll('.flyer,.strip,.ticketArt').forEach(drawPrint);draw();wave();
+ if(s.mode==='export')png();
+ if(focus)el.querySelector(`[data-act="${focus}"]`)?.focus({preventScroll:true})
+}
+function cue(i,play=true){
+ if(s.current!==i){
+  if(s.current!==null)s.history.push(s.current);
+  s.current=i;s.progress=0
+ }
+ s.playing=play;
+ s.queue=s.queue.filter(j=>j!==i)
+}
+function navigate(n){
+ s.mode='';s.tab='';s.err='';s.page=n;
+ if(n===1){s.q='';s.artist='';s.cat='All genres';s.pageNo=0}
+ if(n===2){s.artistPage=0;s.letter='All';s.aQuery=''}
+}
+function flip(direction){
+ const ids=cycle(bin(),s.id);
+ s.id=direction==='prev'?ids.at(-1):direction==='next'?ids[0]:ids[Math.floor(Math.random()*ids.length)]
+}
+function eventPage(n){s.f=n;s.tab='edition';s.stage=0;s.view='Lineup';s.order='By heat'}
+function goSearch(){
+ navigate(1);render();el.querySelector('[type=search]').focus({preventScroll:true})
+}
+el.addEventListener('click',e=>{
+ const button=e.target.closest('button');
+ if(!button?.dataset.act)return;
+ const [a,v]=button.dataset.act.split(':'),j=+v;
+ if(a==='nav')navigate(j);
+ if(a==='close')s.mode='';
+ if(a==='search'){goSearch();return}
+ if(a==='pick')s.id=j;
+ if(['prev','next','random'].includes(a))flip(a);
+ if(a==='play'){
+  if(j===s.current)s.playing=!s.playing;
+  else cue(j)
+ }
+ if(a==='toggle')s.playing=!s.playing;
+ if(a==='player')s.mode=s.mode==='player'?'':'player';
+ if(a==='detail'){cue(j,s.current===j&&s.playing);s.mode='player'}
+ if(a==='skip')cue(s.queue[0]??cycle(all,s.current)[0]);
+ if(a==='backtrack'){
+  s.current=s.history.pop()??cycle(all,s.current).at(-1);s.progress=0;s.playing=true
+ }
+ if(a==='add'){
+  if(s.queue.includes(j))s.queue=s.queue.filter(n=>n!==j);
+  else if(s.current===null)cue(j,false);
+  else s.queue.push(j)
+ }
+ if(a==='empty')s.queue=[];
+ if(a==='letter'){s.letter=v;s.artistPage=0;s.aQuery=''}
+ if(a==='artist'){navigate(1);s.artist=artists[j]}
+ if(a==='artistSort'){s.artistSort=v;s.artistPage=0}
+ if(a==='genre'){navigate(1);s.cat=sets[j][2]}
+ if(a==='clear')navigate(1);
+ if(a==='wall'){navigate(1);s.format='Sleeves'}
+ if(a==='inspect'){s.mode='inspect';s.inspected=j;s.pageNo=Math.floor(filtered().indexOf(j)/12)}
+ if(a==='format'){s.format=v;s.pageNo=0}
+ if(a==='tocover'){navigate(0);s.filter='All genres';s.id=j}
+ if(a==='listpage')s.pageNo+=j;
+ if(a==='artistpage')s.artistPage+=j;
+ if(a==='festival')eventPage(j);
+ if(a==='earlier'||a==='later')eventPage((s.f+(a==='earlier'?2:1))%3);
+ if(a==='view'){s.view=v;s.stage=0}
+ if(a==='stages'){s.stage=(s.stage+1)%Math.ceil(gridInfo(currentFest()).stages.length/(root.clientWidth<590?2:4))}
+ if(a==='custom'){s.tab='custom';s.err=''}
+ if(a==='example')example(j);
+ if(a==='build')build();
+ if(a==='upload'){el.querySelector('[type=file]').click();return}
+ if(a==='export')s.mode='export';
+ if(a==='draft'){
+  if(!s.form[0].trim())s.err='Add the link to your set first.';
+  else if(!/^https?:\/\/(?:[\w-]+\.)*(?:soundcloud\.com|youtu\.be|youtube\.com)\/.+/i.test(s.form[0].trim()))s.err='Use a SoundCloud or YouTube URL.';
+  else{s.draft=true;s.err=''}
+ }
+ if(a==='edit')s.draft=false;
+ render()
+});
+el.addEventListener('input',e=>{
+ const t=e.target,k=t.dataset.input;
+ if(!k)return;
+ if(k==='q'||k==='aQuery'){
+  s[k]=t.value;s.pageNo=0;s.artistPage=0;
+  el.querySelector('.results').innerHTML=k==='q'?results():artistResults();decorate()
+ }
+ if(k==='progress'){s.progress=+t.value;wave()}
+ if(k==='csv')s.csv=t.value;
+ if(['0','1','2'].includes(k))s.form[+k]=t.value
+});
+el.addEventListener('change',async e=>{
+ const t=e.target,k=t.dataset.change;
+ if(t.type==='file'&&t.files[0]){
+  try{s.csv=await t.files[0].text();build()}catch{s.err='Unable to read this CSV. Paste the rows instead.'}
+  render();return
+ }
+ if(!k)return;
+ s[k]=t.value;
+ if(k==='filter'&&!bin().includes(s.id))s.id=bin()[0];
+ if(k==='cat'||k==='sort')s.pageNo=0;
+ render()
+});
+let start;
+el.addEventListener('touchstart',e=>{start=e.touches[0].clientX},{passive:true});
+el.addEventListener('touchend',e=>{if(e.target.closest('.turntable')){const d=e.changedTouches[0].clientX-start;if(Math.abs(d)>36){flip(d>0?'prev':'next');render()}}},{passive:true});
+document.addEventListener('keydown',e=>{
+ if(e.key.toLowerCase()==='k'&&(e.ctrlKey||e.metaKey)){e.preventDefault();goSearch();return}
+ if(e.key==='Escape'){
+  if(s.mode)s.mode='';
+  else if(s.page===3&&s.tab)s.tab='';
+  else navigate(0);
+  render();return
+ }
+ if(e.target.closest('input,textarea,select,button'))return;
+ if(s.page===0&&!s.mode&&['ArrowLeft','ArrowRight'].includes(e.key)){
+  e.preventDefault();flip(e.key==='ArrowLeft'?'prev':'next');render()
+ }
+ if(e.key===' '&&s.current!==null){e.preventDefault();s.playing=!s.playing;render()}
+});
+render();
+let narrow=root.clientWidth<590;
+new ResizeObserver(()=>{
+ const n=root.clientWidth<590;
+ if(n!==narrow&&el.querySelector('.timetable')){s.stage=0;narrow=n;render()}
+ narrow=n;draw()
+}).observe(root);
+if(globalThis.Tweak){
+ const opts={peek:43};
+ const tweak=new Tweak({container:el,onChange:()=>el.style.setProperty('--peek',opts.peek+'%')});
+ tweak.addSlider(opts,'peek',{label:'Vinyl reveal',min:10,max:46,unit:'%'})
+}
+// end preview
+})();
+</script>

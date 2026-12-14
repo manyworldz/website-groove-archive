@@ -2,6 +2,8 @@
 
 Curated DJ set discovery app built with Next.js App Router and Supabase-backed data.
 
+[Design research and next steps](docs/design-research/README.md) covers the Record Shop redesign, Festival Editions heatmaps and space artwork experiments.
+
 ## Stack
 
 - Next.js 16 (App Router)

@@ -1,0 +1,171 @@
+const tau=Math.PI*2;
+function noise(c,w,h,amount,initial=71234){
+ const pixels=c.getImageData(0,0,w,h),a=pixels.data;
+ let seed=initial;
+ for(let j=0;j<a.length;j+=4){
+  seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+  let n=(seed/4294967296-.5)*amount;
+  a[j]+=n;a[j+1]+=n;a[j+2]+=n
+ }
+ c.putImageData(pixels,0,0)
+}
+function motif(g,k,x,y,r){
+ g.save();g.translate(x,y);g.scale(r,r);g.rotate(-.27);
+ const disk=(x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,tau);g.fill()};
+ if(k===0){
+  disk(.35,-.18,.74,'#ff5124');g.fillStyle='#251675';
+  for(let n=0;n<16;n++){g.rotate(tau/16);g.beginPath();g.moveTo(0,0);g.bezierCurveTo(.47,-.02,.92,-.72,1.14,-.27);g.bezierCurveTo(.92,-.45,.42,.39,0,0);g.fill()}
+  disk(0,0,.26,'#fffbca');disk(0,0,.118,'#251675')
+ }else if(k===1){
+  disk(0,0,1.03,'#ffdf40');g.strokeStyle='#7f1731';g.lineWidth=.039;
+  for(let i=0;i<22;i++){g.rotate(.15);g.beginPath();g.ellipse(.03,0,1.14,.36,0,0,tau);g.stroke()}
+  disk(0,0,.25,'#ff9d87');disk(0,0,.1,'#7f1731')
+ }else{
+  for(let j=0;j<4;j++){g.rotate(tau/4);disk(.45,.45,.58,'#06463d');disk(.56,.56,.32,'#ff7749');disk(.61,.61,.17,'#e3e87c')}
+ }
+ g.restore()
+}
+const inks=[
+ ['Vermilion','#ff6039','#411917','#ffb8a6'],
+ ['Iris','#ad91f7','#241151','#f2e8ff'],
+ ['Marigold','#f8ca45','#113c32','#f56b36'],
+ ['Glacier','#9dd2e8','#192354','#f5ffd7'],
+ ['Peony','#f394ba','#5c142f','#ffe0ac'],
+ ['Chartreuse','#d6e861','#143e33','#fd8648'],
+ ['Pine','#154937','#ddf080','#fe9b69'],
+ ['Ultramarine','#3534a2','#f6e8c2','#f8969d'],
+ ['Carbon','#272429','#ffd4ad','#ff6b45'],
+ ['Clay','#ffab83','#612137','#f7e894'],
+ ['Lagoon','#78d8c6','#163542','#f9ff9d'],
+ ['Orchid','#662056','#fac0e4','#fb862e']
+];
+const genres=[{"genre":"Disco & Funky House","short":"Disco","colour":0},{"genre":"Trance & High Energy Rave","short":"Trance","colour":1},{"genre":"Chill & Organic Electronica","short":"Chill","colour":3},{"genre":"Classic House & Garage","short":"Classic house","colour":2},{"genre":"Melodic House & Techno","short":"Melodic","colour":7},{"genre":"Breaks & Experimental","short":"Breaks","colour":5},{"genre":"Pop Edits & Party Remixes","short":"Pop","colour":4},{"genre":"Hard & Driving Techno","short":"Techno","colour":8},{"genre":"Minimal & Deep House","short":"Minimal","colour":6}];
+
+const families=['Bloom','Orbit','Tide'];
+function colourOf(genre){return genres.find(g=>g.genre===genre)?.colour??10}
+function rng(seed){
+ let x=seed>>>0;
+ return function(){
+  x=(x+0x6d2b79f5)>>>0;
+  let z=Math.imul(x^x>>>15,x|1);
+  z^=z+Math.imul(z^z>>>7,z|61);
+  return ((z^z>>>14)>>>0)/4294967296
+ }
+}
+function hashId(id){
+ let h=2166136261;
+ for(const c of id)h=Math.imul(h^c.charCodeAt(0),16777619);
+ return h>>>0
+}
+function params(f,seed){
+ const next=rng(seed);
+ const val=(a,b)=>a+(b-a)*next(),int=(a,b)=>Math.floor(val(a,b+1));
+ const angle=val(-1.3,1.3);
+ if(f===0){
+  const n=int(7,25);
+  return {angle,n,inner:int(5,22),tilt:val(-.78,.78),fill:val(.7,1.24),core:val(38,81),length:val(.48,.75),phase:val(0,tau),mod:int(0,3),inset:val(.15,.83)}
+ }
+ if(f===1)return {angle,n:int(11,31),sweep:val(.51,1.14),minor:val(.15,.54),swell:val(.04,.31),shift:val(-66,66),phase:val(0,tau),back:val(135,242),core:val(24,62),harmonic:int(1,4)};
+ return {angle:angle*.53,n:int(15,35),amp:val(27,82),cycles:val(.63,2.38),phase:val(0,tau),offset:val(-.46,.46),overtone:val(6,34),ratio:val(1.38,2.9),weight:val(.30,.64),sun:val(-.65,.65),disk:val(91,182)}
+}
+function paintSet(d){
+ return [d.palette||inks[d.colour][0],d.backgroundHex||inks[d.colour][1],d.inkHex||inks[d.colour][2],d.accentHex||inks[d.colour][3]]
+}
+function describe(d){
+ const q=d.festival?null:params(d.family,d.seed);
+ const [palette,backgroundHex,inkHex,accentHex]=inks[d.colour];
+ const badges=[
+  {name:'Sunburst',rays:16,inks:['#ff5124','#251675','#fffbca']},
+  {name:'Rings',loops:22,inks:['#ffdf40','#7f1731','#ff9d87']},
+  {name:'Four circles',lobes:4,inks:['#06463d','#ff7749','#e3e87c']}
+ ];
+ const effect={version:'TGA-2.0',formula:d.festival?badges[d.family].name:families[d.family],seed:d.festival?null:d.seed,parameters:q||badges[d.family],reverseLines:!d.festival&&d.family===2&&[6,7,8,11].includes(d.colour),
+ grain:{type:'uniform monochrome',amplitude:29,seed:71234,layer:'paper and graphic, below text'},width:1200,height:1200,format:'image/webp',quality:0.9};
+ return {...d,palette,backgroundHex,inkHex,accentHex, effect}
+}
+function revise(d,family,seed){
+ return describe({...d,family,seed:seed>>>0})
+}
+function design(g,d){
+ const p=d.effect?.parameters??params(d.family,d.seed),[,paper,ink,accent]=paintSet(d);
+ const ellipse=(x,y,rx,ry,t,col)=>{g.beginPath();g.ellipse(x,y,rx,ry,t,0,tau);g.fillStyle=col;g.fill()};
+ const dot=(x,y,r,col)=>ellipse(x,y,r,r,0,col);
+ g.save();g.translate(500,d.artist.length>=18?386:410);if(d.artist.length>=18)g.scale(.86,.86);g.rotate(p.angle);
+ if(d.family===0){
+  for(let k=0;k<p.n;k++){
+   const t=tau*k/p.n;
+   const amp=p.mod===0?1:1-.09*(1+Math.cos(t*p.mod+p.phase));
+   g.save();g.rotate(t);
+   ellipse(143*amp,0,164*amp,Math.min(83,654*p.fill/p.n),p.tilt,ink);
+   g.restore()
+  }
+  g.rotate(p.phase);
+  const inner=304*p.length;
+  for(let k=0;k<p.inner;k++){
+   g.rotate(tau/p.inner);
+   ellipse(inner*.46,0,inner*.54,Math.min(54,inner*3*p.inset/p.inner),-p.tilt*.92,accent)
+  }
+  dot(0,0,p.core,ink);dot(0,0,Math.max(12,p.core*p.inset*.82),paper)
+ }else if(d.family===1){
+  dot(0,0,p.back,accent);g.strokeStyle=ink;g.lineWidth=Math.max(5.4,116/p.n);
+  for(let k=0;k<p.n;k++){
+   const u=k/(p.n-1),theta=Math.PI*p.sweep*u;
+   const shift=p.shift*Math.sin(p.harmonic*tau*u+p.phase);
+   const a=301-Math.abs(shift),b=a*(p.minor+p.swell*u);
+   g.save();g.rotate(theta);g.beginPath();g.ellipse(shift,0,a,b,0,0,tau);g.stroke();g.restore()
+  }
+  dot(0,0,p.core,paper);dot(0,0,.49*p.core,ink)
+ }else{
+  const R=292,step=2*R/p.n,w=tau*p.cycles/(2*R);
+  dot(0,0,R,accent);
+  g.beginPath();g.arc(0,0,R,0,tau);g.clip();
+  const dark=d.effect?.reverseLines??[6,7,8,11].includes(d.colour);
+  dot(p.sun*R,-.24*R,p.disk,dark?ink:paper);
+  g.strokeStyle=dark?paper:ink;g.lineWidth=step*p.weight;
+  const extra=Math.ceil((p.amp+p.overtone)/step)+1;
+  for(let j=-extra;j<=p.n+extra;j++){
+   g.beginPath();
+   for(let x=-R-3;x<=R+3;x+=2){
+    const y=step*j-R + p.amp*Math.sin(w*x+p.offset*j+p.phase)+p.overtone*Math.sin(w*p.ratio*x-p.phase);
+    g.lineTo(x,y)
+   }
+   g.stroke()
+  }
+ }
+ g.restore()
+}
+function letterpress(g,d){
+ const [,paper,ink]=paintSet(d);
+ function write(str,x,y,sz,w,style='mono',align='left'){
+  g.font='bold '+sz+'px '+(style==='mono'?'monospace':'Arial');g.textAlign=align;
+  g.letterSpacing=style==='mono'?'1px':(-sz*.071)+'px';g.fillStyle=ink;g.fillText(str,x,y,w)
+ }
+ for(let k=0;k<4;k++){g.strokeStyle=ink;g.lineWidth=3.8;g.beginPath();g.arc(69,53,5+6*k,0,Math.PI*2);g.stroke()}
+ write(d.festival?'TGA  /  FESTIVAL EDITION':'TGA  /  '+(genres.find(v=>v.genre===d.genre)?.short||'DJ SET').toUpperCase(),113,66,35,670);
+ write('Nº '+d.number,954,66,35,174,'mono','right');
+ if(d.artist.length<18)write(d.artist,38,866,163,915,'title');
+ else{
+  const words=d.artist.split(' ');let best=1,score=Infinity;
+  for(let j=1;j<words.length;j++){
+    let left=words.slice(0,j).join(' '),right=words.slice(j).join(' ');
+    let weight=Math.abs(left.length-right.length)-(['&','b2b','ft'].includes(words[j])?6:0);
+    if(weight<score){score=weight;best=j}
+  }
+  write(words.slice(0,best).join(' '),42,784,89,909,'title');
+  write(words.slice(best).join(' '),42,872,89,909,'title')
+ }
+ g.fillStyle=ink;g.fillRect(46,909,908,4);
+ write(d.caption.toUpperCase(),46,964,35,570);write(d.festival||/^\d{4}$/.test(d.code)?d.code.toUpperCase():'DJ SET',954,964,35,303,'mono','right')
+}
+function sleeve(g,d,shapeOnly=false){
+ g.save();g.scale(g.canvas.width/1000,g.canvas.height/1000);
+ g.fillStyle=paintSet(d)[1];g.fillRect(0,0,1000,1000);
+ if(d.festival)motif(g,d.family,500,411,256);
+ else design(g,d);
+ if(!shapeOnly){
+  noise(g,g.canvas.width,g.canvas.height,d.effect?.grain.amplitude??29,d.effect?.grain.seed??71234);
+  letterpress(g,d)
+ }
+ g.restore()
+}
+globalThis.TGA = {sleeve, design, inks, families, genres, colourOf, hashId, params, rng, describe, revise};

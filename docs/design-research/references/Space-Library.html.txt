@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The Groove Archive · Space references</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:0 3vw 60px;max-width:1760px;background:#201e22;color:#f8eadd;font:15px/1.45 Arial,sans-serif}
+header,nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:21px 0;border-bottom:1px solid #fff3}strong,h1,h2{font:bold 26px/1 Georgia;letter-spacing:-.055em;margin:0}
+small{font:600 11px/1.4 'Courier New',monospace;text-transform:uppercase;letter-spacing:.07em;color:#d9c8bd}
+h1{font-size:clamp(34px,5vw,68px);margin:26px 0 22px}button,input,select{background:#29272b;border:1px solid #faebdd44;border-radius:20px;padding:9px 14px;min-height:39px;font:600 13px Arial;color:inherit;max-width:100%}button,select{cursor:pointer}button:hover,button[aria-pressed=true]{color:#1f1b1b;background:#ffbc91}
+input{width:230px;font-weight:400}input::placeholder{color:#c3b9b3}
+nav{justify-content:flex-start;gap:6px}#summary{padding:17px 0}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(204px,100%),1fr));gap:22px 16px}
+article{min-width:0;position:relative}article button:first-child{width:100%;height:auto;padding:0;display:block;overflow:hidden;border:0;border-radius:0;text-align:left;background:transparent;color:inherit}
+article button:first-child:hover img{opacity:.79}article img{width:100%;display:block;object-fit:contain;aspect-ratio:1;background:#0c0b0e}
+article button:last-child{position:absolute;top:7px;right:7px;font:22px/1 Arial;width:37px;min-height:37px;padding:0;background:#121114cf;color:#ffbe95}
+article span{display:block;font:600 15px/1.3 Arial;overflow-wrap:anywhere}article small{display:block;margin:10px 0 5px}
+dialog{background:#201e22;color:inherit;border:1px solid #fff4;padding:18px;width:min(940px,95vw);max-height:96vh}
+dialog::backdrop{background:#080709e6}dialog img{width:100%;height:62vh;object-fit:contain;background:#0e0d10;display:block;margin:14px 0}
+dialog h2{flex:1;min-width:60%;overflow-wrap:anywhere}
+a{color:inherit;text-underline-offset:3px}footer{margin-top:26px;border-top:1px solid #fff3;padding:18px 0}#page{justify-content:center;margin:32px 0}
+button:disabled{opacity:.4}button[hidden]{display:none}
+@media(max-width:700px){main{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 10px}button{padding:8px 11px}input{width:100%;font-size:16px}article span{font-size:13px}dialog img{height:50vh}}
+</style>
+<header><strong>The Groove Archive</strong><small>Art references &nbsp; / &nbsp; 01</small></header>
+<h1>Space library</h1>
+<nav id="tabs"><input id="q" type="search" aria-label="Search images" placeholder="Search title, topic or ID"></nav>
+<div class="row" id="summary"><small id="count" aria-live="polite"></small><button id="export" hidden>Export favourites</button></div>
+<main id="grid"></main>
+<nav id="page"><button id="back">← Previous</button><small id="position"></small><button id="more">Next →</button></nav>
+<footer><span>Open the source page for the original, full credits and usage terms.</span><a href="Sources.csv">Image index ↗</a></footer>
+<dialog id="detail"><div class="row"><h2 id="title"></h2><button id="close">Close ×</button></div><img id="photo"><div class="row"><small id="meta"></small><a target="_blank" rel="noopener" id="link">Source &amp; credit ↗</a></div><nav style="margin-top:16px"><button id="prev">←</button><button id="next">→</button><button id="save">Favourite</button><a id="local" target="_blank">Local file ↗</a></nav></dialog>
+<script>
+const data=DATASET, $=id=>document.getElementById(id),pagesize=48,label={webb:'Webb',hubble:'Hubble',chandra:'Chandra'};
+const picks=['weic2427a','heic0910h','2025-casa','heic1917a','weic2417a','heic1310a','weic2602a','heic0506a','weic2411a','2021-m51','pillarsofcreation_composite','heic2017a'];
+const key='tga.space.references.1';let favourites=new Set();try{favourites=new Set(JSON.parse(localStorage.getItem(key)||'[]'))}catch{}
+let list=[],tab='all',page=0,index=0;
+function btn(title,action){let b=document.createElement('button');b.textContent=title;b.onclick=action;return b}
+function toggle(d){if(favourites.has(d.file))favourites.delete(d.file);else favourites.add(d.file);try{localStorage.setItem(key,JSON.stringify([...favourites]))}catch{}if(!$('detail').open)render();else mark()}
+function render(){
+ let terms=$('q').value.trim().toLowerCase().split(/\s+/);
+ list=data.filter(d=>(tab==='all'||d.source===tab||tab==='picks'&&picks.includes(d.id)||tab==='favourites'&&favourites.has(d.file))&&terms.every(t=>(d.source+' '+d.id+' '+d.title+' '+d.topics).toLowerCase().includes(t)));
+ if(tab==='picks')list.sort((a,b)=>picks.indexOf(a.id)-picks.indexOf(b.id));
+ document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===tab));
+ const pages=Math.max(1,Math.ceil(list.length/pagesize));page=Math.min(page,pages-1);
+ $('grid').replaceChildren();$('count').textContent=list.length.toLocaleString('en-US')+' images · '+(list.reduce((s,d)=>s+d.bytes,0)/1e6).toFixed(1)+' MB';
+ $('export').hidden=!favourites.size;$('export').textContent='Export favourites ('+favourites.size+')';
+ list.slice(page*pagesize,(page+1)*pagesize).forEach((d,i)=>{
+ let box=document.createElement('article'),b=btn('',()=>inspect(i+page*pagesize)),img=new Image,meta=document.createElement('small'),title=document.createElement('span');
+ img.alt=d.title;img.src=d.file;img.loading='lazy';meta.textContent=label[d.source]+' / '+(d.rank?'#'+d.rank:d.id.slice(0,4));title.textContent=d.title;b.append(img,meta,title);
+ let star=btn(favourites.has(d.file)?'★':'☆',()=>toggle(d));star.setAttribute('aria-label','Favourite '+d.title);star.setAttribute('aria-pressed',favourites.has(d.file));box.append(b,star);$('grid').append(box)
+ });
+ $('position').textContent=(page+1)+' / '+pages;$('back').disabled=page===0;$('more').disabled=page+1>=pages
+}
+function mark(){$('save').textContent=favourites.has(list[index].file)?'★ Saved':'☆ Favourite'}
+function inspect(i){index=(i+list.length)%list.length;let d=list[index];$('title').textContent=d.title;$('photo').src=d.file;$('photo').alt=d.title;$('meta').textContent=label[d.source]+' · '+d.id+' · '+d.width+' × '+d.height;$('local').href=d.file;$('link').href=d.page;mark();if(!$('detail').open)$('detail').showModal()}
+for(let [k,name] of Object.entries({all:'All',picks:'Sleeve picks',webb:'Webb',hubble:'Hubble',chandra:'Chandra',favourites:'★ Favourites'})){
+ let b=btn(name,()=>{tab=k;page=0;render()});b.dataset.k=k;$('tabs').insertBefore(b,$('q'))
+}
+$('q').oninput=()=>{page=0;render()};$('close').onclick=()=>$('detail').close();$('detail').onclose=render;$('save').onclick=()=>toggle(list[index]);$('prev').onclick=()=>inspect(index-1);$('next').onclick=()=>inspect(index+1);
+$('detail').onkeydown=e=>{if(e.key==='ArrowRight')inspect(index+1);if(e.key==='ArrowLeft')inspect(index-1)};
+for(let [key,delta] of [['back',-1],['more',1]])$(key).onclick=()=>{page+=delta;render();$('tabs').scrollIntoView()};
+$('export').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data.filter(d=>favourites.has(d.file)),null,2)],{type:'application/json'}));a.download='space-favourites.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)};render();
+</script></html>
