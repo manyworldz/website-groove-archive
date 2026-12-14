@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Groove Archive · Hubble studies</title>
+<style>
+*{box-sizing:border-box} :root{--paper:#272429;--cream:#fff0d9;--orange:#ffad7e;color-scheme:dark}
+body{max-width:1280px;margin:auto;padding:2.6vw 3.4vw;background:#181619;color:var(--cream);font-family:Arial,sans-serif}
+header,footer,.col,nav,form,summary{display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1,.col,b{font-family:Georgia,serif;letter-spacing:-.045em}h1{font-size:clamp(28px,4.2vw,64px);margin:7px 0 0}
+small,footer,select,header span,.col span,summary{font:12px 'Courier New',monospace;text-transform:uppercase;letter-spacing:.07em}
+header span,.col span,small{color:var(--orange)}select,form button{padding:9px 12px;border:1px solid #6e6361;background:#272429;color:inherit;border-radius:4px;cursor:pointer}
+header{margin-bottom:20px}main{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.col{font-size:clamp(17px,2.1vw,30px);justify-content:flex-start;border-top:1px solid #655e5b;padding:12px 0 5px}
+button{color:inherit;cursor:zoom-in;border:none;background:transparent;padding:0;position:relative}
+img{display:block;width:100%;height:auto}.tile{background:var(--paper);aspect-ratio:1;display:grid;place-items:center}
+.tile img{width:90%}.tile:hover,.original:hover{outline:2px solid var(--orange);outline-offset:1px}
+.original{background:#0d0c0e;text-align:left;overflow:hidden}.original img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}.original div{position:absolute;inset:auto 0 0;padding:24% 6% 6%;background:linear-gradient(transparent,#070407ef);color:#fff3dd;font-size:clamp(13px,1.55vw,24px);letter-spacing:-.035em;font-weight:600}.original small{display:block;margin-bottom:5px}
+footer{padding-top:16px;color:#dfcdb9}a{color:inherit;text-underline-offset:3px}dialog{border:1px solid #544c4f;background:#181619;padding:14px;width:min(92vw,74vh,980px);color:inherit}dialog::backdrop{background:#09080acf}dialog img{background:var(--paper);object-fit:contain;aspect-ratio:1;max-height:70vh}form{margin-top:10px;flex-wrap:wrap}form a{color:var(--orange)}summary{margin-bottom:10px}nav{justify-content:flex-end;flex-wrap:wrap}.print nav,.print footer{display:none}.print header:after{content:'CARBON   /   04—06';font:14px monospace;letter-spacing:.1em;color:var(--orange)}
+@media(max-width:700px){header,footer{align-items:flex-start;flex-direction:column}main{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.col:first-child{display:none}.original{grid-column:1/-1;aspect-ratio:3.3}.original div{padding:4%;font-size:17px}.col{gap:4px;font-size:16px}.col span{font-size:10px}.col{position:sticky;top:0;background:#181619;z-index:1;padding:9px 0}.original img{object-position:center}.tile img{width:96%}body{padding:18px 12px}}
+</style>
+<header><div><span>The Groove Archive &nbsp; / &nbsp; Sleeve Lab 07</span><h1>Hubble studies</h1></div>
+<nav><label for="paper">Paper</label><select id="paper"><option value="#272429">Carbon · Techno</option><option value="#3534a2">Ultramarine · Melodic</option><option value="#154937">Pine · Minimal</option><option value="#d6e861">Chartreuse · Breaks</option><option value="#f394ba">Peony · Pop</option><option value="#9dd2e8">Glacier · Chill</option><option value="#f8ca45">Marigold · Classic house</option><option value="#ad91f7">Iris · Trance</option><option value="#ff6039">Vermilion · Disco</option><option value="repeating-conic-gradient(#888 0 25%,#ccc 0 50%) 0 0/24px 24px">Transparency</option></select></nav></header>
+<main><div class="col">Hubble</div><div class="col"><span>A</span>Lithograph</div><div class="col"><span>B</span>Contour</div><div class="col"><span>C</span>Prism</div>
+<button class="original" data-page="https://esahubble.org/images/heic1501a/"><img alt="Pillars of Creation" src="originals/004-heic1501a.jpg"><div><small>H04</small>Pillars of Creation</div></button><button class="tile"><img alt="H04A · Pillars of Creation / Lithograph" src="art/H04-A-Lithograph.png"></button><button class="tile"><img alt="H04B · Pillars of Creation / Contour" src="art/H04-B-Contour.png"></button><button class="tile"><img alt="H04C · Pillars of Creation / Prism" src="art/H04-C-Prism.png"></button>
+<button class="original" data-page="https://esahubble.org/images/potw2050a/"><img alt="Rings of Relativity" src="originals/005-potw2050a.jpg"><div><small>H05</small>Rings of Relativity</div></button><button class="tile"><img alt="H05A · Rings of Relativity / Lithograph" src="art/H05-A-Lithograph.png"></button><button class="tile"><img alt="H05B · Rings of Relativity / Contour" src="art/H05-B-Contour.png"></button><button class="tile"><img alt="H05C · Rings of Relativity / Prism" src="art/H05-C-Prism.png"></button>
+<button class="original" data-page="https://esahubble.org/images/heic2018b/"><img alt="NGC 2525" src="originals/006-heic2018b.jpg"><div><small>H06</small>NGC 2525</div></button><button class="tile"><img alt="H06A · NGC 2525 / Lithograph" src="art/H06-A-Lithograph.png"></button><button class="tile"><img alt="H06B · NGC 2525 / Contour" src="art/H06-B-Contour.png"></button><button class="tile"><img alt="H06C · NGC 2525 / Prism" src="art/H06-C-Prism.png"></button>
+</main><footer><span>Select an image to enlarge it</span><a href="Prompts.md">Prompts and source credits ↗</a></footer>
+<dialog><summary></summary><img alt=""><form method="dialog"><a id="open" target="_blank" rel="noopener">Open file ↗</a><a id="save" download>Save PNG ↓</a><button>Close ×</button></form></dialog>
+<script>
+const $=s=>document.querySelector(s), d=$('dialog'), cells=[...document.querySelectorAll('main button')];let current;
+$('#paper').onchange=e=>document.documentElement.style.setProperty('--paper',e.target.value)
+function show(i){current=(i+cells.length)%cells.length;const cell=cells[current],img=cell.querySelector('img'),url=cell.dataset.page;
+$('dialog img').src=img.src;$('dialog img').alt=img.alt;$('summary').textContent=img.alt;$('#open').href=url||img.src;$('#open').textContent=url?'Source & credits ↗':'Open PNG ↗';$('#save').href=img.src;$('#save').textContent=url?'Save JPG ↓':'Save PNG ↓';if(!d.open)d.showModal()}
+cells.forEach((c,i)=>c.onclick=()=>show(i));d.onkeydown=e=>{if(e.key==='ArrowRight')show(current+1);if(e.key==='ArrowLeft')show(current-1)};d.onclick=e=>{if(e.target===d)d.close()}
+</script></html>

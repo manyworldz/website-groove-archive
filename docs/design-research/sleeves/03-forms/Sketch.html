@@ -1,0 +1,682 @@
+<!doctype html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>form-studies</title>
+<div id="tg-formulas">
+ <div class="press">
+  <header class="row top"><span class="logo">The Groove Archive</span><span class="mono">Edition 03</span></header>
+  <main>
+   <div class="row heading"><h2>Nine formulas</h2><label class="pick"><span class="mono">Find a set</span><select id="tg-record" aria-label="Select a recording"></select></label></div>
+   <div id="tg-stage"></div>
+   <section class="key">
+    <div class="row"><h2>Genres</h2><button data-a="mix" class="combo">All genres ↗</button></div>
+    <div class="swatches"></div>
+   </section>
+   <div class="row footer"><span>Choose a genre to compare sleeves in the same colour.</span><span class="mono">216 sets · 9 genres</span></div>
+   <div class="message" aria-live="polite"></div>
+  </main>
+ </div>
+</div>
+<style>
+#tg-formulas{container-type:inline-size}
+#tg-formulas *{box-sizing:border-box}
+#tg-formulas [hidden]{display:none!important}
+#tg-formulas .press{--page:light-dark(#f6f1e7,#25221e);--ink:light-dark(#211e1a,#fff4df);--line:color-mix(in srgb,var(--ink) 24%,transparent);--dim:color-mix(in srgb,var(--ink) 72%,var(--page));--pad:clamp(14px,3.8cqw,42px);font:500 14px/1.35 Arial,sans-serif;background:var(--page);color:var(--ink);padding-bottom:18px;text-align:left}
+#tg-formulas :is(button,input,select){margin:0;border:0;border-radius:0;color:inherit;font:inherit;letter-spacing:inherit;background:transparent;box-shadow:none;padding:0;min-width:0;height:auto}
+#tg-formulas :is(button,select){cursor:pointer}
+#tg-formulas button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;font-weight:600;letter-spacing:-.02em;font-size:13px}
+#tg-formulas button:hover{opacity:.79}
+#tg-formulas :focus-visible{outline:2px solid currentColor;outline-offset:3px}
+#tg-formulas .row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#tg-formulas .top{padding:17px var(--pad);border-bottom:1px solid var(--line);font:bold clamp(18px,2.4cqw,24px)/1 Georgia,serif;letter-spacing:-.065em}
+#tg-formulas .logo{display:flex;align-items:center;gap:9px}
+#tg-formulas .logo:before{content:"";width:30px;height:30px;border-radius:50%;border:2px solid var(--ink);background:radial-gradient(circle,var(--ink) 0 5%,var(--page) 6% 14%,var(--ink) 15% 28%,transparent 29%),repeating-radial-gradient(circle,var(--ink) 0 1.8px,transparent 2.2px 3.4px)}
+#tg-formulas .mono,#tg-formulas small{font:bold 11px/1.3 "Courier New",monospace;text-transform:uppercase;letter-spacing:.065em;color:var(--dim)}
+#tg-formulas main{padding:0 var(--pad)}
+#tg-formulas h2{margin:0;font:700 clamp(22px,2.8cqw,30px)/1.13 Georgia,serif;letter-spacing:-.055em;color:inherit}
+#tg-formulas .heading{margin:18px 0 16px}
+#tg-formulas .round,#tg-formulas .tag{border:1px solid var(--line);border-radius:24px;padding:8px 14px}
+#tg-formulas .dark{background:var(--ink);color:var(--page)}
+#tg-formulas .rack,#tg-formulas .swatches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.1cqw}
+#tg-formulas canvas{display:block;width:100%;height:auto;aspect-ratio:1;box-shadow:1px 3px 6px #160f142d}
+#tg-formulas .art{display:block;width:100%;min-height:0;transition:transform .18s}
+#tg-formulas .art:hover{opacity:1;transform:translateY(-3px) rotate(1deg)}
+#tg-formulas .caption{margin-top:11px;gap:4px}
+#tg-formulas .caption .name{display:block;text-align:left}
+#tg-formulas .name b{font:700 clamp(17px,2.1cqw,22px)/1.25 Georgia,serif;letter-spacing:-.045em;display:block}
+#tg-formulas .name small{display:block;margin-top:3px;letter-spacing:.015em}
+#tg-formulas .reroll{font-size:12px;padding:7px 12px}
+#tg-formulas .key{margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
+#tg-formulas .key .row{margin-bottom:10px}
+#tg-formulas .swatches{row-gap:0}
+#tg-formulas .swatches button{justify-content:flex-start;gap:9px;min-height:42px;width:100%;border-bottom:1px solid var(--line);text-align:left}
+#tg-formulas .swatches button[aria-pressed=true]{border-bottom:2px solid currentColor}
+#tg-formulas .swatches i{width:24px;height:24px;flex-shrink:0;border-radius:50%;display:block}
+#tg-formulas .swatches small{margin-left:auto;font-weight:500;letter-spacing:0}
+#tg-formulas .footer{margin-top:14px;color:var(--dim);font-size:12px;gap:8px}
+#tg-formulas .editor{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);align-items:start;gap:4cqw}
+#tg-formulas .edit-side{min-width:0}
+#tg-formulas .formulas{display:flex;align-items:center;gap:5px;margin:12px 0 18px}
+#tg-formulas .formulas button{flex:1}
+#tg-formulas .formulas button[aria-pressed=true]{color:var(--page);background:var(--ink)}
+#tg-formulas .ctrl{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+#tg-formulas .seed{border:1px solid var(--line);border-radius:5px;height:40px;padding:6px 10px;width:130px;font:15px monospace}
+#tg-formulas .formula{margin:16px 0 10px;font:italic 18px/1.4 Georgia,serif;overflow-wrap:anywhere}
+#tg-formulas .values{display:flex;flex-direction:column;gap:6px;margin:14px 0}
+#tg-formulas .values .row{border-bottom:1px solid var(--line);padding:4px 0 7px;font-size:13px}
+#tg-formulas .palette{display:flex;gap:13px;flex-wrap:wrap;margin:15px 0}
+#tg-formulas .palette span{display:inline-flex;align-items:center;gap:6px}
+#tg-formulas .palette i{display:block;width:20px;height:20px;border-radius:50%}
+#tg-formulas .pick{display:inline-flex;min-width:0;align-items:center;gap:8px}
+#tg-formulas .pick select{max-width:min(330px,52cqw);font-size:13px;font-weight:600;border:1px solid var(--line);border-radius:5px;padding:7px 8px;min-height:36px}
+#tg-formulas option{background:var(--page);color:var(--ink)}
+#tg-formulas .info{color:var(--dim);font-size:13px;line-height:1.55;overflow-wrap:anywhere}
+#tg-formulas .savebar{border-top:1px solid var(--line);margin-top:16px;padding-top:16px}
+#tg-formulas .small{width:36px;font-size:18px}
+#tg-formulas .tip{font-size:12px;color:var(--dim)}
+#tg-formulas .message{margin-top:8px;font-size:13px}
+@container(max-width:730px){
+ #tg-formulas .swatches button{font-size:12px;gap:5px}
+ #tg-formulas .swatches small{display:none}
+ #tg-formulas .name small{font-size:11px}
+ #tg-formulas .reroll{padding:6px 9px}
+ #tg-formulas .editor{grid-template-columns:1fr}
+ #tg-formulas .editor canvas{max-width:350px;margin:auto}
+ #tg-formulas .pick{width:100%}
+ #tg-formulas .pick select{max-width:100%;width:100%;flex:1}
+}
+@container(max-width:540px){
+ #tg-formulas .rack{gap:9px}
+ #tg-formulas .top .mono{display:none}
+ #tg-formulas .swatches{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:13px}
+ #tg-formulas .caption{flex-direction:column;align-items:flex-start}
+ #tg-formulas .name small{font-weight:500;letter-spacing:-.04em}
+ #tg-formulas .reroll{width:100%}
+ #tg-formulas .swatches i{height:20px;width:20px}
+ #tg-formulas .key{margin-top:14px}
+ #tg-formulas .row{gap:6px}
+ #tg-formulas .heading{margin:16px 0}
+ #tg-formulas .formulas button{padding-inline:6px}
+ #tg-formulas h2{font-size:21px}
+ #tg-formulas .combo{font-size:12px}
+}
+#tg-formulas .press{--pad:clamp(11px,2.4cqw,26px)}
+#tg-formulas .rack{gap:1.55cqw}
+#tg-formulas .caption{margin-top:5px;flex-direction:row;align-items:center}
+#tg-formulas .caption .name b{font:bold clamp(14px,2.1cqw,21px)/1.15 Georgia,serif}
+#tg-formulas .caption .reroll{width:auto;padding:0 2px;font:600 12px Arial}
+#tg-formulas .caption .name{display:flex;gap:6px;align-items:baseline}
+#tg-formulas .caption .name small{font-size:11px;font-weight:400}
+#tg-formulas .formulas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+#tg-formulas .formulas button{padding:7px 3px}
+#tg-formulas .options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+#tg-formulas .options button{display:block;width:100%}
+#tg-formulas .options small{display:block;font-size:11px;letter-spacing:0;margin-top:6px;overflow-wrap:anywhere}
+#tg-formulas .options button[aria-pressed=true] canvas{outline:2px solid currentColor;outline-offset:2px}
+#tg-formulas .round{padding:7px 12px}
+#tg-formulas .ctrl .round{padding-inline:10px}
+#tg-formulas .heading{margin:12px 0}
+#tg-formulas .top{padding-block:14px}
+#tg-formulas .palette{margin:12px 0;gap:10px}
+#tg-formulas .palette span{font-size:11px;letter-spacing:0}
+#tg-formulas .act{margin-top:12px}
+#tg-formulas .act button{font-size:13px}
+#tg-formulas .name{padding:0}
+@container(max-width:740px){#tg-formulas .caption .name small{display:none}#tg-formulas .editor canvas{max-width:435px}}
+@container(max-width:555px){#tg-formulas .rack{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#tg-formulas .caption .reroll{font-size:11px}#tg-formulas .top .mono{display:block;font-size:10px}#tg-formulas .caption{margin-top:0}#tg-formulas .name{font-size:14px}#tg-formulas .top{gap:4px}#tg-formulas .top .logo:before{width:24px;height:24px}}
+@media(pointer:coarse){#tg-formulas button{min-height:44px}}
+
+#tg-formulas .caption .name{align-items:center}
+#tg-formulas .caption{margin-top:0}
+#tg-formulas .caption .name small{margin-top:2px}
+#tg-formulas .caption button{min-height:37px}
+#tg-formulas .editor .edit-side .formula{font-size:17px}
+@container(max-width:850px){#tg-formulas .caption .name small{display:none}}
+@media(pointer:coarse){#tg-formulas .caption button{min-height:44px}}
+#tg-formulas .press.clean .caption{display:none}
+</style>
+<script>
+(()=>{
+const art03=(function(){
+const {PI,sin,cos,pow,sqrt,abs,hypot,min,max,floor,exp}=Math, tau=2*PI;
+const inks=[
+ ['Vermilion','#ff6039','#411917','#ffb8a6'],
+ ['Iris','#ad91f7','#241151','#f2e8ff'],
+ ['Marigold','#f8ca45','#113c32','#f56b36'],
+ ['Glacier','#9dd2e8','#192354','#f5ffd7'],
+ ['Peony','#f394ba','#5c142f','#ffe0ac'],
+ ['Chartreuse','#d6e861','#143e33','#fd8648'],
+ ['Pine','#154937','#ddf080','#fe9b69'],
+ ['Ultramarine','#3534a2','#f6e8c2','#f8969d'],
+ ['Carbon','#272429','#ffd4ad','#ff6b45'],
+ ['Clay','#ffab83','#612137','#f7e894'],
+ ['Lagoon','#78d8c6','#163542','#f9ff9d'],
+ ['Orchid','#662056','#fac0e4','#fb862e']
+];
+const genres=[{"genre":"Disco & Funky House","short":"Disco","colour":0},{"genre":"Trance & High Energy Rave","short":"Trance","colour":1},{"genre":"Chill & Organic Electronica","short":"Chill","colour":3},{"genre":"Classic House & Garage","short":"Classic house","colour":2},{"genre":"Melodic House & Techno","short":"Melodic","colour":7},{"genre":"Breaks & Experimental","short":"Breaks","colour":5},{"genre":"Pop Edits & Party Remixes","short":"Pop","colour":4},{"genre":"Hard & Driving Techno","short":"Techno","colour":8},{"genre":"Minimal & Deep House","short":"Minimal","colour":6}];
+
+
+function rng(seed){
+ let x=seed>>>0;
+ return function(){
+  x=(x+0x6d2b79f5)>>>0;
+  let z=Math.imul(x^x>>>15,x|1);
+  z^=z+Math.imul(z^z>>>7,z|61);
+  return ((z^z>>>14)>>>0)/4294967296
+ }
+}
+function hashId(id){
+ let h=2166136261;
+ for(const c of id)h=Math.imul(h^c.charCodeAt(0),16777619);
+ return h>>>0
+}
+
+const spot=['#ffed97','#ff6838','#fffaaf','#ff5231','#fb4339','#fffaab','#fff2c2','#ff5737','#fff5dc','#fffba5','#ff5a37','#fdf39d'];
+const families=['Bloom','Orbit','Tide','Silk','Resonance','Nautilus','Eclipse','Drift','Nocturne'];
+function params(f,seed){
+ const n=rng(seed),v=(a,b)=>a+(b-a)*n(),pick=(...a)=>a[floor(n()*a.length)],sg=pick(-1,1);
+ const base={angle:v(-.8,.8),phase:v(0,tau),hand:sg};
+ if(f===0)return {...base,petals:pick(8,10,12,13,16,19,21,24,28,32),layers:pick(2,3,4),bend:sg*v(.08,1.05),width:v(.67,1.24),profile:pick(.33,.56,.8,1.2),fold:v(.3,.85),lobes:pick(0,0,3,4,5),heart:v(.105,.205),veins:pick(0,1,2),style:pick(0,1,2)};
+ if(f===1||f===3)return {...base,knot:f===3?pick(0,0,1,2,3,4,5):pick(0,1,1,2,3,4,5),tilt:v(.22,1.13),turn:v(0,tau),amp:v(.33,.57),twist:pick(1,2,3,4),radius:v(.29,.50),bands:pick(36,48,64,78,96,124),ridges:pick(6,9,12,16,24),mode:pick(0,1,2,3)};
+ if(f===2)return {...base,angle:v(-.29,.29),layers:pick(8,11,14,18,23),swell:v(.13,.4),freq:v(.65,1.65),shift:sg*v(.24,.86),height:v(-.49,-.13),sun:v(.31,.59),sunX:v(-.47,.47),mode:pick(0,1,2),stripe:pick(0,1,2),ellipse:v(1,1.21)};
+ if(f===4)return {...base,wind:pick(1,2,3,4),count:pick(32,42,50,62,70),speed:pick(1,2,3),width:v(.25,.55),push:v(.11,.40),shift:v(.06,.32),halo:v(.23,.66),mode:pick(0,1,2)};
+ if(f===5)return {...base,count:pick(38,51,60,72,91,105),length:v(1.7,2.38),growth:v(.147,.256),round:v(.68,1.1),mode:pick(0,1,2),twist:v(.04,.64)};
+ if(f===6)return {...base,angle:pick(0,PI/2,PI/4,-PI/4,v(-.7,.7)),count:pick(12,18,26,34,48),offset:v(90,202),size:v(170,259),warp:v(-.53,.53),mode:pick(0,1,2)};
+ if(f===8)return {...base,peaks:pick(2,3,4,5),height:v(-.51,-.14),x:v(-.35,.35),r:v(.34,.62),beams:pick(1,2,4,7,9),shimmer:v(.55,1.38),style:pick(0,1,2),terrain:pick(6,7,8),layers:pick(3,4,5,6)};
+ return {...base,angle:v(-.38,.38),rows:pick(11,14,19,24,29,38),freq:v(.58,1.4),amp:v(72,152),shift:v(1.7,5.9),harm:v(.09,.54),mode:pick(0,1,2)}
+}
+function revise(d,family=d.family,seed=d.seed){
+ const [palette,backgroundHex,inkHex,accentHex]=inks[d.colour],spotHex=spot[d.colour];
+ seed=seed>>>0;
+ const effect={version:'TGA-3.0',formula:families[family],seed,parameters:params(family,seed),grain:{type:'two-scale screenprint',amplitude:31,seed:(seed^71234)>>>0,layer:'entire print'},width:1200,height:1200,format:'image/webp',quality:.91};
+ return {...d,family,seed,backgroundHex,inkHex,accentHex,spotHex,palette,effect}
+}
+const clamp=t=>max(0,min(1,t));
+const rgb=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
+function mix(a,b,x){
+ let A=rgb(a),B=rgb(b);
+ return '#'+A.map((v,i)=>Math.round(v+(B[i]-v)*clamp(x)).toString(16).padStart(2,'0')).join('')
+}
+function fit(g,arr,width=862,height=622,margin=0){
+ let l=Infinity,r=-Infinity,t=l,b=r;
+ for(let pt of arr){l=min(l,pt[0]);r=max(r,pt[0]);t=min(t,pt[1]);b=max(b,pt[1])}
+ const sc=min(width/(r-l+margin*2),height/(b-t+margin*2));
+ g.scale(sc,sc);g.translate(-(l+r)*.5,-(b+t)*.5)
+}
+function design(g,d){
+ const p=d.effect.parameters,P=d.backgroundHex,I=d.inkHex,A=d.accentHex,S=d.spotHex,rev=[6,7,8,11].includes(d.colour),
+ D=rev?P:I,L=rev?I:(d.colour===1||d.colour===3?A:S),M=rev?A:P,H=rev?S:A;
+ const dot=(x,y,r,c)=>{g.beginPath();g.arc(x,y,r,0,tau);if(c){g.fillStyle=c;g.fill()}};
+ const stops=(grad,colors)=>{colors.forEach((v,j)=>grad.addColorStop(Array.isArray(v)?v[0]:j/(colors.length-1),Array.isArray(v)?v[1]:v));return grad};
+ const ramp=(x,y,u,v,...cs)=>stops(g.createLinearGradient(x,y,u,v),cs);
+ const rad=(x,y,r,...cs)=>stops(g.createRadialGradient(x,y,0,x,y,r),cs);
+ function ball(x,y,r,c1=L,c2=M,c3=D){
+  dot(x,y,r,rad(x-r*.5,y-r*.61,r*1.72,c1,[.39,c2],[.86,c3],mix(c2,c3,.71)))
+ }
+ const trace=(n,fn)=>{g.beginPath();for(let i=0;i<=n;i++){let a=fn(i/n);g.lineTo(a[0],a[1])}};
+ const stroke=(c,w)=>{g.strokeStyle=c;g.lineWidth=w;g.stroke()};
+ const fill=c=>{g.fillStyle=c;g.fill()};
+ const rot=(x,y,a)=>[x*cos(a)-y*sin(a),x*sin(a)+y*cos(a)];
+ const pol=(r,t)=>[r*cos(t),r*sin(t)];
+ g.save();g.translate(500,d.artist.length>=18?384:401);if(d.artist.length>=18)g.scale(.9,.9);
+ g.scale(p.hand,1);
+
+ if(d.family===0){
+  const n=p.petals;
+  g.rotate(p.angle);
+  for(let j=0;j<p.layers;j++){
+   const k=j/(p.layers-1),N=max(6,Math.round(n*(1-.39*k))),R=317*pow(p.heart*1.65,k),W=PI/N*p.width;
+   const C=p.style===2?[I,A,I,S]:p.style===1?[I,S,I,A]:[I,I,A,I];
+   const ground=rev&&j===1?mix(C[j],P,.49):C[j],top=j===0?I:j%2?A:S;
+   const bend=p.bend*(j%2&&p.style===2?-.68:1);
+   const length=i=>R*(1-(p.lobes?.102*(1-cos(p.lobes*tau*i/N+p.phase)):0));
+   const petal=(i,u,s=0)=>{
+    let a=tau*i/N+j*.24+bend*pow(u,1.42);
+    let r=length(i)*(.13+.87*u);
+    return pol(r,a+W*s*pow(max(0,sin(PI*u)),p.profile)*1.12*pow(1.7-u,.27))
+   };
+   dot(0,0,.47*R,ground);
+   for(let i=0;i<N;i++){
+    const a=petal(i,.15),b=petal(i,1),c=petal(i,.65,-1),e=petal(i,.65,1);
+    trace(120,u=>u<.5?petal(i,2*u,-1):petal(i,2-2*u,1));
+    fill(p.style===1?ramp(...c,...e,ground,mix(ground,P,.16),mix(ground,j?I:A,p.fold)):ramp(...a,...b,j?mix(ground,C[j-1],.78):mix(I,A,.7),[.67,ground],j?ground:mix(I,P,.15)));
+    if(p.style!==1){
+     trace(116,u=>u<.5?petal(i,2*u,0):petal(i,2-2*u,1));
+     fill(ramp(...a,...b,j?C[j-1]:P,[.63,mix(ground,top===I?A:I,p.fold*.6)],ground))
+    }
+    if(p.veins&&j===0)for(let q=0;q<p.veins;q++){
+     trace(42,u=>petal(i,.24+u*.72,q?.4:0));stroke(mix(ground,P,.78),n>20?1.6:2.55)
+    }
+   }
+  }
+  const r=317*p.heart;
+  dot(0,0,r*1.18,I);dot(0,0,r,S);
+  if(p.style===1)ball(0,0,r,L,M,D);
+  else{dot(0,0,r*.64,I);dot(0,0,r*.21,A)}
+ }else if(d.family===2){
+  const R=311, X=R*p.ellipse;
+  g.rotate(p.angle);
+  g.beginPath();g.ellipse(0,0,X,R,0,0,tau);g.clip();
+  g.fillStyle=ramp(0,-R,0,R*.4,D,M,p.mode===2?P:L);g.fillRect(-X,-R,2*X,2*R);
+  let sx=X*p.sunX,sy=R*p.height,rr=R*p.sun;
+  const sun=rev?A:(d.colour===3||d.colour===1?S:L);
+  dot(sx,sy,rr,ramp(sx,sy-rr,sx,sy+rr,p.mode===1?L:sun,sun,p.mode===0?M:D));
+  if(p.stripe===2){
+   g.save();dot(sx,sy,rr);g.clip();
+   for(let j=0;j<13;j++){const h=rr/13;g.fillStyle=D;g.fillRect(sx-rr,sy+j*h,rr*2,h*(.05+j*.07))}
+   g.restore()
+  }
+  for(let i=0;i<=p.layers;i++){
+   let k=i/p.layers,y=R*(-.22+k*1.41),pitch=R*1.41/p.layers;
+   const w=x=>y+R*(p.swell*sin(x*p.freq*PI+p.phase-p.shift*k*5)*(.57+.43*cos(k*4))+.085*sin(x*PI*(p.freq*1.8)+p.phase+k*4)+x*.19*cos(p.phase+5*k));
+   const band=(x,z)=>[x*X,w(x)+z*pitch];
+   const top=rev?mix(D,'#130f29',.32+k*.53):p.mode===1?mix(I,P,k*.54):mix(D,M,k*.41);
+   const light=rev?mix(L,A,.11+k*.61):p.mode===1?mix(A,S,k):mix(L,M,k*.84);
+   const color=t=>mix(light,top,1-pow(1-t,4));
+   trace(220,t=>band(t*2-1,0));g.lineTo(X,R*2);g.lineTo(-X,R*2);fill(top);
+   for(let m=0;m<18;m++){
+    const z=m/18;
+    trace(130,t=>band(2*t-1,z+.02));stroke(color(z),pitch/18+1.25)
+   }
+   trace(220,t=>band(t*2-1,0));stroke(p.mode===2&&i%4===0?sun:light,3.8);
+   if(p.stripe===1){
+    const x0=sx/X+.07*sin(i*3.4),h=.06+.22*abs(sin(i*12))*max(.2,1-k);
+    trace(55,t=>band(x0+(2*t-1)*h,.18));stroke(sun,4)
+   }
+  }
+ }else if(d.family===4){
+  const lines=[],bounds=[];
+  for(let i=0;i<p.count;i++){
+   let t=i/p.count*tau,a=p.angle+t*p.wind*.5,b=.5+p.shift*sin(p.speed*t+p.phase);
+   const pt=u=>{
+    let h=tau*u;
+    const [x,y]=rot(cos(h)*(.78+.18*cos(p.speed*t)),sin(h)*p.width*(1+b),a);
+    return [x+p.push*cos(t+p.phase),y+p.push*sin(t)]
+   };
+   for(let j=0;j<60;j++)bounds.push(pt(j/60));
+   lines.push(pt)
+  }
+  fit(g,bounds,818,594,.058);
+  let x=p.shift*cos(p.phase),y=p.shift*sin(p.phase);
+  ball(x,y,p.halo,rev?S:L,rev?A:(d.colour===3?S:A),rev?P:I);
+  for(let i=0;i<p.count;i++){
+   trace(168,lines[i]);g.closePath();stroke(I,1.62/(p.count+63))
+  }
+  const a=lines[0](.5).map(x=>x*.93),b=lines[floor(p.count*.55)](.75).map(x=>x*.97);
+  ball(...a,.14,L,rev?A:P,D);ball(...b,.079,S,A,D)
+ }else if(d.family===5){
+  const bounds=[],tMax=tau*p.length;
+  const spiral=(t,f)=>{
+   let a=t*p.length*tau,b=exp((a-tMax)*p.growth),r=b*(.13+.87*f),h=p.angle+a+p.twist*sin(PI*f)-.45*(1-f);
+   return [cos(h)*r,sin(h)*r*p.round]
+  };
+  for(let i=0;i<500;i++)for(let j=0;j<=5;j++)bounds.push(spiral(i/499,j/5));
+  fit(g,bounds,804,619);
+  let dark=rev?mix(P,'#170c25',.87):I,bright=rev?I:L,mid=rev?A:P;
+  for(let i=0;i<p.count;i++){
+   const k=i/p.count,q=(i+1.04)/p.count,b=exp((k-1)*tMax*p.growth);
+   const inner=spiral(k,0),outer=spiral(k,1);
+   const shell=(u,f)=>{
+    let rr=k+(q-k)*u,pt=spiral(rr,f);
+    let bump=.055*b*sin(PI*u)*f*f;
+    return [pt[0]+bump*cos(p.angle+rr*tMax),pt[1]+bump*sin(p.angle+rr*tMax)]
+   };
+   trace(128,t=>t<.42?shell(0,t/.42):t<.58?shell((t-.42)/.16,1):shell(1,(1-t)/.42));
+   g.closePath();
+   fill(ramp(...inner,...outer,dark,[.38,p.mode===0?dark:mid],[.82,p.mode===1?bright:mid],p.mode===2?dark:bright));
+   trace(90,t=>shell(0,t));stroke(p.mode===1?dark:bright,.011*b);
+   if(p.mode!==1){
+    trace(90,t=>shell(.22,t));stroke(dark,.014*b)
+   }else{
+    trace(90,t=>shell(.35,t));stroke(mix(mid,dark,.32),.036*b)
+   }
+  }
+
+ }else if(d.family===1||d.family===3){
+  const flat=d.family===3;
+  const unit=a=>{let m=hypot(...a)||1;return a.map(x=>x/m)};
+  const cross=([x,y,z],[a,b,c])=>[y*c-z*b,z*a-x*c,x*b-y*a];
+  function path(t){
+   const f=p.knot,a=p.amp,h=p.phase;
+   let [m,n]=[[1,2],[2,3],[1,3],[2,5],[1,4],[1,1]][f];
+   let r=1+(f===5?.15:a)*cos(n*t+h);
+   if(f===5)return [1.32*cos(t),sin(2*t)*.79,sin(t)*.67];
+   return [r*cos(m*t),r*sin(m*t),sin(n*t+h)*(m===2?.63:.54)]
+  }
+  function view([x,y,z]){
+   const [u,v]=rot(x,y,p.turn),[b,c]=rot(v,z,p.tilt);
+   return [...rot(u,b,p.angle),c]
+  }
+  const mesh=[],Nu=flat?450:500,Nv=flat?48:64;
+  let R=p.radius*(flat?1.39:1)*(p.knot===3?.79:1);
+  for(let i=0;i<=Nu;i++){
+   let t=i/Nu*tau,B=path(t),E=path(t+.0001),F=path(t-.0001),T=unit(E.map((a,j)=>a-F[j])),N=unit(cross(T,[0,0,1])),V=cross(T,N);
+   let w=R*(1+.18*cos(t*3+p.phase)),ang=t*p.twist*.5+p.phase;
+   for(let j=0;j<=Nv;j++){
+    const q=j*tau/Nv;
+    let [a,b]=flat?rot(w*cos(q),w*.095*sin(q),ang):[w*cos(q),w*sin(q)];
+    const xyz=view(B.map((b0,k)=>b0+a*N[k]+b*V[k]));
+    let [c,e]=flat?rot(.095*cos(q),sin(q),ang):[cos(q),sin(q)];
+    const [nx,ny,nz]=view(unit(N.map((v,k)=>c*v+e*V[k])));
+    const light=clamp(.24+(-nx*.52-ny*.73+nz*.44)*.75);
+    mesh.push([...xyz,i/Nu,j/Nv,light,nz])
+   }
+  }
+  let x0=10,y0=10,z0=10,x1=-10,y1=-10,z1=-10;
+  for(let [x,y,z] of mesh){x0=min(x0,x);y0=min(y0,y);z0=min(z0,z);x1=max(x1,x);y1=max(y1,y);z1=max(z1,z)}
+  let factor=min(845/(x1-x0),618/(y1-y0)),w=(x1-x0)*factor,h=(y1-y0)*factor;
+  const canvas=document.createElement('canvas'),s=max(.94,g.canvas.width/1000*1.35);
+  let W=canvas.width=Math.ceil(w*s)+2,Ht=canvas.height=Math.ceil(h*s)+2;
+  for(let v of mesh){v[0]=(v[0]-x0)*factor*s+1;v[1]=(v[1]-y0)*factor*s+1;v[2]=(v[2]-z0)/(z1-z0)}
+  const ctx=canvas.getContext('2d'),im=ctx.createImageData(W,Ht),pixels=im.data,Z=new Float32Array(W*Ht).fill(-1);
+  const colors=rev?[mix(P,'#140c27',.63),P,A,I,S]:[I,mix(I,P,.15),P,A,L];
+  if(d.colour===1||d.colour===3)colors[2]=mix(P,S,.59);
+  let lut=Array.from({length:1025},(_,i)=>{let t=i/256,k=min(3,floor(t));return rgb(mix(colors[k],colors[k+1],t-k))});
+  const tri=(a,b,c)=>{
+   let dx=b[0]-a[0],dy=b[1]-a[1],ex=c[0]-a[0],ey=c[1]-a[1],det=dx*ey-dy*ex;
+   if(abs(det)<.00001)return;
+   let l=Math.ceil(min(a[0],b[0],c[0])),r=floor(max(a[0],b[0],c[0])),t=Math.ceil(min(a[1],b[1],c[1])),bt=floor(max(a[1],b[1],c[1]));
+   for(let y=t;y<=bt;y++)for(let x=l;x<=r;x++){
+    let j=((x-a[0])*ey-(y-a[1])*ex)/det,k=(dx*(y-a[1])-dy*(x-a[0]))/det,m=1-j-k;
+    if(j<-.00001||k<-.00001||m<-.00001)continue;
+    let idx=x+y*W,z=m*a[2]+j*b[2]+k*c[2];
+    if(z<Z[idx])continue;
+    Z[idx]=z;
+    const u=m*a[3]+j*b[3]+k*c[3],v=m*a[4]+j*b[4]+k*c[4],light=m*a[5]+j*b[5]+k*c[5],nz=m*a[6]+j*b[6]+k*c[6];
+    let tone=.02+.56*light+.28*z+.15*pow(max(0,nz),5);
+    if(flat){
+     const x=.5+.5*cos(tau*v);
+     let stripe=cos(tau*x*p.ridges);
+     if(p.mode===1||p.mode===2)tone=.10+.55*light+.22*z+.18*sin(tau*x);
+     if(p.mode===0||p.mode===2)tone=stripe>.26 ? tone*.26 : tone+.11;
+     else if(stripe>.77)tone=tone*.41;
+     if(abs(nz)<.26)tone=.06+.48*z;
+     if(x<.016||x>.984)tone=.9;
+    }else{
+     let wave=cos(tau*(u*p.bands+(p.mode===0?0:p.mode===2?3:1)*v));
+     if(p.mode===0||p.mode===1)tone=tone*.78+(wave>.15?.23:-.17);
+     if(p.mode===2)tone=tone*.86+(wave<-.25?-.24:.15);
+     if(p.mode===3)tone=.82*tone+.2*pow(max(0,cos(tau*(v*p.ridges+u*p.twist))),.4);
+     tone+=.055*sin(tau*u*p.bands)
+    }
+    const C=lut[floor(1024*clamp(tone))];let idx4=idx*4;
+    pixels[idx4]=C[0];pixels[idx4+1]=C[1];pixels[idx4+2]=C[2];pixels[idx4+3]=255
+   }
+  };
+  for(let i=0;i<Nu;i++)for(let j=0;j<Nv;j++){
+   let k=i*(Nv+1)+j,a=mesh[k],b=mesh[k+Nv+1],c=mesh[k+Nv+2],e=mesh[k+1];tri(a,b,c);tri(a,c,e)
+  }
+  ctx.putImageData(im,0,0);g.drawImage(canvas,-W/s/2,-Ht/s/2,W/s,Ht/s);
+
+ }else if(d.family===6){
+  const u=p.offset*.77,R=p.size,B=268;
+  let points=[];
+  for(let i=0;i<120;i++){
+   let t=i*tau/120;
+   points.push(rot(-u+cos(t)*B,sin(t)*B,p.angle),rot(u+cos(t)*R,sin(t)*R,p.angle))
+  }
+  fit(g,points,800,606);g.rotate(p.angle);
+  const c=rev?A:(d.colour===1||d.colour===3?S:A);
+  dot(-u,0,B,ramp(-u,-B,-u,B,I,I,c));
+  dot(u,0,R,ramp(u,-R,u,R,c,L,I));
+  for(let j=0;j<2;j++){
+   g.save();
+   const x=j?u:-u,r=j?R:B;dot(x,0,r);g.clip();
+   if(p.mode===2)g.rotate(j?PI/2:0);
+   const pitch=2*B/p.count;
+   for(let i=-p.count;i<p.count;i++){
+    let y=i*pitch,thick=pitch*clamp(.48+.41*sin(PI*y/B+p.phase));
+    const pt=(t,f)=>[t*B*2,y+f*thick+p.warp*B*sin(t*PI+p.phase)*(1-abs(y/B)*.5)];
+    trace(120,t=>t<.5?pt(t*4-1,0):pt(3-t*4,1));fill(j?I:P)
+   }
+   g.restore()
+  }
+  g.save();dot(-u,0,B);g.clip();dot(u,0,R);g.clip();
+  g.fillStyle=ramp(-u,-R,u,R,I,p.mode===1?I:c,I);g.fillRect(-B,-B,B*2,B*2);
+  if(p.mode!==1){
+   for(let i=0;i<14;i++){dot(0,0,(i+1)*20);stroke(P,6)}
+  }else ball(0,0,(B+R-2*u)/2.34,L,c,D);
+  g.restore()
+ }else if(d.family===8){
+  const n=rng(d.seed^3979),R=308;
+  const night=rev?mix(P,'#130818',.74):I,fire=rev?A:(d.colour===1||d.colour===3?S:d.colour===0?S:A);
+  const gold=rev?I:L;
+  dot(0,0,R);g.clip();
+  const sky=p.style===2?mix(night,P,.22):night;
+  g.fillStyle=ramp(0,-R,0,R*.4,sky,[.38,sky],p.style===1?P:fire,gold);g.fillRect(-R,-R,2*R,2*R);
+  for(let i=0;i<310;i++){
+   let x=(n()*2-1)*R,y=(n()*1.23-1)*R;
+   dot(x,y,n()**5*1.7+.42,gold)
+  }
+  for(let j=0;j<p.beams;j++){
+   let x=(n()*1.6-.8)*R,y=(n()*.72-.9)*R,l=n()*120+40;
+   g.beginPath();g.moveTo(x,y);g.lineTo(x+l,y-l*.57);stroke(ramp(x,y,x+l,y-l*.57,gold,gold+'00'),1.8);
+   dot(x,y,2.45,gold)
+  }
+  const x=p.x*R,y=p.height*R,r=p.r*R;
+  dot(x,y,r,ramp(x,y-r,x,y+r,gold,p.style===2?gold:fire,p.style===0?M:night));
+  if(p.style===2){
+   dot(x+r*.24,y-r*.16,r*.88,rad(x+r*.21,y-r*.08,r,night,night,mix(night,P,.81)))
+  }
+  if(p.style===0)for(let j=0;j<3;j++){dot(x,y,r+11+j*11);stroke(gold,2-j*.5)}
+  for(let j=0;j<p.layers;j++){
+   let u=j/(p.layers-1),base=R*(-.08+.91*u),wave=p.peaks,phase=n()*tau;
+   const heights=Array.from({length:1025},(_,i)=>base-R*(.18*cos(i/1024*wave*PI+phase)+.12*sin(i/1024*9+phase)+.08*cos(4*i/1024+phase)));
+   for(let h=128,a=68*p.shimmer;h>=1024/2**(p.terrain+2);h/=2,a*=.57){
+    for(let i=h;i<1024;i+=2*h)heights[i]=(heights[i-h]+heights[i+h])*.5+(n()-.5)*a
+   }
+   const top=t=>{let step=1024/2**(p.terrain+2);return [2*R*t-R,heights[Math.round(t*1024/step)*step]]};
+   trace(2**(p.terrain+2),top);g.lineTo(R,R);g.lineTo(-R,R);g.closePath();
+   fill(ramp(0,base-100,0,base+162,night,[.38,mix(night,fire,(1-u)*.3)],j===p.layers-1?night:mix(fire,gold,.34)));
+   trace(2**(p.terrain+2),top);stroke(mix(gold,fire,u),2.1);
+  }
+ }else if(d.family===7){
+  const rows=[],bounds=[];
+  for(let i=0;i<=p.rows;i++){
+   const k=i/p.rows;
+   let sheet=t=>{
+    const f=t*tau*p.freq+p.phase+k*p.shift;
+    let x=(t-.5)*586+(k-.5)*201+p.amp*.28*cos(f);
+    let y=(k-.5)*391-118*(t-.5)+p.amp*(sin(f)+p.harm*cos(f*1.83-k*4))*(.21+.79*sin(t*PI));
+    return rot(x,y,p.angle)
+   };
+   for(let j=0;j<=100;j++)bounds.push(sheet(j/100));
+   rows.push(sheet)
+  }
+  fit(g,bounds,824,603,12);
+  for(let i=0;i<=p.rows;i++){
+   const k=i/p.rows,f=rows[i],b=rows[min(i+1,p.rows)];
+   const a=rev?P:p.mode===2?mix(A,I,k):I,c=rev?I:p.mode===0?mix(A,S,k):P;
+   trace(300,t=>t<=.5?f(t*2):b(2-2*t));
+   fill(ramp(...f(0),...f(1),a,c,a,A,a));
+   trace(200,f);stroke(rev?P:p.mode===1?A:I,8);
+   trace(200,f);stroke(rev?mix(I,A,k):p.mode===1?I:L,3.5)
+  }
+ }
+ g.restore()
+}
+
+function grain(g,d){
+ const W=g.canvas.width,H=g.canvas.height,im=g.getImageData(0,0,W,H),a=im.data;
+ const {seed,amplitude}=d.effect.grain,rand=rng(seed);
+ let grid=Float32Array.from({length:Math.ceil(W/3)*Math.ceil(H/3)},()=>rand()-.5);
+ let str=Math.ceil(W/3);
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+  let j=(y*W+x)*4;
+  let f=(rand()+rand()-1)*.86+grid[floor(x/3)+floor(y/3)*str]*.51;
+  let tone=amplitude*f;
+  a[j]+=tone;a[j+1]+=tone;a[j+2]+=tone
+ }
+ g.putImageData(im,0,0)
+}
+function letterpress(g,d){
+ const ink=d.inkHex;
+ function write(str,x,y,sz,w,style='mono',align='left'){
+  g.font='bold '+sz+'px '+(style==='mono'?'monospace':'Arial');g.textAlign=align;
+  g.letterSpacing=style==='mono'?'1px':(-sz*.071)+'px';g.fillStyle=ink;g.fillText(str,x,y,w)
+ }
+ for(let k=0;k<4;k++){g.strokeStyle=ink;g.lineWidth=3.8;g.beginPath();g.arc(69,53,5+6*k,0,Math.PI*2);g.stroke()}
+ write(d.festival?'TGA  /  FESTIVAL EDITION':'TGA  /  '+(genres.find(v=>v.genre===d.genre)?.short||'DJ SET').toUpperCase(),113,66,30,670);
+ write('Nº '+d.number,954,66,30,174,'mono','right');
+ if(d.artist.length<18)write(d.artist,38,874,149,915,'title');
+ else{
+  const words=d.artist.split(' ');let best=1,score=Infinity;
+  for(let j=1;j<words.length;j++){
+    let left=words.slice(0,j).join(' '),right=words.slice(j).join(' ');
+    let weight=Math.abs(left.length-right.length)-(['&','b2b','ft'].includes(words[j])?6:0);
+    if(weight<score){score=weight;best=j}
+  }
+  write(words.slice(0,best).join(' '),42,794,85,909,'title');
+  write(words.slice(best).join(' '),42,879,85,909,'title')
+ }
+ g.fillStyle=ink;g.fillRect(46,909,908,4);
+ write(d.caption.toUpperCase(),46,962,31,570);write(d.festival||/^\d{4}$/.test(d.code)?d.code.toUpperCase():'DJ SET',954,962,31,303,'mono','right')
+}
+
+function sleeve(g,d,quick=false){
+ g.save();g.scale(g.canvas.width/1000,g.canvas.height/1000);
+ g.fillStyle=d.backgroundHex;g.fillRect(0,0,1000,1000);
+ design(g,d);
+ letterpress(g,d);
+ if(!quick)grain(g,d);
+ g.restore()
+}
+return {sleeve,design,revise,params,hashId,rng,families,genres,inks};
+})();
+const {revise,genres,inks,sleeve,families,hashId}=art03;
+const library={"version":3,"renderer":"print.js","genres":[{"genre":"Disco & Funky House","short":"Disco","colour":0,"palette":"Vermilion","backgroundHex":"#ff6039","inkHex":"#411917","accentHex":"#ffb8a6","spotHex":"#ffed97"},{"genre":"Trance & High Energy Rave","short":"Trance","colour":1,"palette":"Iris","backgroundHex":"#ad91f7","inkHex":"#241151","accentHex":"#f2e8ff","spotHex":"#ff6838"},{"genre":"Chill & Organic Electronica","short":"Chill","colour":3,"palette":"Glacier","backgroundHex":"#9dd2e8","inkHex":"#192354","accentHex":"#f5ffd7","spotHex":"#ff5231"},{"genre":"Classic House & Garage","short":"Classic house","colour":2,"palette":"Marigold","backgroundHex":"#f8ca45","inkHex":"#113c32","accentHex":"#f56b36","spotHex":"#fffaaf"},{"genre":"Melodic House & Techno","short":"Melodic","colour":7,"palette":"Ultramarine","backgroundHex":"#3534a2","inkHex":"#f6e8c2","accentHex":"#f8969d","spotHex":"#ff5737"},{"genre":"Breaks & Experimental","short":"Breaks","colour":5,"palette":"Chartreuse","backgroundHex":"#d6e861","inkHex":"#143e33","accentHex":"#fd8648","spotHex":"#fffaab"},{"genre":"Pop Edits & Party Remixes","short":"Pop","colour":4,"palette":"Peony","backgroundHex":"#f394ba","inkHex":"#5c142f","accentHex":"#ffe0ac","spotHex":"#fb4339"},{"genre":"Hard & Driving Techno","short":"Techno","colour":8,"palette":"Carbon","backgroundHex":"#272429","inkHex":"#ffd4ad","accentHex":"#ff6b45","spotHex":"#fff5dc"},{"genre":"Minimal & Deep House","short":"Minimal","colour":6,"palette":"Pine","backgroundHex":"#154937","inkHex":"#ddf080","accentHex":"#fe9b69","spotHex":"#fff2c2"}],"sets":[{"number":"001","artist":"Folamour","caption":"FLY Open Air","code":"2019","seed":369,"family":0,"colour":0,"id":"2d92e05a-fc4d-46ba-b095-733882cf0333","title":"Folamour | Boiler Room x FLY Open Air 2019","genre":"Disco & Funky House","file":"sets/TGA-001.webp"},{"number":"002","artist":"KI/KI","caption":"AVA Festival","code":"2024","seed":3831109991,"family":1,"colour":1,"id":"3271999e-5402-4597-8377-4bf929df2f71","title":"KI/KI | Boiler Room x AVA Festival 2024","genre":"Trance & High Energy Rave","file":"sets/TGA-002.webp"},{"number":"003","artist":"Palms Trax","caption":"Dekmantel","code":"2022","seed":3007,"family":1,"colour":2,"id":"bd75b13f-4fcd-40fa-ae4a-ae2d63c2c1be","title":"Palms Trax | Boiler Room x Dekmantel Festival 2022","genre":"Classic House & Garage","file":"sets/TGA-003.webp"},{"number":"004","artist":"Overmono","caption":"Manchester","code":"Breaks","seed":1914589915,"family":6,"colour":5,"id":"d575184f-f178-4b51-bdc5-9d866dd79932","title":"Overmono | Boiler Room: Manchester","genre":"Breaks & Experimental","file":"sets/TGA-004.webp"},{"number":"005","artist":"Carista","caption":"Dekmantel","code":"2018","seed":280513206,"family":8,"colour":0,"id":"c7dc0909-86d2-4d76-aeb5-0969c10597f3","title":"Carista | Boiler Room x Dekmantel Festival 2018","genre":"Disco & Funky House","file":"sets/TGA-005.webp"},{"number":"006","artist":"Job Jobse","caption":"AVA Festival","code":"Trance","seed":3224626708,"family":5,"colour":1,"id":"054271d1-2fcc-4a3c-8f1c-81ae94b90519","title":"Job Jobse Wave Mix | Boiler Room x AVA festival","genre":"Trance & High Energy Rave","file":"sets/TGA-006.webp"},{"number":"007","artist":"Peggy Gou","caption":"Dekmantel","code":"House","seed":123,"family":4,"colour":2,"id":"06915d35-c181-4399-8086-44a7c8f5db6e","title":"Peggy Gou Boiler Room x Dekmantel Festival DJ Set","genre":"Classic House & Garage","file":"sets/TGA-007.webp"},{"number":"008","artist":"DJ Heartstring","caption":"AVA Festival","code":"2023","seed":811031977,"family":0,"colour":1,"id":"95631f70-6dda-4ef1-952d-40f6fe5053fa","title":"DJ Heartstring | Boiler Room x AVA Festival 2023","genre":"Trance & High Energy Rave","file":"sets/TGA-008.webp"},{"number":"009","artist":"Jayda G","caption":"Dekmantel","code":"Disco","seed":4130884300,"family":2,"colour":0,"id":"f11a12fa-4bf2-4a8f-8ce4-50a20933b195","title":"Jayda G Boiler Room x Dekmantel Festival DJ Set","genre":"Disco & Funky House","file":"sets/TGA-009.webp"},{"number":"010","artist":"Dee Diggs","caption":"Dekmantel","code":"2022","seed":2656808863,"family":1,"colour":0,"id":"927f3abd-cdbd-44eb-8be7-c41e286c84f5","title":"Dee Diggs | Boiler Room x Dekmantel Festival 2022","genre":"Disco & Funky House","file":"sets/TGA-010.webp"},{"number":"011","artist":"Hunee","caption":"Dekmantel","code":"Disco","seed":2727675329,"family":7,"colour":0,"id":"ee84585e-c5f9-42a7-81ed-eb50f132622f","title":"Hunee Boiler Room x Dekmantel Festival DJ Set","genre":"Disco & Funky House","file":"sets/TGA-011.webp"},{"number":"012","artist":"Or:la","caption":"AVA Festival","code":"Breaks","seed":117139941,"family":4,"colour":5,"id":"e7c9cd82-a604-40d6-8ac0-97d4e2cbd6e4","title":"Or:la Boiler Room x AVA Festival DJ Set","genre":"Breaks & Experimental","file":"sets/TGA-012.webp"},{"number":"013","artist":"Denis Sulta","caption":"AVA Festival","code":"Melodic","seed":1993597926,"family":3,"colour":7,"id":"ab38ead0-7831-415e-98cb-c984e35e741e","title":"Denis Sulta Boiler Room x AVA Festival DJ Set","genre":"Melodic House & Techno","file":"sets/TGA-013.webp"},{"number":"014","artist":"KI/KI","caption":"Amsterdam X","code":"Trance","seed":1050342970,"family":6,"colour":1,"id":"6a1b0812-23bf-407d-9e47-01aa6735db9e","title":"KI/KI | Boiler Room Festival Amsterdam: X","genre":"Trance & High Energy Rave","file":"sets/TGA-014.webp"},{"number":"015","artist":"Folamour","caption":"Isolation","code":"Disco","seed":3266324706,"family":5,"colour":0,"id":"de604755-7411-4ac2-802a-a52df348bf0c","title":"Folamour | Boiler Room: Streaming from Isolation","genre":"Disco & Funky House","file":"sets/TGA-015.webp"},{"number":"016","artist":"Palms Trax","caption":"Dekmantel","code":"2018","seed":812669067,"family":0,"colour":2,"id":"2aba0cfd-b094-4790-9670-b20a7e35bccd","title":"Palms Trax | Boiler Room x Dekmantel Festival 2018","genre":"Classic House & Garage","file":"sets/TGA-016.webp"},{"number":"017","artist":"Four Tet","caption":"London","code":"Breaks","seed":3366466784,"family":1,"colour":5,"id":"cd1ed7b6-8b17-433f-8d09-847234e32a55","title":"Four Tet Boiler Room London DJ Set","genre":"Breaks & Experimental","file":"sets/TGA-017.webp"},{"number":"018","artist":"Kenny Dope","caption":"London","code":"House","seed":4172384010,"family":2,"colour":2,"id":"e1581e52-d9cf-45ab-827d-2e324fb6c96a","title":"Kenny Dope Gonzalez Boiler Room London DJ Set","genre":"Classic House & Garage","file":"sets/TGA-018.webp"},{"number":"019","artist":"Bonobo","caption":"DGTL Amsterdam","code":"2023","seed":1782999813,"family":2,"colour":3,"id":"c57bb2f2-f809-45dc-9a23-0cb387d36c11","title":"Bonobo | Boiler Room x DGTL Amsterdam 2023","genre":"Chill & Organic Electronica","file":"sets/TGA-019.webp"},{"number":"020","artist":"Jamie 3:26","caption":"London","code":"Disco","seed":1081076897,"family":4,"colour":0,"id":"be6e356e-9c38-48c9-8396-1084865aa080","title":"Jamie 3:26 Boiler Room London DJ Set","genre":"Disco & Funky House","file":"sets/TGA-020.webp"},{"number":"021","artist":"Overmono","caption":"London Live","code":"Breaks","seed":4246897713,"family":7,"colour":5,"id":"0e8a0be6-6a83-46ce-b598-4f2fa39fad79","title":"Overmono | London Live Set","genre":"Breaks & Experimental","file":"sets/TGA-021.webp"},{"number":"022","artist":"KI/KI b2b Marlon Hoffstadt","caption":"On the Beach","code":"Trance","seed":3616142205,"family":8,"colour":1,"id":"7db02eb9-187b-4ac1-8d78-9522bc6961d4","title":"KI/KI b2b Marlon Hoffstadt - 5 Hours On The Beach","genre":"Trance & High Energy Rave","file":"sets/TGA-022.webp"},{"number":"023","artist":"Tinzo","caption":"School Prom","code":"Pop","seed":3170765742,"family":7,"colour":4,"id":"a3104c75-4e79-4e85-b153-c62896fbaafa","title":"80s Pop Club Mix at a School Prom | Tinzo","genre":"Pop Edits & Party Remixes","file":"sets/TGA-023.webp"},{"number":"024","artist":"Marlon Hoffstadt","caption":"Gashouder","code":"Trance","seed":3652695101,"family":2,"colour":1,"id":"0cf37ef4-2706-440a-9aa9-7dda5c651bba","title":"Marlon Hoffstadt l Daddycation at Awakenings ADE, Gashouder (Likely future upload or event archive)","genre":"Trance & High Energy Rave","file":"sets/TGA-024.webp"},{"number":"025","artist":"Eats Everything","caption":"Bristol","code":"House","seed":2971227920,"family":6,"colour":2,"id":"f5aa2583-f09f-4d29-b7c1-9def65373118","title":"Eats Everything Boiler Room Bristol DJ Set","genre":"Classic House & Garage","file":"sets/TGA-025.webp"},{"number":"026","artist":"TSHA","caption":"The Lab LDN","code":"Trance","seed":3972170183,"family":4,"colour":1,"id":"8a4513af-afb1-4e1a-885f-305be3a65378","title":"TSHA house & rave set in The Lab LDN","genre":"Trance & High Energy Rave","file":"sets/TGA-026.webp"},{"number":"027","artist":"Malugi b2b Interplanetary Criminal","caption":"DJ Mag HQ","code":"Breaks","seed":4167197336,"family":0,"colour":5,"id":"11205d29-8667-43a7-a3c8-9d2e902f2c3d","title":"Malugi B2B Interplanetary Criminal Club Set From DJ Mag HQ","genre":"Breaks & Experimental","file":"sets/TGA-027.webp"},{"number":"028","artist":"DJ Maseo","caption":"London","code":"Disco","seed":2620678176,"family":3,"colour":0,"id":"cc22a2be-aa46-4bb7-b6e8-a201b75cc2f4","title":"DJ Maseo (De La Soul) Boiler Room London DJ Set","genre":"Disco & Funky House","file":"sets/TGA-028.webp"},{"number":"029","artist":"Eris Drew & Octo Octa","caption":"Mixmag 043","code":"Breaks","seed":1439387929,"family":8,"colour":5,"id":"34bb98c1-ae3f-4499-b2c0-9e6bb5a7b2ac","title":"The Mix 043: Eris Drew & Octo Octa by Mixmag on #SoundCloud","genre":"Breaks & Experimental","file":"sets/TGA-029.webp"},{"number":"030","artist":"ANNĒ","caption":"WORK Warehouse","code":"Techno","seed":984,"family":5,"colour":8,"id":"c9a0b411-a059-44e3-9647-4672fdf87b84","title":"Live at the WORK Warehouse: ANNĒ (Sep. 1st, 2025)","genre":"Hard & Driving Techno","file":"sets/TGA-030.webp"},{"number":"031","artist":"Dita & Kamma","caption":"Dekmantel Ten","code":"Disco","seed":1621806341,"family":6,"colour":0,"id":"7d3fa3ed-b11a-45c2-8835-7db7832e98d8","title":"Dita & Kamma at Dekmantel Ten","genre":"Disco & Funky House","file":"sets/TGA-031.webp"},{"number":"032","artist":"Tala","caption":"Beirut","code":"House","seed":2439568795,"family":7,"colour":2,"id":"e38360e8-a02f-4c05-9330-865123a13ca9","title":"Tala House Mix | Boiler Room Beirut","genre":"Classic House & Garage","file":"sets/TGA-032.webp"},{"number":"033","artist":"Kyle Starkey b2b Bella Claxton","caption":"Intercell","code":"Techno","seed":348130380,"family":1,"colour":8,"id":"eb6ae145-a9b1-4048-9013-a1c836b3f92d","title":"Kyle Starkey b2b Bella Claxton at Intercell Melbourne","genre":"Hard & Driving Techno","file":"sets/TGA-033.webp"},{"number":"034","artist":"Solomun","caption":"Boiler Room","code":"House","seed":3896518955,"family":3,"colour":2,"id":"71f475cb-d13b-49fb-8545-a9332bb9d40c","title":"Solomun Boiler Room DJ Set","genre":"Classic House & Garage","file":"sets/TGA-034.webp"},{"number":"035","artist":"Kiasmos","caption":"Sisteron","code":"Deep","seed":1107,"family":8,"colour":6,"id":"9e29ab1c-e9f1-421a-bb21-a9731ebc7780","title":"Kiasmos live for Cercle at Citadelle de Sisteron, France","genre":"Minimal & Deep House","file":"sets/TGA-035.webp"},{"number":"036","artist":"De la Swing","caption":"Space Ibiza","code":"2016","seed":2374221157,"family":2,"colour":8,"id":"8af689a4-e948-47de-a86d-affba598d4a8","title":"De la Swing - Elrow Closing Party At Space Ibiza 2016","genre":"Hard & Driving Techno","file":"sets/TGA-036.webp"},{"number":"037","artist":"Shanti Celeste","caption":"Bass Coast","code":"Disco","seed":2604745439,"family":0,"colour":0,"id":"6374e939-7614-4a89-8f24-c90439684324","title":"Shanti Celeste | Boiler Room x Bass Coast Festival","genre":"Disco & Funky House","file":"sets/TGA-037.webp"},{"number":"038","artist":"Colyn","caption":"Digital DGTL","code":"2020","seed":2905732741,"family":5,"colour":7,"id":"b8bfd6cc-80ee-4d85-9a4e-16bbebc53847","title":"Colyn - Digital DGTL 2020 Livestream","genre":"Melodic House & Techno","file":"sets/TGA-038.webp"},{"number":"039","artist":"Rebolledo","caption":"Mayan Warrior","code":"2024","seed":709599152,"family":1,"colour":0,"id":"8c818828-e5ad-4b1c-9586-9a68987c1c7c","title":"Rebolledo - Mayan Warrior - Burning Man 2024","genre":"Disco & Funky House","file":"sets/TGA-039.webp"},{"number":"040","artist":"Chris Stussy","caption":"Edinburgh","code":"Deep","seed":55646998,"family":3,"colour":6,"id":"e4f0a444-5c1d-4ead-bafa-f00df5086e06","title":"Chris Stussy | Boiler Room: Edinburgh","genre":"Minimal & Deep House","file":"sets/TGA-040.webp"},{"number":"041","artist":"Purple Disco Machine","caption":"Glitterbox","code":"Disco","seed":3021210168,"family":2,"colour":0,"id":"39c7703f-cba8-4391-b0a1-4614628ceeae","title":"Purple Disco Machine - Live from Dresden (Glitterbox Virtual Festival)","genre":"Disco & Funky House","file":"sets/TGA-041.webp"},{"number":"042","artist":"Carlita","caption":"Cinecittà","code":"Chill","seed":878242732,"family":0,"colour":3,"id":"4bf5d5a0-8770-4997-90a2-a3fd61dafaef","title":"Carlita at Cinecittà, in Rome, Italy for Cercle","genre":"Chill & Organic Electronica","file":"sets/TGA-042.webp"},{"number":"043","artist":"INFRAVISION","caption":"Ulica Elektryków","code":"Trance","seed":1897314228,"family":7,"colour":1,"id":"65df282c-2d4f-4708-b381-02098b320252","title":"INFRAVISION (Pablo Bozzi & Kendal) | Boiler Room x Ulica Elektryków","genre":"Trance & High Energy Rave","file":"sets/TGA-043.webp"},{"number":"044","artist":"CamelPhat","caption":"Ushuaïa","code":"Melodic","seed":4068924388,"family":1,"colour":7,"id":"8774bdd3-318d-4223-b8d6-0914a092df29","title":"CamelPhat Live DJ Set From Ushuaïa Ibiza","genre":"Melodic House & Techno","file":"sets/TGA-044.webp"},{"number":"045","artist":"Parallelle ft Mathilde Marsal","caption":"Cappadocia","code":"Chill","seed":2151584799,"family":6,"colour":3,"id":"06d02e60-ada7-4eba-987b-24214ff42aac","title":"Parallelle ft Mathilde Marsal Live set from Cappadocia (Beyond Festival)","genre":"Chill & Organic Electronica","file":"sets/TGA-045.webp"},{"number":"046","artist":"Honey Dijon","caption":"Sugar Mountain","code":"2018","seed":1248067288,"family":5,"colour":2,"id":"c8931177-3de3-4cff-8799-164a0414f4ec","title":"Honey Dijon Boiler Room x Sugar Mountain 2018 DJ Set","genre":"Classic House & Garage","file":"sets/TGA-046.webp"},{"number":"047","artist":"Bonobo","caption":"New York","code":"Chill","seed":2904872428,"family":8,"colour":3,"id":"882b8c7e-5ce6-47ae-abbb-acb0bdc79f58","title":"Bonobo Boiler Room New York DJ Set","genre":"Chill & Organic Electronica","file":"sets/TGA-047.webp"},{"number":"048","artist":"Greg Wilson","caption":"The Garage","code":"Disco","seed":2380831233,"family":4,"colour":0,"id":"0e0a75bf-10f0-40f1-a63d-d0ccfe70ee94","title":"Greg Wilson - HÖR 40TH ANNIVERSARY @ THE GARAGE LIVERPOOL 05.12.15","genre":"Disco & Funky House","file":"sets/TGA-048.webp"},{"number":"049","artist":"BIANKA","caption":"RADION","code":"Melodic","seed":1782743867,"family":2,"colour":7,"id":"2b58eaca-4fce-478e-b67f-c18a720f3fb8","title":"BIANKA x RADION April night 12.04","genre":"Melodic House & Techno","file":"sets/TGA-049.webp"},{"number":"050","artist":"Fred again..","caption":"London","code":"Pop","seed":4219837223,"family":1,"colour":4,"id":"71f11387-f229-4e74-a2d5-9c6182efca6a","title":"Fred again.. | Boiler Room: London","genre":"Pop Edits & Party Remixes","file":"sets/TGA-050.webp"},{"number":"051","artist":"Bella Claxton","caption":"Glitch Festival","code":"2025","seed":3854407675,"family":0,"colour":1,"id":"c76c81a2-2bfa-465e-9977-67923fb913c1","title":"Bella Claxton at Intercell x Glitch Festival 2025","genre":"Trance & High Energy Rave","file":"sets/TGA-051.webp"},{"number":"052","artist":"Oliver Koletzki","caption":"DGTL 007","code":"Melodic","seed":125573513,"family":6,"colour":7,"id":"49fff32a-2033-4ca5-8b51-db7e0b3a4ebd","title":"Oliver Koletzki - Deep House Amsterdam DGTL Podcast #007","genre":"Melodic House & Techno","file":"sets/TGA-052.webp"},{"number":"053","artist":"Four Tet","caption":"Isolation 08","code":"Breaks","seed":2585115306,"family":5,"colour":5,"id":"13ad31f9-0421-4a8e-b7e0-d31f73b2601f","title":"Four Tet | Boiler Room: Streaming From Isolation | #8","genre":"Breaks & Experimental","file":"sets/TGA-053.webp"},{"number":"054","artist":"Barry Can't Swim","caption":"O2 Brixton","code":"Disco","seed":1035487269,"family":7,"colour":0,"id":"39e1c56f-9f06-40fc-96e4-10e08d9adbe6","title":"Barry Can't Swim Live From O2 Academy Brixton","genre":"Disco & Funky House","file":"sets/TGA-054.webp"},{"number":"055","artist":"Nicolas Jaar","caption":"Clown & Sunset","code":"Breaks","seed":3315146049,"family":3,"colour":5,"id":"3fd5afdc-6753-4f26-ba5c-0cc4fd556579","title":"Nicolas Jaar Boiler Room NYC DJ Set at Clown & Sunset Takeover","genre":"Breaks & Experimental","file":"sets/TGA-055.webp"},{"number":"056","artist":"FKJ","caption":"Salar de Uyuni","code":"Chill","seed":3004979433,"family":1,"colour":3,"id":"e24571dd-a0a4-4769-83d4-5e2ae78b6d49","title":"FKJ live at Salar de Uyuni in Bolivia for Cercle","genre":"Chill & Organic Electronica","file":"sets/TGA-056.webp"},{"number":"057","artist":"Angel D'lite","caption":"Lofi Amsterdam","code":"Trance","seed":2905930856,"family":8,"colour":1,"id":"b4e9c225-deae-4f89-8a19-1cf302576cba","title":"Angel D'lite Live @ Lofi Amsterdam 4 Festimi 22.07.23","genre":"Trance & High Energy Rave","file":"sets/TGA-057.webp"},{"number":"058","artist":"Pabels","caption":"Mixtape 17","code":"Deep","seed":1550130504,"family":4,"colour":6,"id":"7363716c-ffb0-4a68-aea2-a432bcd172ef","title":"Música para Perderse en la Noche // Mixtape #17 by Pabels","genre":"Minimal & Deep House","file":"sets/TGA-058.webp"},{"number":"059","artist":"Fafi Abdel Nour","caption":"Dekmantel","code":"2022","seed":1372570029,"family":8,"colour":2,"id":"4bbf55f4-2be8-4961-9f46-213ae7d502d3","title":"Fafi Abdel Nour at Dekmantel Festival 2022","genre":"Classic House & Garage","file":"sets/TGA-059.webp"},{"number":"060","artist":"Adriatique","caption":"Tulum","code":"Melodic","seed":572556132,"family":0,"colour":7,"id":"80a78f97-f56f-4f2a-8d99-8e6ecaed34a1","title":"Adriatique Boiler Room Tulum DJ Set","genre":"Melodic House & Techno","file":"sets/TGA-060.webp"},{"number":"061","artist":"Mona Yim","caption":"HÖR","code":"2022","seed":1250961057,"family":6,"colour":5,"id":"6a76b0c0-bbdd-4ad2-8569-3a36900f200e","title":"Mona Yim | HÖR - Jun 27 / 2022","genre":"Breaks & Experimental","file":"sets/TGA-061.webp"},{"number":"062","artist":"El Búho","caption":"Comunite","code":"Chill","seed":2080013911,"family":7,"colour":3,"id":"5e272316-3066-468b-a645-feb0cea7aea1","title":"El Búho Boiler Room Tulum x Comunite Live Set","genre":"Chill & Organic Electronica","file":"sets/TGA-062.webp"},{"number":"063","artist":"Above & Beyond","caption":"Guatape","code":"Trance","seed":429791002,"family":2,"colour":1,"id":"85b39d2d-33ec-4f98-a7ab-e80820e5d1a7","title":"Above & Beyond in Guatape, Colombia for Cercle","genre":"Trance & High Energy Rave","file":"sets/TGA-063.webp"},{"number":"064","artist":"Marsh","caption":"House of Chill","code":"Melodic","seed":593149659,"family":4,"colour":7,"id":"15cb9489-a3c5-436a-9f20-c2843a7164e6","title":"Marsh - House Of Chill (Sirius XM Chill)","genre":"Melodic House & Techno","file":"sets/TGA-064.webp"},{"number":"065","artist":"Eats Everything","caption":"ADE","code":"2018","seed":65007,"family":3,"colour":8,"id":"8a501d9c-c86a-400d-9a09-2e1590d184cb","title":"EATS EVERYTHING techno set @ ADE 2018","genre":"Hard & Driving Techno","file":"sets/TGA-065.webp"},{"number":"066","artist":"Young Marco","caption":"Dekmantel","code":"2022","seed":3809178210,"family":5,"colour":3,"id":"14c1edae-b282-4649-ac71-bfb4c97bc34d","title":"Young Marco | Boiler Room x Dekmantel 2022","genre":"Chill & Organic Electronica","file":"sets/TGA-066.webp"},{"number":"067","artist":"Many Møre","caption":"Gauss","code":"Deep","seed":2944453919,"family":0,"colour":6,"id":"bda78514-0132-4453-8eb6-e5bf8a00e356","title":"Many Møre Radio w/ Gauss","genre":"Minimal & Deep House","file":"sets/TGA-067.webp"},{"number":"068","artist":"DJ Tennis","caption":"Robot Heart","code":"2024","seed":3218717388,"family":7,"colour":7,"id":"4c9a3b38-4e71-4edc-9f8e-22ddd094389b","title":"DJ Tennis - Robot Heart Residency - Oakland 2024","genre":"Melodic House & Techno","file":"sets/TGA-068.webp"},{"number":"069","artist":"Tinzo","caption":"Basement Party","code":"Disco","seed":656973369,"family":8,"colour":0,"id":"3327f4f8-2987-4067-81d3-e4ede3e8eeac","title":"Tinzo: Groovy Disco and R&B Mix at a New York Basement Party | Tinzo","genre":"Disco & Funky House","file":"sets/TGA-069.webp"},{"number":"070","artist":"Lola Haro","caption":"June 1","code":"Disco","seed":1991427382,"family":6,"colour":0,"id":"fa5ad8c1-8da4-4f70-8a72-d2233c1fd2be","title":"Lola Haro / June 1 / 4pm-5pm","genre":"Disco & Funky House","file":"sets/TGA-070.webp"},{"number":"071","artist":"Dixon b2b Âme","caption":"Innervisions","code":"2012","seed":3456038258,"family":8,"colour":7,"id":"4a4a4106-ea92-45e2-a301-0c49d5cd6a04","title":"Dixon b2b Âme Boiler Room x Innervisions DJ Set at ADE 2012","genre":"Melodic House & Techno","file":"sets/TGA-071.webp"},{"number":"072","artist":"Tale of Us","caption":"Nuits Sonores","code":"Melodic","seed":2820785027,"family":2,"colour":7,"id":"abf2c520-34ef-4bc8-a1e8-cb784c95f481","title":"Tale of Us Boiler Room x Nuits Sonores DJ Set","genre":"Melodic House & Techno","file":"sets/TGA-072.webp"},{"number":"073","artist":"LAMMER","caption":"Club Turn","code":"Trance","seed":3938799933,"family":1,"colour":1,"id":"f7ef4d54-db2f-4726-802b-5a93de66f3ef","title":"LAMMER | Euphoric House & Trance DJ Set @ club TURN w/ Friends","genre":"Trance & High Energy Rave","file":"sets/TGA-073.webp"},{"number":"074","artist":"Derrick Carter","caption":"True Music","code":"House","seed":3152226608,"family":5,"colour":2,"id":"1144fab1-b46a-49f5-9a4b-75e7a6606384","title":"Derrick Carter Soulful House | Boiler Room x Ballantine's True Music","genre":"Classic House & Garage","file":"sets/TGA-074.webp"},{"number":"075","artist":"Stephan Bodzin","caption":"Berlin Live","code":"Melodic","seed":723137753,"family":4,"colour":7,"id":"b8dc0e36-ca14-4e30-9ffa-f4b244bf61e9","title":"Stephan Bodzin Boiler Room Berlin Live Set","genre":"Melodic House & Techno","file":"sets/TGA-075.webp"},{"number":"076","artist":"KiNK","caption":"London Live","code":"House","seed":2765858451,"family":3,"colour":2,"id":"410581e0-6ad6-4fee-a47f-4e83a125a525","title":"Kink Boiler Room London Live Set","genre":"Classic House & Garage","file":"sets/TGA-076.webp"},{"number":"077","artist":"Deborah de Luca","caption":"Chambord","code":"Techno","seed":2936402336,"family":0,"colour":8,"id":"7e7bbd41-a281-4962-93b5-731ce4253c54","title":"Deborah de Luca @ Château de Chambord for Cercle","genre":"Hard & Driving Techno","file":"sets/TGA-077.webp"},{"number":"078","artist":"Shanti Celeste","caption":"Lente Kabinet","code":"2016","seed":330048487,"family":3,"colour":0,"id":"424d6d4a-833d-4dd7-a765-4af155f35e21","title":"Shanti Celeste at Lente Kabinet Festival (28/05/2016)","genre":"Disco & Funky House","file":"sets/TGA-078.webp"},{"number":"079","artist":"Colyn","caption":"Kerala","code":"Melodic","seed":2875160123,"family":1,"colour":7,"id":"9ad476c5-bb5a-45f3-bdcb-d3c93ee9cabd","title":"Colyn at Jatayu Earth's Center, in Kerala, India for Cercle","genre":"Melodic House & Techno","file":"sets/TGA-079.webp"},{"number":"080","artist":"Ross From Friends","caption":"London Live","code":"Breaks","seed":2895913058,"family":2,"colour":5,"id":"149d26bd-035f-4489-bee0-d1a06ffdd0a9","title":"Ross From Friends Boiler Room London Live Set","genre":"Breaks & Experimental","file":"sets/TGA-080.webp"},{"number":"081","artist":"Joris Voorn","caption":"Grand Palais","code":"Melodic","seed":4283439344,"family":5,"colour":7,"id":"d4fb5dce-b9f5-438c-896f-23005b9e7f36","title":"Joris Voorn @ Grand Palais for Cercle","genre":"Melodic House & Techno","file":"sets/TGA-081.webp"},{"number":"082","artist":"Claptone","caption":"BBC Radio 1","code":"House","seed":4263021643,"family":7,"colour":2,"id":"8eb430b1-92d0-4953-b696-84371812fde7","title":"Claptone BBC Radio 1 mix (SoundCloud)","genre":"Classic House & Garage","file":"sets/TGA-082.webp"},{"number":"083","artist":"Purple Disco Machine","caption":"The Lab LA","code":"Disco","seed":311293490,"family":5,"colour":0,"id":"17808d34-17b7-4e87-8e56-b0ed20d273aa","title":"PURPLE DISCO MACHINE in The Lab LA","genre":"Disco & Funky House","file":"sets/TGA-083.webp"},{"number":"084","artist":"Jimi Jules","caption":"Essential Mix","code":"Deep","seed":2973278443,"family":6,"colour":6,"id":"5a9ebc7c-3498-4bfc-bae2-841f4e101689","title":"Jimi Jules - BBC Radio 1 Essential Mix","genre":"Minimal & Deep House","file":"sets/TGA-084.webp"},{"number":"085","artist":"Casper Tielrooij","caption":"Dekmantel","code":"House","seed":544536197,"family":4,"colour":2,"id":"6fd59756-b235-4348-a60e-34eb885b21d8","title":"Casper Tielrooij Boiler Room X Dekmantel Festival DJ Set","genre":"Classic House & Garage","file":"sets/TGA-085.webp"},{"number":"086","artist":"Peggy Gou","caption":"Paris","code":"House","seed":12361222,"family":1,"colour":2,"id":"ec3eb82e-7c74-4cb4-958f-13b73e7238ae","title":"Peggy Gou I #MontblancxMaisonKitsune 🦊 I Paris","genre":"Classic House & Garage","file":"sets/TGA-086.webp"},{"number":"087","artist":"Caribou","caption":"Belfast","code":"Breaks","seed":438189286,"family":0,"colour":5,"id":"43d65322-4a8c-4b35-a278-72eb124a8166","title":"Caribou | Boiler Room: Belfast","genre":"Breaks & Experimental","file":"sets/TGA-087.webp"},{"number":"088","artist":"Patrice Baumel","caption":"Desert Heart","code":"2016","seed":88014,"family":3,"colour":7,"id":"883aa69b-541b-4c15-bc1c-fff12ce808d7","title":"Patrice Baumel - Live at Desert Heart Spring 2016","genre":"Melodic House & Techno","file":"sets/TGA-088.webp"},{"number":"089","artist":"Hunee","caption":"Trouw","code":"2013","seed":218506110,"family":2,"colour":0,"id":"ab027cc2-8cd8-43f8-af09-0d6989050373","title":"Hunee - Live at Trouw (ADE Closing Night - October 2013)","genre":"Disco & Funky House","file":"sets/TGA-089.webp"},{"number":"090","artist":"Bonobo","caption":"Royal Albert Hall","code":"Chill","seed":467865928,"family":4,"colour":3,"id":"422d851d-3bd7-4494-a9ae-f4fd38c8383d","title":"Bonobo Live At Royal Albert Hall","genre":"Chill & Organic Electronica","file":"sets/TGA-090.webp"},{"number":"091","artist":"Gui Boratto","caption":"São Paulo","code":"Melodic","seed":4119178442,"family":7,"colour":7,"id":"f0a23d7a-0feb-4a1e-866d-5ab78bdb6b20","title":"Gui Boratto Boiler Room São Paulo DJ Set","genre":"Melodic House & Techno","file":"sets/TGA-091.webp"},{"number":"092","artist":"Bonobo","caption":"Mixmag Live","code":"2017","seed":1399599085,"family":3,"colour":3,"id":"3459b2dd-ad32-498a-a3b1-57ace70fd1ff","title":"Bonobo @ Mixmag Live 2017 (DJ set)","genre":"Chill & Organic Electronica","file":"sets/TGA-092.webp"},{"number":"093","artist":"Funk Tribu b2b Pegassi","caption":"Klokgebouw","code":"2025","seed":3339992254,"family":6,"colour":1,"id":"38e97a9a-7a99-4e35-b5bb-3bcdac709e59","title":"Funk Tribu b2b Pegassi at Intercell x Klokgebouw 2025","genre":"Trance & High Energy Rave","file":"sets/TGA-093.webp"},{"number":"094","artist":"Ben Böhmer","caption":"Drumsheds","code":"Melodic","seed":3710188077,"family":8,"colour":7,"id":"bfa6013c-fe57-4794-9c71-407966a4b2ee","title":"Ben Böhmer (Live) | Anjunadeep Open Air: London at The Drumsheds (Official 4K Set)","genre":"Melodic House & Techno","file":"sets/TGA-094.webp"},{"number":"095","artist":"Oliver Koletzki","caption":"Berlin","code":"Melodic","seed":939484663,"family":0,"colour":7,"id":"984092b1-e392-4408-a8b7-3b6d0bb3aa86","title":"Oliver Koletzki Boiler Room Berlin DJ Set","genre":"Melodic House & Techno","file":"sets/TGA-095.webp"},{"number":"096","artist":"Be Svendsen","caption":"Mount Nemrut","code":"Chill","seed":2391643945,"family":1,"colour":3,"id":"a6d67a73-50e4-4d8c-850a-674ef2929314","title":"Be Svendsen live at Mount Nemrut, in Türkiye for Cercle","genre":"Chill & Organic Electronica","file":"sets/TGA-096.webp"},{"number":"097","artist":"Niconé","caption":"Hippie New Year","code":"2016","seed":2228602288,"family":2,"colour":6,"id":"55778828-8d7a-40af-9d47-a809e2b46e70","title":"Niconé | Live at Hippie New Year 2016/17","genre":"Minimal & Deep House","file":"sets/TGA-097.webp"},{"number":"098","artist":"Anja Schneider","caption":"Berlin","code":"Deep","seed":2711929393,"family":5,"colour":6,"id":"bd8fcd5f-327f-4eaf-842f-b5b32ba34b60","title":"Anja Schneider Boiler Room Berlin DJ Set","genre":"Minimal & Deep House","file":"sets/TGA-098.webp"},{"number":"099","artist":"N'to","caption":"Jacques in Paris","code":"Melodic","seed":543192447,"family":6,"colour":7,"id":"0c359140-3b68-424b-a4db-9ec0849b0290","title":"N'to - Jacques in Paris France for cercle","genre":"Melodic House & Techno","file":"sets/TGA-099.webp"},{"number":"100","artist":"Fatboy Slim","caption":"i360","code":"Breaks","seed":899656983,"family":8,"colour":5,"id":"91825885-8e0a-4702-9f73-427ae4d95036","title":"Fatboy Slim @ British Airways i360 for Cercle","genre":"Breaks & Experimental","file":"sets/TGA-100.webp"},{"number":"101","artist":"Alan Fitzpatrick b2b Skream","caption":"The Lab LDN","code":"Techno","seed":424182321,"family":7,"colour":8,"id":"1088a5ce-994f-4497-9472-ef9523996299","title":"Alan Fitzpatrick b2b Skream in The Lab LDN 2.0","genre":"Hard & Driving Techno","file":"sets/TGA-101.webp"},{"number":"102","artist":"Moodman","caption":"Tokyo","code":"Deep","seed":1508636279,"family":1,"colour":6,"id":"d1e3f14f-6dd1-4d76-929d-6fc26796247b","title":"Moodman Boiler Room Tokyo DJ Set","genre":"Minimal & Deep House","file":"sets/TGA-102.webp"},{"number":"103","artist":"Eli Escobar","caption":"House of Yes","code":"Disco","seed":1662582973,"family":4,"colour":0,"id":"703033f4-e61a-4f97-bfd9-fe9faa1281d1","title":"Eli Escobar @ House of Yes 3.3.23 ☆ House of Grooves","genre":"Disco & Funky House","file":"sets/TGA-103.webp"},{"number":"104","artist":"Adriatique","caption":"Alpe d’Huez","code":"Melodic","seed":286332088,"family":2,"colour":7,"id":"d557d92d-2e16-499b-93ac-28f147c0ae9c","title":"Adriatique @ Signal 2108 Alpe d'Huez for Cercle","genre":"Melodic House & Techno","file":"sets/TGA-104.webp"},{"number":"105","artist":"Mees Salomé","caption":"De Marktkantine","code":"2020","seed":1204093074,"family":5,"colour":7,"id":"883055f4-9505-41be-b0bc-80b790c50760","title":"Mees Salomé live from De Marktkantine - 27 March 2020","genre":"Melodic House & Techno","file":"sets/TGA-105.webp"},{"number":"106","artist":"Eelke Kleijn","caption":"Mont St-Michel","code":"Melodic","seed":4230860304,"family":6,"colour":7,"id":"dab16910-f03e-4e21-9516-84ed638b97ee","title":"Eelke Kleijn live at Mont Saint-Michel in Manche, France for Cercle","genre":"Melodic House & Techno","file":"sets/TGA-106.webp"},{"number":"107","artist":"Young Marco","caption":"Lente Kabinet","code":"2024","seed":892798416,"family":3,"colour":3,"id":"256815c0-a353-4a43-914d-94f7c10db190","title":"Young Marco at Lentekabinet 2024 - dekmantel","genre":"Chill & Organic Electronica","file":"sets/TGA-107.webp"},{"number":"108","artist":"Marlon Hoffstadt","caption":"HÖR","code":"2023","seed":797552830,"family":7,"colour":1,"id":"4f781707-aae1-4822-a52e-153038e6f13d","title":"Marlon Hoffstadt | HÖR - Feb 1 / 2023","genre":"Trance & High Energy Rave","file":"sets/TGA-108.webp"},{"number":"109","artist":"Luuk van Dijk","caption":"Dutch Dance Days","code":"House","seed":2998637895,"family":0,"colour":2,"id":"28f4cadc-4c44-4e97-b67a-2731f799a698","title":"Dutch Dance Days: Luuk van Dijk SLAM!","genre":"Classic House & Garage","file":"sets/TGA-109.webp"},{"number":"110","artist":"Tom Trago","caption":"ADE","code":"Disco","seed":2685121374,"family":8,"colour":0,"id":"dcc3ec4e-e42e-4350-9ffb-eb106954a686","title":"Tom Trago Boiler Room DJ Set at ADE","genre":"Disco & Funky House","file":"sets/TGA-110.webp"},{"number":"111","artist":"Maceo Plex","caption":"Berlin","code":"Melodic","seed":1748712475,"family":1,"colour":7,"id":"572e2f9e-4b7c-4344-b56a-c2c447ff410e","title":"Maceo Plex Boiler Room Berlin DJ Set","genre":"Melodic House & Techno","file":"sets/TGA-111.webp"},{"number":"112","artist":"Claptone","caption":"DJ Awards","code":"2019","seed":714350020,"family":2,"colour":2,"id":"acca8c66-c1ea-450e-9482-b362ee64e9e5","title":"DJ Awards Exclusive Sunset 2019 - Claptone live @ OD Ocean Drive Sky Bar","genre":"Classic House & Garage","file":"sets/TGA-112.webp"},{"number":"113","artist":"Technasia","caption":"Ushuaia Ibiza","code":"2012","seed":2018544849,"family":4,"colour":8,"id":"76523df0-9e86-49cd-b077-e86bb02b1c4a","title":"Technasia @ Luciano & Friends, Ushuaia Ibiza 31.08.2012","genre":"Hard & Driving Techno","file":"sets/TGA-113.webp"},{"number":"114","artist":"Laura Meester","caption":"Lowlands","code":"Deep","seed":225345723,"family":7,"colour":6,"id":"f61ee840-b9d9-466a-844e-0ddc698fb067","title":"Laura Meester @Lowlands, Haciënda 18.08.24 (Future upload, check closer to date)","genre":"Minimal & Deep House","file":"sets/TGA-114.webp"},{"number":"115","artist":"Disclosure","caption":"Isolation 13","code":"House","seed":3198648972,"family":8,"colour":2,"id":"b96b9d17-9543-478b-826b-343d6e33f816","title":"Disclosure | Boiler Room: Streaming From Isolation #13","genre":"Classic House & Garage","file":"sets/TGA-115.webp"},{"number":"116","artist":"Sven Väth","caption":"Berlin","code":"Trance","seed":1160495846,"family":5,"colour":1,"id":"4e094cb6-5df3-437a-8c96-26230fac08f4","title":"Sven Väth Boiler Room Berlin Groove Magazine DJ set","genre":"Trance & High Energy Rave","file":"sets/TGA-116.webp"},{"number":"117","artist":"Kléo","caption":"United Identities","code":"Disco","seed":991733784,"family":6,"colour":0,"id":"f65e7adf-8202-496b-813a-6d700b593899","title":"Kléo | Boiler Room x Eristoff x United Identities: Amsterdam","genre":"Disco & Funky House","file":"sets/TGA-117.webp"},{"number":"118","artist":"sim0ne","caption":"Melbourne","code":"Trance","seed":3816456525,"family":4,"colour":1,"id":"07aeb690-e2d5-41f0-b5bf-8a94885c28ba","title":"sim0ne | Boiler Room: Melbourne","genre":"Trance & High Energy Rave","file":"sets/TGA-118.webp"},{"number":"119","artist":"Colyn","caption":"Audio Obscura","code":"Melodic","seed":794070344,"family":0,"colour":7,"id":"de3753ec-c831-4412-9ba1-9ea792c0222b","title":"Colyn for Audio Obscura: Revere Series at Het Scheepvaartmuseum","genre":"Melodic House & Techno","file":"sets/TGA-119.webp"},{"number":"120","artist":"salute b2b Barry Can't Swim","caption":"Lost Sundays","code":"2024","seed":2939865762,"family":3,"colour":0,"id":"f20e88dc-c80c-407e-b132-2c0ab479a6bc","title":"salute b2b Barry Can't Swim - Live at Lost Sundays (Sydney) 2024","genre":"Disco & Funky House","file":"sets/TGA-120.webp"},{"number":"121","artist":"Joris Voorn","caption":"Fabric","code":"2022","seed":121007,"family":8,"colour":7,"id":"f81ae1dd-4db1-48a8-b3ee-a10b300461db","title":"Joris Voorn All Night at Fabric London 08.01.2022 Pt.1","genre":"Melodic House & Techno","file":"sets/TGA-121.webp"},{"number":"122","artist":"Claptone","caption":"The Lab LDN","code":"House","seed":4036614100,"family":6,"colour":2,"id":"8555d083-89b6-4e51-9822-b632a6ae62b4","title":"CLAPTONE in The Lab LDN","genre":"Classic House & Garage","file":"sets/TGA-122.webp"},{"number":"123","artist":"Barry Can't Swim","caption":"RA.968","code":"Disco","seed":1816475924,"family":1,"colour":0,"id":"53633c01-4e91-4aad-9d26-b1b72b3e367d","title":"RA.968 Barry Can't Swim","genre":"Disco & Funky House","file":"sets/TGA-123.webp"},{"number":"124","artist":"Job Jobse","caption":"Melt! Festival","code":"2015","seed":2668754918,"family":3,"colour":1,"id":"4ab18db5-c7b5-4f11-a786-9cd1b2ac11b3","title":"Job Jobse @ Sleepless Floor, Melt! Festival 2015","genre":"Trance & High Energy Rave","file":"sets/TGA-124.webp"},{"number":"125","artist":"Charlotte de Witte","caption":"Tomorrowland","code":"2018","seed":2500792199,"family":6,"colour":8,"id":"20c5a762-d312-4f5a-b9ba-c59b011de38d","title":"Charlotte de Witte | Tomorrowland Belgium 2018","genre":"Hard & Driving Techno","file":"sets/TGA-125.webp"},{"number":"126","artist":"Perdu","caption":"IsBurning 102","code":"House","seed":3904450182,"family":0,"colour":2,"id":"83a652aa-1968-4946-bf02-4ea3e27b36c4","title":"Perdu... IsBurning #102","genre":"Classic House & Garage","file":"sets/TGA-126.webp"},{"number":"127","artist":"Jamie xx","caption":"Reykjavík","code":"Breaks","seed":1455270598,"family":7,"colour":5,"id":"2c2af77c-78f1-4994-9328-619bce98a185","title":"Jamie xx Boiler Room Reykjavík DJ Set","genre":"Breaks & Experimental","file":"sets/TGA-127.webp"},{"number":"128","artist":"Pegassi","caption":"DGTL Amsterdam","code":"2025","seed":986894562,"family":5,"colour":1,"id":"e54bbe92-11e9-480b-bd7c-a5583c3bbe38","title":"PEGASSI | FULL SET | DGTL AMSTERDAM 2025 | 19.4.2025","genre":"Trance & High Energy Rave","file":"sets/TGA-128.webp"},{"number":"129","artist":"Boris Brejcha","caption":"Grand Palais","code":"Techno","seed":2141961737,"family":8,"colour":8,"id":"3b35206c-f278-453d-b517-6f02c4fba1ed","title":"Boris Brejcha @ Grand Palais in Paris, France for Cercle","genre":"Hard & Driving Techno","file":"sets/TGA-129.webp"},{"number":"130","artist":"Palms Trax","caption":"Isolation 11","code":"House","seed":1142553901,"family":4,"colour":2,"id":"9a7197ea-653a-471c-b3a7-320acba5e922","title":"Palms Trax | Boiler Room: Streaming From Isolation | #11","genre":"Classic House & Garage","file":"sets/TGA-130.webp"},{"number":"131","artist":"Henrik Schwarz","caption":"Berlin Live","code":"Deep","seed":352345844,"family":1,"colour":6,"id":"db1d17aa-f3e2-40f9-bb17-e92b6895a2ca","title":"Henrik Schwarz Boiler Room Berlin Live Set","genre":"Minimal & Deep House","file":"sets/TGA-131.webp"},{"number":"132","artist":"Bonobo & Totally Enormous Extinct Dinosaurs","caption":"Essential Mix","code":"2020","seed":132035,"family":3,"colour":7,"id":"5aab3665-e575-4c11-a73a-8a297977303d","title":"Bonobo & Totally Enormous Extinct Dinosaurs BBC-R1 Essential Mix - 17/10/2020","genre":"Melodic House & Techno","file":"sets/TGA-132.webp"},{"number":"133","artist":"Gerd Janson","caption":"Belgium","code":"House","seed":4080568731,"family":2,"colour":2,"id":"84a53716-5bd5-4d28-b02d-4e7631989c33","title":"Gerd Janson Boiler Room x Eristoff Belgium - Day/Night","genre":"Classic House & Garage","file":"sets/TGA-133.webp"},{"number":"134","artist":"Ben Böhmer","caption":"Cappadocia","code":"Melodic","seed":3763810558,"family":7,"colour":7,"id":"daa05be2-fbfb-420c-814a-c8c6e6b91f54","title":"Ben Böhmer live above Cappadocia in Turkey for Cercle","genre":"Melodic House & Techno","file":"sets/TGA-134.webp"},{"number":"135","artist":"Oliver Koletzki","caption":"Time Warp","code":"Melodic","seed":135021,"family":4,"colour":7,"id":"7f1e6296-6f58-4717-8241-8f3f65e6fed1","title":"Oliver Koletzki Time Warp Live Mix","genre":"Melodic House & Techno","file":"sets/TGA-135.webp"},{"number":"136","artist":"Four Tet","caption":"London Live","code":"Breaks","seed":2608718175,"family":3,"colour":5,"id":"94bc8dca-f1e2-46ec-8857-de725943dc6c","title":"Four Tet Boiler Room London Live Set","genre":"Breaks & Experimental","file":"sets/TGA-136.webp"},{"number":"137","artist":"Be Svendsen","caption":"Burning Man","code":"2016","seed":1890141758,"family":0,"colour":3,"id":"44aec976-cd6c-4251-bc71-1c5d149b0ad3","title":"Be Svendsen Live on Icarus - Burning Man 2016","genre":"Chill & Organic Electronica","file":"sets/TGA-137.webp"},{"number":"138","artist":"Nightmares on Wax","caption":"London","code":"Disco","seed":1662979835,"family":5,"colour":0,"id":"700d9be0-0451-4adb-9bdd-f99a9ef40623","title":"Nightmares On Wax Boiler Room London DJ Set","genre":"Disco & Funky House","file":"sets/TGA-138.webp"},{"number":"139","artist":"ARTBAT","caption":"Rio de Janeiro","code":"Melodic","seed":3370052188,"family":2,"colour":7,"id":"db014a49-3027-4e89-ba06-c22e318ebe02","title":"ARTBAT at Bondinho Pão de Açúcar in Rio de Janeiro, Brazil for Cercle","genre":"Melodic House & Techno","file":"sets/TGA-139.webp"},{"number":"140","artist":"Nicky Elisabeth","caption":"DGTL ADE","code":"2024","seed":2558155774,"family":6,"colour":7,"id":"f7681384-bca7-4cbe-9b12-157fee9ba5b9","title":"NICKY ELISABETH @ DGTL ADE 2024 17.10.2024","genre":"Melodic House & Techno","file":"sets/TGA-140.webp"},{"number":"141","artist":"Fatima Yamaha","caption":"Dekmantel","code":"Melodic","seed":2075112371,"family":7,"colour":7,"id":"057038f9-1c5c-4203-935e-43b0d4e09283","title":"Fatima Yamaha Boiler Room x Dekmantel Festival Live Set","genre":"Melodic House & Techno","file":"sets/TGA-141.webp"},{"number":"142","artist":"Alan Fitzpatrick","caption":"The Lab LDN","code":"Techno","seed":2112366012,"family":1,"colour":8,"id":"8876d729-dee5-42af-969d-b188d7657779","title":"ALAN FITZPATRICK quality techno DJ set in The Lab LDN","genre":"Hard & Driving Techno","file":"sets/TGA-142.webp"},{"number":"143","artist":"Moody Mehran","caption":"Wildeburg","code":"2024","seed":1445073792,"family":8,"colour":1,"id":"020ece06-a807-41de-ae69-3a8864836459","title":"Moody Mehran - Wildeburg 2024","genre":"Trance & High Energy Rave","file":"sets/TGA-143.webp"},{"number":"144","artist":"Ellen Allien","caption":"Ibiza","code":"Techno","seed":1498886347,"family":0,"colour":8,"id":"336a2faf-9a5a-4a08-b671-7d56933c8816","title":"Ellen Allien Boiler Room Ibiza DJ Set","genre":"Hard & Driving Techno","file":"sets/TGA-144.webp"},{"number":"145","artist":"Adriatique & Magdalena","caption":"Diynamic ADE","code":"Melodic","seed":1071829424,"family":4,"colour":7,"id":"ace841c3-c30f-47be-b2c4-e5c435dcba53","title":"ADRIATIQUE & MAGDALENA @ Diynamic ADE showcase","genre":"Melodic House & Techno","file":"sets/TGA-145.webp"},{"number":"146","artist":"Melé","caption":"The Lab LA","code":"Disco","seed":3161465042,"family":7,"colour":0,"id":"0ceb4325-cc3f-4d4c-9fb4-0f13d98c26f2","title":"MELÉ in The Lab LA","genre":"Disco & Funky House","file":"sets/TGA-146.webp"},{"number":"147","artist":"Eelke Kleijn","caption":"The Lab LA","code":"Melodic","seed":591365487,"family":5,"colour":7,"id":"43af6b73-6401-45fc-b508-4aec4794fb32","title":"EELKE KLEIJN melodic house set in The Lab LA","genre":"Melodic House & Techno","file":"sets/TGA-147.webp"},{"number":"148","artist":"ZHU","caption":"Hakuba","code":"House","seed":3028,"family":1,"colour":2,"id":"48ddd4cf-680a-4e66-bb00-c0d27c4a408d","title":"ZHU at Hakuba Iwatake in Nagano, Japan for Cercle","genre":"Classic House & Garage","file":"sets/TGA-148.webp"},{"number":"149","artist":"Marlon Hoffstadt b2b Malugi","caption":"Club Heart Broken","code":"Trance","seed":2835964275,"family":2,"colour":1,"id":"a791fb30-85ac-434d-add2-d3e0f3a75c48","title":"Marlon Hoffstadt B2B Malugi | Boiler Room London: Club Heart Broken","genre":"Trance & High Energy Rave","file":"sets/TGA-149.webp"},{"number":"150","artist":"Tinzo","caption":"NY House Party","code":"Pop","seed":1301034268,"family":3,"colour":4,"id":"6fee96f3-417a-4375-9576-dd27c945b676","title":"Early 2000s Pop Club Mix at a New York House Party | Tinzo","genre":"Pop Edits & Party Remixes","file":"sets/TGA-150.webp"},{"number":"151","artist":"Tsepo","caption":"Straf_Werk","code":"2015","seed":2268230219,"family":0,"colour":6,"id":"808a9f27-8958-4c0e-9154-914b485d5b1a","title":"Tsepo @ STRAF_WERK Rooftop Session - 12-7-2015","genre":"Minimal & Deep House","file":"sets/TGA-151.webp"},{"number":"152","artist":"Madmotormiquel b2b Nacho Isa","caption":"Burning Man","code":"2024","seed":121028,"family":8,"colour":7,"id":"a15a2ae2-f230-42ae-8620-69fe23fc1fcc","title":"Madmotormiquel B2B Nacho Isa - Pink Mammoth - Burning Man 2024","genre":"Melodic House & Techno","file":"sets/TGA-152.webp"},{"number":"153","artist":"The Blaze","caption":"Fourvière","code":"Melodic","seed":1963418854,"family":1,"colour":7,"id":"c1ce0d87-d04a-4a8b-8f2d-13b46f4e679f","title":"The Blaze @ Nuits de Fourvière (Full Show HiRes) - ARTE Concert","genre":"Melodic House & Techno","file":"sets/TGA-153.webp"},{"number":"154","artist":"Demi Riquísimo b2b Nyra","caption":"Lost Village","code":"Disco","seed":2106228995,"family":0,"colour":0,"id":"1c95101f-54e5-4cdc-9bd1-568d8d5aea60","title":"Live from Lost Village - Demi Riquísimo b2b Nyra","genre":"Disco & Funky House","file":"sets/TGA-154.webp"},{"number":"155","artist":"Disclosure","caption":"Shanghai","code":"House","seed":1456447050,"family":6,"colour":2,"id":"b3006e16-a333-426c-b080-5a642a3ec367","title":"Disclosure Boiler Room Shanghai DJ Set","genre":"Classic House & Garage","file":"sets/TGA-155.webp"},{"number":"156","artist":"Sweely","caption":"Mixmag","code":"Disco","seed":2113539169,"family":5,"colour":0,"id":"a2edd442-c136-4419-a810-044a0cea9d7c","title":"Sweely (live) for Mixmag x La Relève présentent : Electronic Subculture","genre":"Disco & Funky House","file":"sets/TGA-156.webp"},{"number":"157","artist":"Kölsch","caption":"Tour Eiffel","code":"Melodic","seed":3784132675,"family":3,"colour":7,"id":"9732a9f9-2797-4917-9629-ca5134580240","title":"Kölsch @ Tour Eiffel for Cercle","genre":"Melodic House & Techno","file":"sets/TGA-157.webp"},{"number":"158","artist":"THC","caption":"Dekmantel 470","code":"Trance","seed":339266253,"family":4,"colour":1,"id":"5e3350e4-d3a4-45d6-bb0c-e618e017570d","title":"Dekmantel Podcast 470 - THC","genre":"Trance & High Energy Rave","file":"sets/TGA-158.webp"},{"number":"159","artist":"Solomun","caption":"Orange","code":"House","seed":4257934587,"family":7,"colour":2,"id":"ddae3c67-870a-436d-b239-72fb424a0908","title":"Solomun @ Théâtre Antique d'Orange for Cercle","genre":"Classic House & Garage","file":"sets/TGA-159.webp"},{"number":"160","artist":"Dave Lee","caption":"House & Disco","code":"Disco","seed":1341891975,"family":2,"colour":0,"id":"b7bb3b19-bc71-4135-ad2c-cabad04674b8","title":"Dave Lee FKA Joey Negro house & disco set","genre":"Disco & Funky House","file":"sets/TGA-160.webp"},{"number":"161","artist":"Schrotthagen","caption":"Ritter Butzke","code":"Techno","seed":2436580718,"family":5,"colour":8,"id":"aa816b54-6407-4507-a47a-9118ebfcc8b6","title":"Schrotthagen | Full Set at Ritter Butzke","genre":"Hard & Driving Techno","file":"sets/TGA-161.webp"},{"number":"162","artist":"Joris Voorn","caption":"Kinderdijk","code":"Melodic","seed":724122947,"family":0,"colour":7,"id":"c1acabb7-7e37-410d-877c-7c8d397f6d34","title":"Joris Voorn Live Stream | Audio Obscura at Kinderdijk, Netherlands","genre":"Melodic House & Techno","file":"sets/TGA-162.webp"},{"number":"163","artist":"Colin Benders","caption":"Mysteryland","code":"2020","seed":1423861065,"family":4,"colour":8,"id":"c1c729cc-36b6-4e43-8b58-1c999804c669","title":"Colin Benders Live Modular Techno Set | Mysteryland 2020 | Modular Mayhem","genre":"Hard & Driving Techno","file":"sets/TGA-163.webp"},{"number":"164","artist":"Narciss","caption":"Pitch","code":"2024","seed":1382404627,"family":1,"colour":1,"id":"02624021-c8b3-4583-a248-34aa8dec262b","title":"RA Live - Narciss - Pitch Music & Arts 2024, Australia","genre":"Trance & High Energy Rave","file":"sets/TGA-164.webp"},{"number":"165","artist":"Job Jobse","caption":"Lente Kabinet","code":"2019","seed":806543250,"family":6,"colour":1,"id":"67d0a837-4408-4240-af0d-d32b557e89b1","title":"Job Jobse at Lente Kabinet 2019","genre":"Trance & High Energy Rave","file":"sets/TGA-165.webp"},{"number":"166","artist":"Charlotte de Witte","caption":"Dour Festival","code":"2017","seed":1726262924,"family":2,"colour":8,"id":"0bb6fb0d-0086-4b30-843e-c102980c4a4c","title":"Charlotte de Witte: Charlotte de Witte @ Dour Festival 2017 on Cercle","genre":"Hard & Driving Techno","file":"sets/TGA-166.webp"},{"number":"167","artist":"Prunk b2b Chris Stussy","caption":"Loveland","code":"2020","seed":2701520462,"family":8,"colour":6,"id":"6fbbdb36-27ef-46f1-b7bc-7d96ccd95c7d","title":"PRUNK B2B CHRIS STUSSY at LOVELAND Rooftop Sessions | KINGSDAY APRIL 2020","genre":"Minimal & Deep House","file":"sets/TGA-167.webp"},{"number":"168","artist":"Jan Blomqvist","caption":"Tossa de Mar","code":"Melodic","seed":2883481806,"family":7,"colour":7,"id":"ffcddfeb-0184-4241-8edf-41c299967f2d","title":"Jan Blomqvist live at Tossa de Mar in Spain for Cercle","genre":"Melodic House & Techno","file":"sets/TGA-168.webp"},{"number":"169","artist":"Carl Cox","caption":"Ibiza","code":"Techno","seed":2454782775,"family":3,"colour":8,"id":"ad4ecac9-ac95-4f6d-b290-77da0d68fc38","title":"Carl Cox Boiler Room Ibiza Villa Takeovers DJ Set","genre":"Hard & Driving Techno","file":"sets/TGA-169.webp"},{"number":"170","artist":"Peggy Gou","caption":"Isolation 21","code":"House","seed":1284352983,"family":5,"colour":2,"id":"07a0f085-5de0-43cd-ae9a-5dca832d7883","title":"Peggy Gou | Boiler Room: Streaming From Isolation | #21","genre":"Classic House & Garage","file":"sets/TGA-170.webp"},{"number":"171","artist":"HVOB","caption":"Vienna","code":"Deep","seed":489901671,"family":2,"colour":6,"id":"c0b3fedf-68e6-4c23-9444-efbddc53330f","title":"HVOB Boiler Room Vienna Live Set","genre":"Minimal & Deep House","file":"sets/TGA-171.webp"},{"number":"172","artist":"Boris Brejcha","caption":"Nîmes","code":"Techno","seed":2795480529,"family":6,"colour":8,"id":"2d5a099a-da6d-44b2-88ff-e1efcf7d0b3d","title":"Boris Brejcha at Arènes de Nîmes, in France for Cercle","genre":"Hard & Driving Techno","file":"sets/TGA-172.webp"},{"number":"173","artist":"Pan-Pot","caption":"Musée de l’Air","code":"Techno","seed":2194878806,"family":8,"colour":8,"id":"21de488f-2597-4b90-8830-3bf039bdd0a0","title":"Pan-Pot @ Musée de l'Air et de l'Espace for Cercle","genre":"Hard & Driving Techno","file":"sets/TGA-173.webp"},{"number":"174","artist":"Henrik Schwarz","caption":"Chartres","code":"Deep","seed":1039067590,"family":4,"colour":6,"id":"eec7d733-e790-4ce4-9d8c-e083d758c3a8","title":"Henrik Schwarz live at Cathédrale de Chartres in France for Cercle","genre":"Minimal & Deep House","file":"sets/TGA-174.webp"},{"number":"175","artist":"Pablo Bozzi","caption":"Khidi","code":"Trance","seed":3862122529,"family":3,"colour":1,"id":"daed4b8a-ea2c-4676-8596-d04f66a60d86","title":"Pablo Bozzi | Boiler Room x Khidi: Tbilisi","genre":"Trance & High Energy Rave","file":"sets/TGA-175.webp"},{"number":"176","artist":"Gerd Janson","caption":"Sugar Mountain","code":"2018","seed":2769450748,"family":8,"colour":2,"id":"593c860b-82f2-4371-a2e7-7e8533b78a00","title":"Gerd Janson Boiler Room x Sugar Mountain 2018 DJ Set","genre":"Classic House & Garage","file":"sets/TGA-176.webp"},{"number":"177","artist":"Benwal","caption":"Wildeburg","code":"2024","seed":281239005,"family":0,"colour":1,"id":"4fd9f0a1-a44c-493b-807f-2463cba1fb69","title":"Benwal - Wildeburg 2024","genre":"Trance & High Energy Rave","file":"sets/TGA-177.webp"},{"number":"178","artist":"Olympe","caption":"Milan","code":"Melodic","seed":2470283987,"family":1,"colour":7,"id":"68c09a1c-a9df-4589-bcda-adddb57262e5","title":"Olympe live set for Klapster at Fabbrica del Vapore Milan","genre":"Melodic House & Techno","file":"sets/TGA-178.webp"},{"number":"179","artist":"Fred again..","caption":"Rooftop Live","code":"Pop","seed":2557476464,"family":4,"colour":4,"id":"91458336-bee0-4635-a56b-84a55381dd9d","title":"Fred again.. - Rooftop Live (Arun’s Roof, London)","genre":"Pop Edits & Party Remixes","file":"sets/TGA-179.webp"},{"number":"180","artist":"Bella Claxton","caption":"A3 Festival","code":"Trance","seed":741039027,"family":7,"colour":1,"id":"96849b49-ae36-468b-a748-afe9864b9e6f","title":"Bella Claxton Live @ A3 Festival Sunday 1.12.24 (Party Pumpers Mix)","genre":"Trance & High Energy Rave","file":"sets/TGA-180.webp"},{"number":"181","artist":"Oden & Fatzo","caption":"FLY Open Air","code":"2022","seed":989208577,"family":5,"colour":6,"id":"1f4b1f78-5b6d-47de-b643-424941261a44","title":"Oden & Fatzo Live Set | Boiler Room x FLY Open Air 2022","genre":"Minimal & Deep House","file":"sets/TGA-181.webp"},{"number":"182","artist":"Folamour","caption":"DJ Mag HQ","code":"Disco","seed":4173811756,"family":6,"colour":0,"id":"fc79db48-59cb-4479-b3cb-10f73a87ad10","title":"Folamour House, Funk & Disco DJ Set Live From DJ Mag HQ","genre":"Disco & Funky House","file":"sets/TGA-182.webp"},{"number":"183","artist":"Baba Stiltz","caption":"Sugar Mountain","code":"Deep","seed":519909288,"family":3,"colour":6,"id":"b585dc94-14dd-42c4-aac5-a589f90be6d3","title":"Baba Stiltz Boiler Room Sugar Mountain Melbourne DJ Set","genre":"Minimal & Deep House","file":"sets/TGA-183.webp"},{"number":"184","artist":"Nicola Cruz","caption":"Comunite","code":"Chill","seed":2493091794,"family":2,"colour":3,"id":"2c6cc10f-5570-4abf-8bbb-9a4ce60873aa","title":"Nicola Cruz Boiler Room Tulum x Comunite Live Set","genre":"Chill & Organic Electronica","file":"sets/TGA-184.webp"},{"number":"185","artist":"FKA.M4A","caption":"HÖR 01","code":"Trance","seed":2561877555,"family":0,"colour":1,"id":"4f33c8ae-6bf1-4c62-99c6-b8802c8b8a05","title":"FKA.4MA HÖR 1 Year Anniversary - fka.m4a / August 14 / 6pm-7pm","genre":"Trance & High Energy Rave","file":"sets/TGA-185.webp"},{"number":"186","artist":"André dancekowski","caption":"HÖR","code":"2023","seed":751483204,"family":7,"colour":6,"id":"b235d2e5-4b77-4ff4-9469-1121d2ff0e6f","title":"André dancekowski | HÖR - November 6 / 2023","genre":"Minimal & Deep House","file":"sets/TGA-186.webp"},{"number":"187","artist":"Mr. Mendel","caption":"Radion","code":"Disco","seed":4104146455,"family":8,"colour":0,"id":"256dfb6a-c334-4b14-95e7-866db40c0a3c","title":"Mr. Mendel @ Shourai Sessions, RADION, Amsterdam","genre":"Disco & Funky House","file":"sets/TGA-187.webp"},{"number":"188","artist":"Essy","caption":"Lowlands","code":"2024","seed":4270656467,"family":4,"colour":1,"id":"583b0b63-3296-41cc-9f1f-948c9b346b51","title":"Essy @ Lowlands 2024 (Het Magazijn)","genre":"Trance & High Energy Rave","file":"sets/TGA-188.webp"},{"number":"189","artist":"Adriatique","caption":"Luxor","code":"Melodic","seed":2185183793,"family":6,"colour":7,"id":"1634ffa5-a314-4235-a41e-9d4238ffed4d","title":"Adriatique at Hatshepsut temple, in Luxor, Egypt for Cercle","genre":"Melodic House & Techno","file":"sets/TGA-189.webp"},{"number":"190","artist":"Mind Against","caption":"Berlin","code":"Melodic","seed":2930632654,"family":5,"colour":7,"id":"f9f0b312-9f3c-4a29-8d45-154d761529d2","title":"Mind Against Boiler Room Berlin DJ Set","genre":"Melodic House & Techno","file":"sets/TGA-190.webp"},{"number":"191","artist":"Einmusik b2b Jonas Saalbach","caption":"Preikestolen","code":"Melodic","seed":2865930973,"family":2,"colour":7,"id":"cf489e45-16a5-4d91-a586-d863d18a4d26","title":"Einmusik b2b Jonas Saalbach live at Preikestolen in Norway for Cercle","genre":"Melodic House & Techno","file":"sets/TGA-191.webp"},{"number":"192","artist":"Olive Anguz","caption":"Awakenings S400","code":"House","seed":2138803277,"family":3,"colour":2,"id":"063899de-5188-4b4b-b072-36816b8057ca","title":"Olive Anguz - Awakenings Podcast S400","genre":"Classic House & Garage","file":"sets/TGA-192.webp"},{"number":"193","artist":"Soul Mass Transit System","caption":"Leeds","code":"House","seed":1583308509,"family":1,"colour":2,"id":"07883fcc-83d7-4278-831a-9cb094bd5a17","title":"Soul Mass Transit System | Boiler Room: Leeds","genre":"Classic House & Garage","file":"sets/TGA-193.webp"},{"number":"194","artist":"Kyle Starkey","caption":"Soenda","code":"2025","seed":2001309257,"family":7,"colour":2,"id":"0ceeb34a-d077-4741-acc4-75ea9230d643","title":"Kyle Starkey at Soenda Festival (31/05/2025)","genre":"Classic House & Garage","file":"sets/TGA-194.webp"},{"number":"195","artist":"Gerd Janson","caption":"Lost Village","code":"House","seed":3583789131,"family":0,"colour":2,"id":"15095c52-f366-4995-bf08-f65c1e28843c","title":"Live from Lost Village - Gerd Janson","genre":"Classic House & Garage","file":"sets/TGA-195.webp"},{"number":"196","artist":"Kamma & Masalo","caption":"Kala Festival","code":"2024","seed":4045502045,"family":4,"colour":0,"id":"30ccdf92-7f17-49ff-af01-22e62feb0315","title":"KAMMA & MASALO @ KALA FESTIVAL 2024 - GJIPE BEACH, ALBANIA","genre":"Disco & Funky House","file":"sets/TGA-196.webp"},{"number":"197","artist":"Kyle Starkey b2b Milion","caption":"Glitch Festival","code":"2026","seed":3952446491,"family":8,"colour":1,"id":"3985d961-dfcc-4a44-b34a-91ee4f411a77","title":"Kyle Starkey b2b Milion - Intercell x Glitch Festival 2026 (14/08/2026)","genre":"Trance & High Energy Rave","file":"sets/TGA-197.webp"},{"number":"198","artist":"Novah","caption":"Teletech","code":"Techno","seed":2680039078,"family":7,"colour":8,"id":"39932418-89f9-4cd3-b0f4-1ffb915c789b","title":"Novah | Boiler Room x Teletech: London","genre":"Hard & Driving Techno","file":"sets/TGA-198.webp"},{"number":"199","artist":"Natalie Robinson","caption":"Fusion Festival","code":"2023","seed":3704946608,"family":6,"colour":2,"id":"409dd3cb-6204-403f-a8c0-5485478c034d","title":"Natalie Robinson - Fusion Festival 2023 @ Panne Eichel / Bachstelzen","genre":"Classic House & Garage","file":"sets/TGA-199.webp"},{"number":"200","artist":"Kyle Starkey","caption":"Mixmag Lab","code":"Trance","seed":3997843958,"family":5,"colour":1,"id":"44b6b7c7-da03-4d67-a007-7511a519ed3a","title":"Kyle Starkey | Mixmag Lab London","genre":"Trance & High Energy Rave","file":"sets/TGA-200.webp"},{"number":"201","artist":"Saidah","caption":"Lowlands","code":"2025","seed":1261193780,"family":2,"colour":2,"id":"45b22e5a-8b17-4744-bb34-a66410464982","title":"Saidah - Hacienda Lowlands Festival Set 2025","genre":"Classic House & Garage","file":"sets/TGA-201.webp"},{"number":"202","artist":"NewTone","caption":"Wildeburg","code":"2026","seed":2149654447,"family":1,"colour":1,"id":"4ccc09ee-d179-4437-a09e-c1c482a0486f","title":"NewTone @ Wildeburg Helling Sunrise Set 2026","genre":"Trance & High Energy Rave","file":"sets/TGA-202.webp"},{"number":"203","artist":"Yu Su","caption":"The Village","code":"Chill","seed":416267536,"family":8,"colour":3,"id":"70f29cc8-5175-454e-84be-61156f195e73","title":"Yu Su - Live From The Village","genre":"Chill & Organic Electronica","file":"sets/TGA-203.webp"},{"number":"204","artist":"Carista","caption":"Lago Lago","code":"2026","seed":275164040,"family":0,"colour":0,"id":"7751bc7a-f0fd-438f-9cb0-63df749f049d","title":"Carista | Lago Lago Festival 2026","genre":"Disco & Funky House","file":"sets/TGA-204.webp"},{"number":"205","artist":"Novah","caption":"Erfurt","code":"Techno","seed":3913198530,"family":6,"colour":8,"id":"77b85b40-aad3-416a-8977-76de7ad8e038","title":"NOVAH | ERFURT, UNREAL GERMANY (FULL SET)","genre":"Hard & Driving Techno","file":"sets/TGA-205.webp"},{"number":"206","artist":"Diffrent","caption":"Sheffield","code":"House","seed":2614081837,"family":5,"colour":2,"id":"7b17b37e-8da3-494b-86a0-f045160358de","title":"Diffrent - Boiler Room: Sheffield Saturday","genre":"Classic House & Garage","file":"sets/TGA-206.webp"},{"number":"207","artist":"CC:DISCO!","caption":"Barbarellas","code":"2025","seed":4133628609,"family":3,"colour":0,"id":"8e5d6c79-bb9a-4492-a883-46cec100cde1","title":"CC:DISCO! BARBARELLAS CROATIA 2025","genre":"Disco & Funky House","file":"sets/TGA-207.webp"},{"number":"208","artist":"TDJ","caption":"Igloofest","code":"Trance","seed":2125388152,"family":2,"colour":1,"id":"9217cb59-424c-47d8-b6b7-5ecc99bf2676","title":"TDJ | Igloofest Boiler Room","genre":"Trance & High Energy Rave","file":"sets/TGA-208.webp"},{"number":"209","artist":"Folamour","caption":"Geneva","code":"Disco","seed":806663086,"family":1,"colour":0,"id":"a8611244-6eb5-47c9-9b12-5be5bcb22add","title":"Folamour at Cathédrale Saint-Pierre, Geneva, Switzerland for Cercle","genre":"Disco & Funky House","file":"sets/TGA-209.webp"},{"number":"210","artist":"Héctor Oaks","caption":"HÖR","code":"2021","seed":982507844,"family":7,"colour":8,"id":"b8cfed80-b7ae-419d-ad6e-c80d9273f0fc","title":"HÉCTOR OAKS A.K.A CADENCY X HÖR RADIO 23 APR 2021","genre":"Hard & Driving Techno","file":"sets/TGA-210.webp"},{"number":"211","artist":"FJAAK","caption":"Awakenings","code":"2025","seed":1725976616,"family":4,"colour":8,"id":"c03aa412-2a28-4589-9bce-41a63f2d0f93","title":"FJAAK - Awakenings Festival 2025","genre":"Hard & Driving Techno","file":"sets/TGA-211.webp"},{"number":"212","artist":"Job Jobse","caption":"Pitch","code":"2026","seed":3400280257,"family":7,"colour":1,"id":"c09ecb04-637d-434e-a44a-cc6d7d38ea3a","title":"Job Jobse @ Pitch Music & Arts 2026","genre":"Trance & High Energy Rave","file":"sets/TGA-212.webp"},{"number":"213","artist":"BELLA","caption":"DGTL Amsterdam","code":"2024","seed":892829991,"family":3,"colour":1,"id":"d7726415-6890-4206-9fbd-48dabc6ef65d","title":"BELLA | Boiler Room x DGTL Amsterdam 2024","genre":"Trance & High Energy Rave","file":"sets/TGA-213.webp"},{"number":"214","artist":"ANOTR","caption":"Milan","code":"Disco","seed":2866492973,"family":7,"colour":0,"id":"f6fa2112-3a1b-4ff0-b2fa-c2213e748b45","title":"ANOTR - Boiler Room: Milan","genre":"Disco & Funky House","file":"sets/TGA-214.webp"},{"number":"215","artist":"Helena Lauwaert","caption":"Wildeburg","code":"2025","seed":767819170,"family":8,"colour":2,"id":"facfdd43-3b6a-44fa-907a-1703bd2c9da3","title":"Helena Lauwaert - Wildeburg 2025","genre":"Classic House & Garage","file":"sets/TGA-215.webp"},{"number":"216","artist":"Tinzo + Jojo","caption":"Circus","code":"Disco","seed":3153576955,"family":1,"colour":0,"id":"fd33c696-742a-4c35-b310-e6a3fd0d863f","title":"Feel Good Funky House Mix Inside a Circus | Tinzo + Jojo","genre":"Disco & Funky House","file":"sets/TGA-216.webp"}],"festivals":[{"artist":"Dekmantel","caption":"Amsterdam","code":"NL","colour":1,"number":"F01","festival":true,"family":3,"file":"festivals/TGA-F01.webp","seed":1353},{"artist":"AVA","caption":"Belfast","code":"UK","colour":4,"number":"F02","festival":true,"family":0,"file":"festivals/TGA-F02.webp","seed":861},{"artist":"Overbruggen","caption":"Pllek","code":"Amsterdam","colour":5,"number":"F03","festival":true,"family":2,"file":"festivals/TGA-F03.webp","seed":492}]};
+library.festivals=library.festivals.map(d=>revise(d));
+const root=document.getElementById('tg-formulas');
+const $=q=>root.querySelector(q);
+const base=library.sets.map(d=>revise(d));
+let edits={},focus=-1,filter=-1,group=[0,1,18,12,3,29,6,22,34],trials=[],history=[],offset=0;
+const read=i=>edits[i]||base[i];
+const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const rand=()=>crypto.getRandomValues(new Uint32Array(1))[0];
+const seedString=d=>String(d.seed);
+const button=(a,title,c='round')=>`<button data-a="${a}" class="${c}">${title}</button>`;
+const row=(k,v)=>`<div class="row"><span>${k}</span><b>${v}</b></div>`;
+const canvas=i=>`<canvas width="${focus<0?640:1100}" height="${focus<0?640:1100}" data-idx="${i}" role="img" aria-label="${esc(read(i).artist)}, ${read(i).effect.formula}, ${read(i).palette}"></canvas>`;
+const idsFor=k=>base.map((d,i)=>i).filter(i=>k<0||base[i].genre===genres[k].genre);
+function firstThree(k){if(k<0)return [0,1,18,12,3,29,6,22,34];let pool=idsFor(k);return Array.from(new Set([...families.map((_,j)=>pool.find(i=>read(i).family===j)).filter(Number.isInteger),...pool])).slice(0,9)}
+const pick=$('#tg-record');
+pick.innerHTML='<option value="-1">Browse all 216 sets</option>'+base.map((d,i)=>({d,i})).sort((a,b)=>a.d.artist.localeCompare(b.d.artist)).map(({d,i})=>`<option value="${i}">${esc(d.artist)} · ${esc(d.caption)} / ${d.number}</option>`).join('');
+pick.onchange=()=>{focus=+pick.value;trials=[];render();save()};
+function write(d,i){history.push([i,read(i)]);if(history.length>60)history.shift();
+ if(d.seed===base[i].seed&&d.family===base[i].family)delete edits[i];
+ else edits[i]=d;
+ save()
+}
+function reroll(i){
+ const d=read(i);let seed;
+ do{seed=rand()}while(seed===d.seed||base.some((_,k)=>read(k).seed===seed));
+ write(revise(d,d.family,seed),i)
+}
+function deck(){
+ return `<div class="rack">${group.map(i=>{
+ const d=read(i);
+ return `<div><button class="art" data-a="open:${i}" aria-label="Inspect ${esc(d.artist)}">${canvas(i)}</button>
+ <div class="row caption"><button class="name" data-a="open:${i}"><b>${d.effect.formula}</b><small>${d.palette} ↗</small></button>
+ <button class="reroll" data-a="roll:${i}" aria-label="Reroll ${esc(d.artist)}">↻ Reroll</button></div></div>`
+ }).join('')}</div>
+ <div class="row footer"><span class="tip">Select a sleeve to try other prints.</span><div class="ctrl">${group.some(i=>edits[i])?button('reset3','Restore selection',''):''}${idsFor(filter).length>group.length?button('more','Next page →','round'):''}</div></div>`
+}
+function editor(i){
+ const d=read(i),p=d.effect.parameters,k=d.family;
+ const details=[["θ = 2πi / n + βu¹·⁴²","Each petal bends as it grows. A second curve gives it a folded edge. The inner rings can turn back against the outer ones."],["r = 1 + a cos(nt + φ)","A tube follows a closed path in three dimensions. Its stripes show which loops pass in front and which slip behind."],["y = h + A sin(ωx + φ − δh) + B sin(1.8ωx + ψ) + Cx","Every ridge has a different phase and slope. Bright crests overlap the next band and gradually obscure the sun."],["α = kt / 2 + φ","A ribbon takes a half turn for each unit of twist. Fine parallel lines follow its face and pinch together at the folds."],["θ = πwi / n","A family of eccentric ellipses rotates around a moving centre. A few small satellites punctuate the tangles of lines."],["r = exp(bθ)","A logarithmic spiral divides into curved chambers. Their depth and width increase at the same rate as the shell."],["w = h(0.48 + 0.41 sin(πy / R + φ))","Two discs share a lens. Bands of variable width bend across each disc and a new print appears in the overlap."],["z = A sin(t) + B cos(1.83t − 4u)","Each line samples a cross section of a rolling surface. Sliding the second wave against the first opens up the folds."],["Aₖ₊₁ = 0.57 Aₖ","Each mountain ridge starts with a few peaks. Repeated midpoint displacement adds smaller rocky edges to the silhouette."]][k];details[2]=Object.entries(p).filter(([a])=>!["angle","hand","phase","mode","style"].includes(a)).slice(0,3).map(([a,b])=>[a[0].toUpperCase()+a.slice(1),Number(b.toFixed(3))]);
+return `<div class="row heading">${button('back','← Compare sleeves','')}<div class="ctrl">${button('prev','←','round small')}<span class="mono">TGA ${d.number}</span>${button('next','→','round small')}</div></div>
+ <div class="editor"><div>${canvas(i)}<div class="palette">${[d.backgroundHex,d.inkHex,d.accentHex,d.spotHex].map((h,j)=>`<span class="mono"><i style="background:${h}"></i>${['Paper','Ink','Accent','Spot'][j]} ${h}</span>`).join('')}</div><div class="row act">${button("variants","Try 3 seeds","round dark")}${history.some(q=>q[0]===i)?button("undo","↶ Undo",""):""}</div><div class="options">${trials.map((seed,z)=>`<button data-a="trial:${z}" aria-pressed="${d.seed===seed}"><canvas width="410" height="410" role="img" aria-label="Variation ${z+1}" data-trial="${seed}"></canvas><small>${seed}</small></button>`).join("")}</div></div>
+ <div class="edit-side"><h2>${esc(d.artist)}</h2><div class="info">${esc(d.title||d.caption)}<br>${esc(d.genre)} · ${d.palette}</div>
+ <div class="formulas">${families.map((name,j)=>`<button class="round" data-a="family:${j}" aria-pressed="${j===k}">${name}</button>`).join('')}</div>
+ <div class="ctrl"><label class="mono" for="tg-seed">Seed</label><input id="tg-seed" class="seed" inputmode="numeric" value="${seedString(d)}" maxlength="10">${button('apply','Apply','round')}${button('roll:'+i,'↻ Reroll','round dark')}</div>
+ <div class="formula">${details[0]}</div><div class="info">${details[1]}</div>
+ <div class="values">${details[2].map(pair=>row(...pair)).join('')}</div>
+ <div class="row">${button('reset','Restore original','')}${button('same','Same genre →','')}</div></div></div>`
+}
+function render(){
+ pick.value=String(focus);
+ $('.heading h2').textContent=focus>=0?'Sleeve details':filter<0?'Nine formulas':genres[filter].genre;
+ $('#tg-stage').innerHTML=focus>=0?editor(focus):deck();
+ $('.message').textContent='';
+ $('.swatches').innerHTML=genres.map((o,k)=>`<button class="sw" aria-pressed="${filter===k}" data-a="genre:${k}" aria-label="${esc(o.genre)}, ${inks[o.colour][0]}, ${inks[o.colour][1]}"><i style="background:${inks[o.colour][1]}"></i>${o.short}<small>${inks[o.colour][1]}</small></button>`).join('');
+ root.querySelectorAll('canvas[data-idx]').forEach(c=>sleeve(c.getContext('2d',{willReadFrequently:true}),read(+c.dataset.idx)));
+ if(focus>=0)$('#tg-seed').addEventListener('keydown',e=>{if(e.key==='Enter')$('[data-a="apply"]').click()});
+ if(focus>=0)root.querySelectorAll('canvas[data-trial]').forEach(c=>sleeve(c.getContext('2d',{willReadFrequently:true}),revise(read(focus),read(focus).family,+c.dataset.trial)));
+ if(typeof afterRender==='function')afterRender();
+}
+function choose(k){
+ filter=k;group=firstThree(k);offset=0;focus=-1
+}
+root.addEventListener('click',e=>{
+ const b=e.target.closest('button[data-a]');if(!b)return;
+ const [a,v]=b.dataset.a.split(':'),j=+v;
+ if(['mix','genre','open','back','prev','next','family','same'].includes(a))trials=[];
+ if(a==='variants')trials=[rand(),rand(),rand()];
+ if(a==='trial')write(revise(read(focus),read(focus).family,trials[j]),focus);
+ if(a==='undo'){let z=history.findLastIndex(q=>q[0]===focus);if(z>=0){let prior=history.splice(z,1)[0][1];write(prior,focus);history.pop()}}
+ if(a==='mix')choose(-1);
+ if(a==='genre')choose(j);
+ if(a==='same'){
+  const i=focus;
+  choose(genres.findIndex(g=>g.genre===read(i).genre));
+  if(!group.includes(i))group[0]=i
+ }
+ if(a==='roll')reroll(j);
+ if(a==='open')focus=j;
+ if(a==='family')write(revise(read(focus),j,read(focus).seed),focus);
+ if(a==='apply'){
+  const v=$('#tg-seed').value.trim();
+  if(!/^[0-9]{1,10}$/.test(v)||+v>4294967295){$('.message').textContent='Use a whole number between 0 and 4,294,967,295.';return}
+  write(revise(read(focus),read(focus).family,+v),focus)
+ }
+ if(a==='prev'||a==='next')focus=(focus+(a==='prev'?-1:1)+base.length)%base.length;
+ if(a==='reset')write(base[focus],focus);
+ if(a==='reset3'){group.forEach(i=>delete edits[i]);save()}
+ if(a==='back')focus=-1;
+ if(a==='more'){
+  const order=[...new Set([...firstThree(filter),...idsFor(filter)])];
+  offset=offset+9>=order.length?0:offset+9;
+  group=order.slice(offset,offset+9)
+ }
+ render();save();
+ if(['open','back','more','genre','same','mix'].includes(a))root.scrollIntoView({block:'start'});
+ root.querySelector('button[data-a="'+b.dataset.a+'"]')?.focus({preventScroll:true})
+});
+function snapshot(){return Object.entries(edits).map(([i,d])=>[+i,d.family,d.seed])}
+function restore(input){
+ if(!Array.isArray(input))return;
+ edits={};
+ for(let a of input){
+  if(!Array.isArray(a))continue;
+  const [i,f,s]=a;
+  if(Number.isInteger(i)&&base[i]&&Number.isInteger(f)&&families[f]&&Number.isInteger(s)&&s>=0&&s<=4294967295)edits[i]=revise(base[i],f,s)
+ }
+}
+
+
+function save(){
+ if(window.openai?.setWidgetState){
+   const selected=focus>=0?read(focus):null;
+   window.openai.setWidgetState({modelContent:{edition:3,changes:snapshot(),selected:selected&&{number:selected.number,artist:selected.artist,formula:selected.effect.formula,seed:selected.seed}},privateContent:{filter,group,offset,focus,trials}}).catch(()=>{})
+ }
+}
+function hydrate(state){
+ const m=state?.modelContent||state;
+ if(m?.edition!==3)return;
+ restore(m.changes);
+ const ui=state?.privateContent||{};
+ if(Number.isInteger(ui.filter)&&ui.filter>=-1&&ui.filter<genres.length)choose(ui.filter);
+ if(Array.isArray(ui.group)&&ui.group.length>0&&ui.group.length<=9&&ui.group.every(i=>Number.isInteger(i)&&base[i]))group=ui.group;
+ if(Number.isInteger(ui.offset)&&ui.offset>=0&&ui.offset<base.length)offset=ui.offset;
+ focus=Number.isInteger(ui.focus)&&base[ui.focus]?ui.focus:-1;
+ if(Array.isArray(ui.trials)&&ui.trials.every(Number.isInteger))trials=ui.trials.slice(0,3)
+}
+hydrate(window.openai?.widgetState);
+window.addEventListener('openai:set_globals',ev=>{let s=ev.detail?.globals?.widgetState;if(s){hydrate(s);render()}});
+render();
+if(globalThis.Tweak){
+ const layout={labels:true};
+ const tweak=new Tweak({container:root,onChange:()=>root.querySelector('.press').classList.toggle('clean',!layout.labels)});
+ tweak.addToggle(layout,'labels',{label:'Sleeve captions'})
+}
+})();
+</script>

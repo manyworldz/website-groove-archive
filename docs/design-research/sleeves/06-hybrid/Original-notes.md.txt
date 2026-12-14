@@ -1,0 +1,23 @@
+# The Groove Archive · Sleeve Lab 06
+
+Open Sleeve-Lab.html in a modern browser. It works offline and contains all three illustrations. Each dropdown selects a recording and its assigned paper. Try Carbon switches to three techno sets. Click a sleeve to inspect its 1200 px proof. Save WebP exports an individual sleeve and Save settings records the current three compositions.
+
+## What this tests
+
+Three transparent cutouts stand in for three commissions, one each for KI/KI, ANNĒ and Bonobo. Changing the recording deliberately reuses a cutout for comparison. The studio does not contact an image service. It has 216 recording choices and nine paper colours.
+
+Comparison.jpg keeps the typography and metadata fixed. The first three rows use the same illustrations in full colour, genre ink and duotone. The fourth uses Gravity, Corona and Halo from the previous work. Carbon.jpg shows all three artworks on one dark genre paper. First-press.jpg shows the three proposed sleeves.
+
+## Recommended workflow
+
+1. Use the permanent recording ID for each set, shared by any YouTube and SoundCloud links. Assign one primary genre and select its paper.
+2. Choose a subject and composition, keeping the style and palette brief fixed. Generate one transparent image at intake. Check the silhouette at thumbnail size, especially for unintended text, stray marks, cropped edges and disappearing stars. Regenerate only if the result needs it.
+3. Save the approved foreground under the recording ID with the prompt, version and treatment. Keep the original alpha channel. The stored image is essential for reproducing a print.
+4. Compose the 1200 × 1200 master with the genre template, then export smaller WebP sizes for the site. Recompose with the same foreground when metadata changes. Serve saved images on page load. A formula can fill in while a new illustration is pending.
+
+## Files
+
+- art/ contains the original PNGs. Prompts.md contains the three full briefs.
+- sleeves/ contains 12 WebP proofs. settings.json records the colours, foreground placement and grain, along with the comparison formulas.
+- press.js contains the nine genre presets, catalogue snapshot, type, optical centring, tone mapping and texture. formulas.js contains the earlier procedural renderer.
+- Browser text metrics and WebP encoding may vary. Use the supplied masters for identical reproductions.

@@ -1,0 +1,406 @@
+(function(){
+const {PI,sin,cos,pow,sqrt,abs,hypot,min,max,floor,exp}=Math, tau=2*PI;
+const inks=[
+ ['Vermilion','#ff6039','#411917','#ffb8a6'],
+ ['Iris','#ad91f7','#241151','#f2e8ff'],
+ ['Marigold','#f8ca45','#113c32','#f56b36'],
+ ['Glacier','#9dd2e8','#192354','#f5ffd7'],
+ ['Peony','#f394ba','#5c142f','#ffe0ac'],
+ ['Chartreuse','#d6e861','#143e33','#fd8648'],
+ ['Pine','#154937','#ddf080','#fe9b69'],
+ ['Ultramarine','#3534a2','#f6e8c2','#f8969d'],
+ ['Carbon','#272429','#ffd4ad','#ff6b45'],
+ ['Clay','#ffab83','#612137','#f7e894'],
+ ['Lagoon','#78d8c6','#163542','#f9ff9d'],
+ ['Orchid','#662056','#fac0e4','#fb862e']
+];
+const genres=[{"genre":"Disco & Funky House","short":"Disco","colour":0},{"genre":"Trance & High Energy Rave","short":"Trance","colour":1},{"genre":"Chill & Organic Electronica","short":"Chill","colour":3},{"genre":"Classic House & Garage","short":"Classic house","colour":2},{"genre":"Melodic House & Techno","short":"Melodic","colour":7},{"genre":"Breaks & Experimental","short":"Breaks","colour":5},{"genre":"Pop Edits & Party Remixes","short":"Pop","colour":4},{"genre":"Hard & Driving Techno","short":"Techno","colour":8},{"genre":"Minimal & Deep House","short":"Minimal","colour":6}];
+
+
+function rng(seed){
+ let x=seed>>>0;
+ return function(){
+  x=(x+0x6d2b79f5)>>>0;
+  let z=Math.imul(x^x>>>15,x|1);
+  z^=z+Math.imul(z^z>>>7,z|61);
+  return ((z^z>>>14)>>>0)/4294967296
+ }
+}
+function hashId(id){
+ let h=2166136261;
+ for(const c of id)h=Math.imul(h^c.charCodeAt(0),16777619);
+ return h>>>0
+}
+
+const spot=['#ffed97','#ff6838','#fffaaf','#ff5231','#fb4339','#fffaab','#fff2c2','#ff5737','#fff5dc','#fffba5','#ff5a37','#fdf39d'];
+const families=['Bloom','Orbit','Tide','Silk','Resonance','Nautilus','Eclipse','Drift','Nocturne'];
+function params(f,seed){
+ const n=rng(seed),v=(a,b)=>a+(b-a)*n(),pick=(...a)=>a[floor(n()*a.length)],sg=pick(-1,1);
+ const base={angle:v(-.8,.8),phase:v(0,tau),hand:sg};
+ if(f===0)return {...base,petals:pick(8,10,12,13,16,19,21,24,28,32),layers:pick(2,3,4),bend:sg*v(.08,1.05),width:v(.67,1.24),profile:pick(.33,.56,.8,1.2),fold:v(.3,.85),lobes:pick(0,0,3,4,5),heart:v(.105,.205),veins:pick(0,1,2),style:pick(0,1,2)};
+ if(f===1||f===3)return {...base,knot:f===3?pick(0,0,1,2,3,4,5):pick(0,1,1,2,3,4,5),tilt:v(.22,1.13),turn:v(0,tau),amp:v(.33,.57),twist:pick(1,2,3,4),radius:v(.29,.50),bands:pick(36,48,64,78,96,124),ridges:pick(6,9,12,16,24),mode:pick(0,1,2,3)};
+ if(f===2)return {...base,angle:v(-.29,.29),layers:pick(8,11,14,18,23),swell:v(.13,.4),freq:v(.65,1.65),shift:sg*v(.24,.86),height:v(-.49,-.13),sun:v(.31,.59),sunX:v(-.47,.47),mode:pick(0,1,2),stripe:pick(0,1,2),ellipse:v(1,1.21)};
+ if(f===4)return {...base,wind:pick(1,2,3,4),count:pick(32,42,50,62,70),speed:pick(1,2,3),width:v(.25,.55),push:v(.11,.40),shift:v(.06,.32),halo:v(.23,.66),mode:pick(0,1,2)};
+ if(f===5)return {...base,count:pick(38,51,60,72,91,105),length:v(1.7,2.38),growth:v(.147,.256),round:v(.68,1.1),mode:pick(0,1,2),twist:v(.04,.64)};
+ if(f===6)return {...base,angle:pick(0,PI/2,PI/4,-PI/4,v(-.7,.7)),count:pick(12,18,26,34,48),offset:v(90,202),size:v(170,259),warp:v(-.53,.53),mode:pick(0,1,2)};
+ if(f===8)return {...base,peaks:pick(2,3,4,5),height:v(-.51,-.14),x:v(-.35,.35),r:v(.34,.62),beams:pick(1,2,4,7,9),shimmer:v(.55,1.38),style:pick(0,1,2),terrain:pick(6,7,8),layers:pick(3,4,5,6)};
+ return {...base,angle:v(-.38,.38),rows:pick(11,14,19,24,29,38),freq:v(.58,1.4),amp:v(72,152),shift:v(1.7,5.9),harm:v(.09,.54),mode:pick(0,1,2)}
+}
+function revise(d,family=d.family,seed=d.seed){
+ const [palette,backgroundHex,inkHex,accentHex]=inks[d.colour],spotHex=spot[d.colour];
+ seed=seed>>>0;
+ const effect={version:'TGA-3.0',formula:families[family],seed,parameters:params(family,seed),grain:{type:'two-scale screenprint',amplitude:31,seed:(seed^71234)>>>0,layer:'entire print'},width:1200,height:1200,format:'image/webp',quality:.91};
+ return {...d,family,seed,backgroundHex,inkHex,accentHex,spotHex,palette,effect}
+}
+const clamp=t=>max(0,min(1,t));
+const rgb=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
+function mix(a,b,x){
+ let A=rgb(a),B=rgb(b);
+ return '#'+A.map((v,i)=>Math.round(v+(B[i]-v)*clamp(x)).toString(16).padStart(2,'0')).join('')
+}
+function fit(g,arr,width=862,height=622,margin=0){
+ let l=Infinity,r=-Infinity,t=l,b=r;
+ for(let pt of arr){l=min(l,pt[0]);r=max(r,pt[0]);t=min(t,pt[1]);b=max(b,pt[1])}
+ const sc=min(width/(r-l+margin*2),height/(b-t+margin*2));
+ g.scale(sc,sc);g.translate(-(l+r)*.5,-(b+t)*.5)
+}
+function design(g,d){
+ const p=d.effect.parameters,P=d.backgroundHex,I=d.inkHex,A=d.accentHex,S=d.spotHex,rev=[6,7,8,11].includes(d.colour),
+ D=rev?P:I,L=rev?I:(d.colour===1||d.colour===3?A:S),M=rev?A:P,H=rev?S:A;
+ const dot=(x,y,r,c)=>{g.beginPath();g.arc(x,y,r,0,tau);if(c){g.fillStyle=c;g.fill()}};
+ const stops=(grad,colors)=>{colors.forEach((v,j)=>grad.addColorStop(Array.isArray(v)?v[0]:j/(colors.length-1),Array.isArray(v)?v[1]:v));return grad};
+ const ramp=(x,y,u,v,...cs)=>stops(g.createLinearGradient(x,y,u,v),cs);
+ const rad=(x,y,r,...cs)=>stops(g.createRadialGradient(x,y,0,x,y,r),cs);
+ function ball(x,y,r,c1=L,c2=M,c3=D){
+  dot(x,y,r,rad(x-r*.5,y-r*.61,r*1.72,c1,[.39,c2],[.86,c3],mix(c2,c3,.71)))
+ }
+ const trace=(n,fn)=>{g.beginPath();for(let i=0;i<=n;i++){let a=fn(i/n);g.lineTo(a[0],a[1])}};
+ const stroke=(c,w)=>{g.strokeStyle=c;g.lineWidth=w;g.stroke()};
+ const fill=c=>{g.fillStyle=c;g.fill()};
+ const rot=(x,y,a)=>[x*cos(a)-y*sin(a),x*sin(a)+y*cos(a)];
+ const pol=(r,t)=>[r*cos(t),r*sin(t)];
+ g.save();g.translate(500,d.artist.length>=18?384:401);if(d.artist.length>=18)g.scale(.9,.9);
+ g.scale(p.hand,1);
+
+ if(d.family===0){
+  const n=p.petals;
+  g.rotate(p.angle);
+  for(let j=0;j<p.layers;j++){
+   const k=j/(p.layers-1),N=max(6,Math.round(n*(1-.39*k))),R=317*pow(p.heart*1.65,k),W=PI/N*p.width;
+   const C=p.style===2?[I,A,I,S]:p.style===1?[I,S,I,A]:[I,I,A,I];
+   const ground=rev&&j===1?mix(C[j],P,.49):C[j],top=j===0?I:j%2?A:S;
+   const bend=p.bend*(j%2&&p.style===2?-.68:1);
+   const length=i=>R*(1-(p.lobes?.102*(1-cos(p.lobes*tau*i/N+p.phase)):0));
+   const petal=(i,u,s=0)=>{
+    let a=tau*i/N+j*.24+bend*pow(u,1.42);
+    let r=length(i)*(.13+.87*u);
+    return pol(r,a+W*s*pow(max(0,sin(PI*u)),p.profile)*1.12*pow(1.7-u,.27))
+   };
+   dot(0,0,.47*R,ground);
+   for(let i=0;i<N;i++){
+    const a=petal(i,.15),b=petal(i,1),c=petal(i,.65,-1),e=petal(i,.65,1);
+    trace(120,u=>u<.5?petal(i,2*u,-1):petal(i,2-2*u,1));
+    fill(p.style===1?ramp(...c,...e,ground,mix(ground,P,.16),mix(ground,j?I:A,p.fold)):ramp(...a,...b,j?mix(ground,C[j-1],.78):mix(I,A,.7),[.67,ground],j?ground:mix(I,P,.15)));
+    if(p.style!==1){
+     trace(116,u=>u<.5?petal(i,2*u,0):petal(i,2-2*u,1));
+     fill(ramp(...a,...b,j?C[j-1]:P,[.63,mix(ground,top===I?A:I,p.fold*.6)],ground))
+    }
+    if(p.veins&&j===0)for(let q=0;q<p.veins;q++){
+     trace(42,u=>petal(i,.24+u*.72,q?.4:0));stroke(mix(ground,P,.78),n>20?1.6:2.55)
+    }
+   }
+  }
+  const r=317*p.heart;
+  dot(0,0,r*1.18,I);dot(0,0,r,S);
+  if(p.style===1)ball(0,0,r,L,M,D);
+  else{dot(0,0,r*.64,I);dot(0,0,r*.21,A)}
+ }else if(d.family===2){
+  const R=311, X=R*p.ellipse;
+  g.rotate(p.angle);
+  g.beginPath();g.ellipse(0,0,X,R,0,0,tau);g.clip();
+  g.fillStyle=ramp(0,-R,0,R*.4,D,M,p.mode===2?P:L);g.fillRect(-X,-R,2*X,2*R);
+  let sx=X*p.sunX,sy=R*p.height,rr=R*p.sun;
+  const sun=rev?A:(d.colour===3||d.colour===1?S:L);
+  dot(sx,sy,rr,ramp(sx,sy-rr,sx,sy+rr,p.mode===1?L:sun,sun,p.mode===0?M:D));
+  if(p.stripe===2){
+   g.save();dot(sx,sy,rr);g.clip();
+   for(let j=0;j<13;j++){const h=rr/13;g.fillStyle=D;g.fillRect(sx-rr,sy+j*h,rr*2,h*(.05+j*.07))}
+   g.restore()
+  }
+  for(let i=0;i<=p.layers;i++){
+   let k=i/p.layers,y=R*(-.22+k*1.41),pitch=R*1.41/p.layers;
+   const w=x=>y+R*(p.swell*sin(x*p.freq*PI+p.phase-p.shift*k*5)*(.57+.43*cos(k*4))+.085*sin(x*PI*(p.freq*1.8)+p.phase+k*4)+x*.19*cos(p.phase+5*k));
+   const band=(x,z)=>[x*X,w(x)+z*pitch];
+   const top=rev?mix(D,'#130f29',.32+k*.53):p.mode===1?mix(I,P,k*.54):mix(D,M,k*.41);
+   const light=rev?mix(L,A,.11+k*.61):p.mode===1?mix(A,S,k):mix(L,M,k*.84);
+   const color=t=>mix(light,top,1-pow(1-t,4));
+   trace(220,t=>band(t*2-1,0));g.lineTo(X,R*2);g.lineTo(-X,R*2);fill(top);
+   for(let m=0;m<18;m++){
+    const z=m/18;
+    trace(130,t=>band(2*t-1,z+.02));stroke(color(z),pitch/18+1.25)
+   }
+   trace(220,t=>band(t*2-1,0));stroke(p.mode===2&&i%4===0?sun:light,3.8);
+   if(p.stripe===1){
+    const x0=sx/X+.07*sin(i*3.4),h=.06+.22*abs(sin(i*12))*max(.2,1-k);
+    trace(55,t=>band(x0+(2*t-1)*h,.18));stroke(sun,4)
+   }
+  }
+ }else if(d.family===4){
+  const lines=[],bounds=[];
+  for(let i=0;i<p.count;i++){
+   let t=i/p.count*tau,a=p.angle+t*p.wind*.5,b=.5+p.shift*sin(p.speed*t+p.phase);
+   const pt=u=>{
+    let h=tau*u;
+    const [x,y]=rot(cos(h)*(.78+.18*cos(p.speed*t)),sin(h)*p.width*(1+b),a);
+    return [x+p.push*cos(t+p.phase),y+p.push*sin(t)]
+   };
+   for(let j=0;j<60;j++)bounds.push(pt(j/60));
+   lines.push(pt)
+  }
+  fit(g,bounds,818,594,.058);
+  let x=p.shift*cos(p.phase),y=p.shift*sin(p.phase);
+  ball(x,y,p.halo,rev?S:L,rev?A:(d.colour===3?S:A),rev?P:I);
+  for(let i=0;i<p.count;i++){
+   trace(168,lines[i]);g.closePath();stroke(I,1.62/(p.count+63))
+  }
+  const a=lines[0](.5).map(x=>x*.93),b=lines[floor(p.count*.55)](.75).map(x=>x*.97);
+  ball(...a,.14,L,rev?A:P,D);ball(...b,.079,S,A,D)
+ }else if(d.family===5){
+  const bounds=[],tMax=tau*p.length;
+  const spiral=(t,f)=>{
+   let a=t*p.length*tau,b=exp((a-tMax)*p.growth),r=b*(.13+.87*f),h=p.angle+a+p.twist*sin(PI*f)-.45*(1-f);
+   return [cos(h)*r,sin(h)*r*p.round]
+  };
+  for(let i=0;i<500;i++)for(let j=0;j<=5;j++)bounds.push(spiral(i/499,j/5));
+  fit(g,bounds,804,619);
+  let dark=rev?mix(P,'#170c25',.87):I,bright=rev?I:L,mid=rev?A:P;
+  for(let i=0;i<p.count;i++){
+   const k=i/p.count,q=(i+1.04)/p.count,b=exp((k-1)*tMax*p.growth);
+   const inner=spiral(k,0),outer=spiral(k,1);
+   const shell=(u,f)=>{
+    let rr=k+(q-k)*u,pt=spiral(rr,f);
+    let bump=.055*b*sin(PI*u)*f*f;
+    return [pt[0]+bump*cos(p.angle+rr*tMax),pt[1]+bump*sin(p.angle+rr*tMax)]
+   };
+   trace(128,t=>t<.42?shell(0,t/.42):t<.58?shell((t-.42)/.16,1):shell(1,(1-t)/.42));
+   g.closePath();
+   fill(ramp(...inner,...outer,dark,[.38,p.mode===0?dark:mid],[.82,p.mode===1?bright:mid],p.mode===2?dark:bright));
+   trace(90,t=>shell(0,t));stroke(p.mode===1?dark:bright,.011*b);
+   if(p.mode!==1){
+    trace(90,t=>shell(.22,t));stroke(dark,.014*b)
+   }else{
+    trace(90,t=>shell(.35,t));stroke(mix(mid,dark,.32),.036*b)
+   }
+  }
+
+ }else if(d.family===1||d.family===3){
+  const flat=d.family===3;
+  const unit=a=>{let m=hypot(...a)||1;return a.map(x=>x/m)};
+  const cross=([x,y,z],[a,b,c])=>[y*c-z*b,z*a-x*c,x*b-y*a];
+  function path(t){
+   const f=p.knot,a=p.amp,h=p.phase;
+   let [m,n]=[[1,2],[2,3],[1,3],[2,5],[1,4],[1,1]][f];
+   let r=1+(f===5?.15:a)*cos(n*t+h);
+   if(f===5)return [1.32*cos(t),sin(2*t)*.79,sin(t)*.67];
+   return [r*cos(m*t),r*sin(m*t),sin(n*t+h)*(m===2?.63:.54)]
+  }
+  function view([x,y,z]){
+   const [u,v]=rot(x,y,p.turn),[b,c]=rot(v,z,p.tilt);
+   return [...rot(u,b,p.angle),c]
+  }
+  const mesh=[],Nu=flat?450:500,Nv=flat?48:64;
+  let R=p.radius*(flat?1.39:1)*(p.knot===3?.79:1);
+  for(let i=0;i<=Nu;i++){
+   let t=i/Nu*tau,B=path(t),E=path(t+.0001),F=path(t-.0001),T=unit(E.map((a,j)=>a-F[j])),N=unit(cross(T,[0,0,1])),V=cross(T,N);
+   let w=R*(1+.18*cos(t*3+p.phase)),ang=t*p.twist*.5+p.phase;
+   for(let j=0;j<=Nv;j++){
+    const q=j*tau/Nv;
+    let [a,b]=flat?rot(w*cos(q),w*.095*sin(q),ang):[w*cos(q),w*sin(q)];
+    const xyz=view(B.map((b0,k)=>b0+a*N[k]+b*V[k]));
+    let [c,e]=flat?rot(.095*cos(q),sin(q),ang):[cos(q),sin(q)];
+    const [nx,ny,nz]=view(unit(N.map((v,k)=>c*v+e*V[k])));
+    const light=clamp(.24+(-nx*.52-ny*.73+nz*.44)*.75);
+    mesh.push([...xyz,i/Nu,j/Nv,light,nz])
+   }
+  }
+  let x0=10,y0=10,z0=10,x1=-10,y1=-10,z1=-10;
+  for(let [x,y,z] of mesh){x0=min(x0,x);y0=min(y0,y);z0=min(z0,z);x1=max(x1,x);y1=max(y1,y);z1=max(z1,z)}
+  let factor=min(845/(x1-x0),618/(y1-y0)),w=(x1-x0)*factor,h=(y1-y0)*factor;
+  const canvas=document.createElement('canvas'),s=max(.94,g.canvas.width/1000*1.35);
+  let W=canvas.width=Math.ceil(w*s)+2,Ht=canvas.height=Math.ceil(h*s)+2;
+  for(let v of mesh){v[0]=(v[0]-x0)*factor*s+1;v[1]=(v[1]-y0)*factor*s+1;v[2]=(v[2]-z0)/(z1-z0)}
+  const ctx=canvas.getContext('2d'),im=ctx.createImageData(W,Ht),pixels=im.data,Z=new Float32Array(W*Ht).fill(-1);
+  const colors=rev?[mix(P,'#140c27',.63),P,A,I,S]:[I,mix(I,P,.15),P,A,L];
+  if(d.colour===1||d.colour===3)colors[2]=mix(P,S,.59);
+  let lut=Array.from({length:1025},(_,i)=>{let t=i/256,k=min(3,floor(t));return rgb(mix(colors[k],colors[k+1],t-k))});
+  const tri=(a,b,c)=>{
+   let dx=b[0]-a[0],dy=b[1]-a[1],ex=c[0]-a[0],ey=c[1]-a[1],det=dx*ey-dy*ex;
+   if(abs(det)<.00001)return;
+   let l=Math.ceil(min(a[0],b[0],c[0])),r=floor(max(a[0],b[0],c[0])),t=Math.ceil(min(a[1],b[1],c[1])),bt=floor(max(a[1],b[1],c[1]));
+   for(let y=t;y<=bt;y++)for(let x=l;x<=r;x++){
+    let j=((x-a[0])*ey-(y-a[1])*ex)/det,k=(dx*(y-a[1])-dy*(x-a[0]))/det,m=1-j-k;
+    if(j<-.00001||k<-.00001||m<-.00001)continue;
+    let idx=x+y*W,z=m*a[2]+j*b[2]+k*c[2];
+    if(z<Z[idx])continue;
+    Z[idx]=z;
+    const u=m*a[3]+j*b[3]+k*c[3],v=m*a[4]+j*b[4]+k*c[4],light=m*a[5]+j*b[5]+k*c[5],nz=m*a[6]+j*b[6]+k*c[6];
+    let tone=.02+.56*light+.28*z+.15*pow(max(0,nz),5);
+    if(flat){
+     const x=.5+.5*cos(tau*v);
+     let stripe=cos(tau*x*p.ridges);
+     if(p.mode===1||p.mode===2)tone=.10+.55*light+.22*z+.18*sin(tau*x);
+     if(p.mode===0||p.mode===2)tone=stripe>.26 ? tone*.26 : tone+.11;
+     else if(stripe>.77)tone=tone*.41;
+     if(abs(nz)<.26)tone=.06+.48*z;
+     if(x<.016||x>.984)tone=.9;
+    }else{
+     let wave=cos(tau*(u*p.bands+(p.mode===0?0:p.mode===2?3:1)*v));
+     if(p.mode===0||p.mode===1)tone=tone*.78+(wave>.15?.23:-.17);
+     if(p.mode===2)tone=tone*.86+(wave<-.25?-.24:.15);
+     if(p.mode===3)tone=.82*tone+.2*pow(max(0,cos(tau*(v*p.ridges+u*p.twist))),.4);
+     tone+=.055*sin(tau*u*p.bands)
+    }
+    const C=lut[floor(1024*clamp(tone))];let idx4=idx*4;
+    pixels[idx4]=C[0];pixels[idx4+1]=C[1];pixels[idx4+2]=C[2];pixels[idx4+3]=255
+   }
+  };
+  for(let i=0;i<Nu;i++)for(let j=0;j<Nv;j++){
+   let k=i*(Nv+1)+j,a=mesh[k],b=mesh[k+Nv+1],c=mesh[k+Nv+2],e=mesh[k+1];tri(a,b,c);tri(a,c,e)
+  }
+  ctx.putImageData(im,0,0);g.drawImage(canvas,-W/s/2,-Ht/s/2,W/s,Ht/s);
+
+ }else if(d.family===6){
+  const u=p.offset*.77,R=p.size,B=268;
+  let points=[];
+  for(let i=0;i<120;i++){
+   let t=i*tau/120;
+   points.push(rot(-u+cos(t)*B,sin(t)*B,p.angle),rot(u+cos(t)*R,sin(t)*R,p.angle))
+  }
+  fit(g,points,800,606);g.rotate(p.angle);
+  const c=rev?A:(d.colour===1||d.colour===3?S:A);
+  dot(-u,0,B,ramp(-u,-B,-u,B,I,I,c));
+  dot(u,0,R,ramp(u,-R,u,R,c,L,I));
+  for(let j=0;j<2;j++){
+   g.save();
+   const x=j?u:-u,r=j?R:B;dot(x,0,r);g.clip();
+   if(p.mode===2)g.rotate(j?PI/2:0);
+   const pitch=2*B/p.count;
+   for(let i=-p.count;i<p.count;i++){
+    let y=i*pitch,thick=pitch*clamp(.48+.41*sin(PI*y/B+p.phase));
+    const pt=(t,f)=>[t*B*2,y+f*thick+p.warp*B*sin(t*PI+p.phase)*(1-abs(y/B)*.5)];
+    trace(120,t=>t<.5?pt(t*4-1,0):pt(3-t*4,1));fill(j?I:P)
+   }
+   g.restore()
+  }
+  g.save();dot(-u,0,B);g.clip();dot(u,0,R);g.clip();
+  g.fillStyle=ramp(-u,-R,u,R,I,p.mode===1?I:c,I);g.fillRect(-B,-B,B*2,B*2);
+  if(p.mode!==1){
+   for(let i=0;i<14;i++){dot(0,0,(i+1)*20);stroke(P,6)}
+  }else ball(0,0,(B+R-2*u)/2.34,L,c,D);
+  g.restore()
+ }else if(d.family===8){
+  const n=rng(d.seed^3979),R=308;
+  const night=rev?mix(P,'#130818',.74):I,fire=rev?A:(d.colour===1||d.colour===3?S:d.colour===0?S:A);
+  const gold=rev?I:L;
+  dot(0,0,R);g.clip();
+  const sky=p.style===2?mix(night,P,.22):night;
+  g.fillStyle=ramp(0,-R,0,R*.4,sky,[.38,sky],p.style===1?P:fire,gold);g.fillRect(-R,-R,2*R,2*R);
+  for(let i=0;i<310;i++){
+   let x=(n()*2-1)*R,y=(n()*1.23-1)*R;
+   dot(x,y,n()**5*1.7+.42,gold)
+  }
+  for(let j=0;j<p.beams;j++){
+   let x=(n()*1.6-.8)*R,y=(n()*.72-.9)*R,l=n()*120+40;
+   g.beginPath();g.moveTo(x,y);g.lineTo(x+l,y-l*.57);stroke(ramp(x,y,x+l,y-l*.57,gold,gold+'00'),1.8);
+   dot(x,y,2.45,gold)
+  }
+  const x=p.x*R,y=p.height*R,r=p.r*R;
+  dot(x,y,r,ramp(x,y-r,x,y+r,gold,p.style===2?gold:fire,p.style===0?M:night));
+  if(p.style===2){
+   dot(x+r*.24,y-r*.16,r*.88,rad(x+r*.21,y-r*.08,r,night,night,mix(night,P,.81)))
+  }
+  if(p.style===0)for(let j=0;j<3;j++){dot(x,y,r+11+j*11);stroke(gold,2-j*.5)}
+  for(let j=0;j<p.layers;j++){
+   let u=j/(p.layers-1),base=R*(-.08+.91*u),wave=p.peaks,phase=n()*tau;
+   const heights=Array.from({length:1025},(_,i)=>base-R*(.18*cos(i/1024*wave*PI+phase)+.12*sin(i/1024*9+phase)+.08*cos(4*i/1024+phase)));
+   for(let h=128,a=68*p.shimmer;h>=1024/2**(p.terrain+2);h/=2,a*=.57){
+    for(let i=h;i<1024;i+=2*h)heights[i]=(heights[i-h]+heights[i+h])*.5+(n()-.5)*a
+   }
+   const top=t=>{let step=1024/2**(p.terrain+2);return [2*R*t-R,heights[Math.round(t*1024/step)*step]]};
+   trace(2**(p.terrain+2),top);g.lineTo(R,R);g.lineTo(-R,R);g.closePath();
+   fill(ramp(0,base-100,0,base+162,night,[.38,mix(night,fire,(1-u)*.3)],j===p.layers-1?night:mix(fire,gold,.34)));
+   trace(2**(p.terrain+2),top);stroke(mix(gold,fire,u),2.1);
+  }
+ }else if(d.family===7){
+  const rows=[],bounds=[];
+  for(let i=0;i<=p.rows;i++){
+   const k=i/p.rows;
+   let sheet=t=>{
+    const f=t*tau*p.freq+p.phase+k*p.shift;
+    let x=(t-.5)*586+(k-.5)*201+p.amp*.28*cos(f);
+    let y=(k-.5)*391-118*(t-.5)+p.amp*(sin(f)+p.harm*cos(f*1.83-k*4))*(.21+.79*sin(t*PI));
+    return rot(x,y,p.angle)
+   };
+   for(let j=0;j<=100;j++)bounds.push(sheet(j/100));
+   rows.push(sheet)
+  }
+  fit(g,bounds,824,603,12);
+  for(let i=0;i<=p.rows;i++){
+   const k=i/p.rows,f=rows[i],b=rows[min(i+1,p.rows)];
+   const a=rev?P:p.mode===2?mix(A,I,k):I,c=rev?I:p.mode===0?mix(A,S,k):P;
+   trace(300,t=>t<=.5?f(t*2):b(2-2*t));
+   fill(ramp(...f(0),...f(1),a,c,a,A,a));
+   trace(200,f);stroke(rev?P:p.mode===1?A:I,8);
+   trace(200,f);stroke(rev?mix(I,A,k):p.mode===1?I:L,3.5)
+  }
+ }
+ g.restore()
+}
+
+function grain(g,d){
+ const W=g.canvas.width,H=g.canvas.height,im=g.getImageData(0,0,W,H),a=im.data;
+ const {seed,amplitude}=d.effect.grain,rand=rng(seed);
+ let grid=Float32Array.from({length:Math.ceil(W/3)*Math.ceil(H/3)},()=>rand()-.5);
+ let str=Math.ceil(W/3);
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+  let j=(y*W+x)*4;
+  let f=(rand()+rand()-1)*.86+grid[floor(x/3)+floor(y/3)*str]*.51;
+  let tone=amplitude*f;
+  a[j]+=tone;a[j+1]+=tone;a[j+2]+=tone
+ }
+ g.putImageData(im,0,0)
+}
+function letterpress(g,d){
+ const ink=d.inkHex;
+ function write(str,x,y,sz,w,style='mono',align='left'){
+  g.font='bold '+sz+'px '+(style==='mono'?'monospace':'Arial');g.textAlign=align;
+  g.letterSpacing=style==='mono'?'1px':(-sz*.071)+'px';g.fillStyle=ink;g.fillText(str,x,y,w)
+ }
+ for(let k=0;k<4;k++){g.strokeStyle=ink;g.lineWidth=3.8;g.beginPath();g.arc(69,53,5+6*k,0,Math.PI*2);g.stroke()}
+ write(d.festival?'TGA  /  FESTIVAL EDITION':'TGA  /  '+(genres.find(v=>v.genre===d.genre)?.short||'DJ SET').toUpperCase(),113,66,30,670);
+ write('Nº '+d.number,954,66,30,174,'mono','right');
+ if(d.artist.length<18)write(d.artist,38,874,149,915,'title');
+ else{
+  const words=d.artist.split(' ');let best=1,score=Infinity;
+  for(let j=1;j<words.length;j++){
+    let left=words.slice(0,j).join(' '),right=words.slice(j).join(' ');
+    let weight=Math.abs(left.length-right.length)-(['&','b2b','ft'].includes(words[j])?6:0);
+    if(weight<score){score=weight;best=j}
+  }
+  write(words.slice(0,best).join(' '),42,794,85,909,'title');
+  write(words.slice(best).join(' '),42,879,85,909,'title')
+ }
+ g.fillStyle=ink;g.fillRect(46,909,908,4);
+ write(d.caption.toUpperCase(),46,962,31,570);write(d.festival||/^\d{4}$/.test(d.code)?d.code.toUpperCase():'DJ SET',954,962,31,303,'mono','right')
+}
+
+function sleeve(g,d,quick=false){
+ g.save();g.scale(g.canvas.width/1000,g.canvas.height/1000);
+ g.fillStyle=d.backgroundHex;g.fillRect(0,0,1000,1000);
+ design(g,d);
+ letterpress(g,d);
+ if(!quick)grain(g,d);
+ g.restore()
+}
+globalThis.Print03={sleeve,design,revise,params,hashId,rng,families,genres,inks};
+})();

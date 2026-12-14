@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The Groove Archive · Airbrush 08</title>
+<style>
+*{box-sizing:border-box}body{max-width:1180px;background:#181619;color:#fff0d9;margin:auto;padding:28px 34px;font-family:Arial,sans-serif}
+header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+small,footer,select{font:12px monospace;letter-spacing:.07em;color:#ffad7e;text-transform:uppercase}
+h1{font: bold 42px Georgia,serif;letter-spacing:-.05em;margin:4px 0 16px}
+select{background:#272429;border:1px solid #6e6361;padding:9px;color:inherit}
+main{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+article{border-top:1px solid #655e5b;padding-top:12px}
+h2{font:bold clamp(15px,1.9vw,22px) Georgia,serif;letter-spacing:-.035em;margin:3px 0 10px}
+a{display:grid;place-items:center;aspect-ratio:1;background:var(--paper,#272429);margin-bottom:8px}a:hover{outline:2px solid #ffad7e}
+img{width:93%;height:93%;object-fit:contain;min-height:0;min-width:0}
+.source{aspect-ratio:1.75;background:#0b0a0c}.source img{width:100%;height:100%;object-fit:cover}
+.thumb{background:#f4ebde;aspect-ratio:2.08;display:flex;align-items:center;justify-content:space-evenly}.thumb img{width:96px;height:96px}.thumb img+img{width:48px;height:48px}
+footer{padding-top:10px;color:#dfcdb9}
+@media(max-width:770px){main{grid-template-columns:repeat(2,minmax(0,1fr))}body{padding:10px}h1{font-size:30px}.thumb {aspect-ratio:auto;height:110px}.thumb img{max-width:55%}nav{padding-bottom:10px}h2{min-height:34px}}
+</style>
+<header><div><small>The Groove Archive &nbsp; / &nbsp; Sleeve Lab 08</small><h1>Airbrush studies</h1></div><nav><label for="paper">Paper</label><select id="paper" onchange="document.documentElement.style.setProperty('--paper',this.value)"><option value="#272429">Carbon</option><option value="#3534a2">Ultramarine</option><option value="#154937">Pine</option><option value="#d6e861">Chartreuse</option><option value="#f394ba">Peony</option><option value="#9dd2e8">Glacier</option><option value="#f8ca45">Marigold</option><option value="#ad91f7">Iris</option><option value="#ff6039">Vermilion</option></select></nav></header>
+<main><article><small>Hubble 04</small><h2>Pillars of Creation</h2><a class="source" href="../Space-References/hubble/004-heic1501a.jpg"><img src="../Space-References/hubble/004-heic1501a.jpg" alt="Source 1"></a><a href="art/H04-Pillars.png"><img alt="H04-Pillars" src="art/H04-Pillars.png"></a><div class="thumb"><img src="art/H04-Pillars.png" alt=""><img src="art/H04-Pillars.png" alt=""></div></article><article><small>Hubble 15</small><h2>Saturn</h2><a class="source" href="../Space-References/hubble/015-heic1917a.jpg"><img src="../Space-References/hubble/015-heic1917a.jpg" alt="Source 2"></a><a href="art/H15-Saturn.png"><img alt="H15-Saturn" src="art/H15-Saturn.png"></a><div class="thumb"><img src="art/H15-Saturn.png" alt=""><img src="art/H15-Saturn.png" alt=""></div></article><article><small>Chandra 2023</small><h2>Crab Nebula</h2><a class="source" href="../Space-References/chandra/2023-crabx.jpg"><img src="../Space-References/chandra/2023-crabx.jpg" alt="Source 3"></a><a href="art/C23-Crab.png"><img alt="C23-Crab" src="art/C23-Crab.png"></a><div class="thumb"><img src="art/C23-Crab.png" alt=""><img src="art/C23-Crab.png" alt=""></div></article><article><small>Webb 42</small><h2>Deep field</h2><a class="source" href="../Space-References/webb/042-potm2507a.jpg"><img src="../Space-References/webb/042-potm2507a.jpg" alt="Source 4"></a><a href="art/W42-Deep-field.png"><img alt="W42-Deep-field" src="art/W42-Deep-field.png"></a><div class="thumb"><img src="art/W42-Deep-field.png" alt=""><img src="art/W42-Deep-field.png" alt=""></div></article></main><footer><span>One prompt &nbsp; / &nbsp; four photographs</span><span>Ivory proofs &nbsp; / &nbsp; 96 + 48 px</span></footer>

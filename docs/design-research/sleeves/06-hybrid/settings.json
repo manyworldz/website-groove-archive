@@ -1,0 +1,646 @@
+{
+  "templates": [
+    {
+      "genre": "Disco & Funky House",
+      "short": "Disco",
+      "colour": 0,
+      "palette": "Vermilion",
+      "backgroundHex": "#ff6039",
+      "inkHex": "#411917",
+      "accentHex": "#ffb8a6",
+      "spotHex": "#ffed97"
+    },
+    {
+      "genre": "Trance & High Energy Rave",
+      "short": "Trance",
+      "colour": 1,
+      "palette": "Iris",
+      "backgroundHex": "#ad91f7",
+      "inkHex": "#241151",
+      "accentHex": "#f2e8ff",
+      "spotHex": "#ff6838"
+    },
+    {
+      "genre": "Chill & Organic Electronica",
+      "short": "Chill",
+      "colour": 3,
+      "palette": "Glacier",
+      "backgroundHex": "#9dd2e8",
+      "inkHex": "#192354",
+      "accentHex": "#f5ffd7",
+      "spotHex": "#ff5231"
+    },
+    {
+      "genre": "Classic House & Garage",
+      "short": "Classic house",
+      "colour": 2,
+      "palette": "Marigold",
+      "backgroundHex": "#f8ca45",
+      "inkHex": "#113c32",
+      "accentHex": "#f56b36",
+      "spotHex": "#fffaaf"
+    },
+    {
+      "genre": "Melodic House & Techno",
+      "short": "Melodic",
+      "colour": 7,
+      "palette": "Ultramarine",
+      "backgroundHex": "#3534a2",
+      "inkHex": "#f6e8c2",
+      "accentHex": "#f8969d",
+      "spotHex": "#ff5737"
+    },
+    {
+      "genre": "Breaks & Experimental",
+      "short": "Breaks",
+      "colour": 5,
+      "palette": "Chartreuse",
+      "backgroundHex": "#d6e861",
+      "inkHex": "#143e33",
+      "accentHex": "#fd8648",
+      "spotHex": "#fffaab"
+    },
+    {
+      "genre": "Pop Edits & Party Remixes",
+      "short": "Pop",
+      "colour": 4,
+      "palette": "Peony",
+      "backgroundHex": "#f394ba",
+      "inkHex": "#5c142f",
+      "accentHex": "#ffe0ac",
+      "spotHex": "#fb4339"
+    },
+    {
+      "genre": "Hard & Driving Techno",
+      "short": "Techno",
+      "colour": 8,
+      "palette": "Carbon",
+      "backgroundHex": "#272429",
+      "inkHex": "#ffd4ad",
+      "accentHex": "#ff6b45",
+      "spotHex": "#fff5dc"
+    },
+    {
+      "genre": "Minimal & Deep House",
+      "short": "Minimal",
+      "colour": 6,
+      "palette": "Pine",
+      "backgroundHex": "#154937",
+      "inkHex": "#ddf080",
+      "accentHex": "#fe9b69",
+      "spotHex": "#fff2c2"
+    }
+  ],
+  "proofs": [
+    {
+      "number": "002",
+      "id": "3271999e-5402-4597-8377-4bf929df2f71",
+      "genre": "Trance & High Energy Rave",
+      "artist": "KI/KI",
+      "caption": "AVA Festival",
+      "code": "2024",
+      "short": "Trance",
+      "colour": 1,
+      "palette": "Iris",
+      "backgroundHex": "#ad91f7",
+      "inkHex": "#241151",
+      "accentHex": "#f2e8ff",
+      "spotHex": "#ff6838",
+      "art": "Singularity",
+      "source": "art/Singularity.png",
+      "treatment": "Full colour",
+      "scale": 1,
+      "effect": {
+        "version": "TGA-Hybrid-01",
+        "width": 1200,
+        "height": 1200,
+        "grain": {
+          "type": "two-scale screenprint",
+          "amplitude": 31,
+          "seed": 3831172901,
+          "layer": "entire print"
+        },
+        "fit": "alpha bounding box, optical centring",
+        "artistSize": "single line",
+        "artBox": [
+          78,
+          94,
+          844,
+          612
+        ]
+      },
+      "placement": {
+        "left": 138.3045206441763,
+        "top": 62.5866177818516,
+        "scale": 0.5609532538955087,
+        "sourceWidth": 1312,
+        "sourceHeight": 1199
+      },
+      "file": "sleeves/TGA-002-Singularity-Full-colour.webp"
+    },
+    {
+      "number": "030",
+      "id": "c9a0b411-a059-44e3-9647-4672fdf87b84",
+      "genre": "Hard & Driving Techno",
+      "artist": "ANNĒ",
+      "caption": "WORK Warehouse",
+      "code": "Techno",
+      "short": "Techno",
+      "colour": 8,
+      "palette": "Carbon",
+      "backgroundHex": "#272429",
+      "inkHex": "#ffd4ad",
+      "accentHex": "#ff6b45",
+      "spotHex": "#fff5dc",
+      "art": "Supernova",
+      "source": "art/Supernova.png",
+      "treatment": "Full colour",
+      "scale": 1,
+      "effect": {
+        "version": "TGA-Hybrid-01",
+        "width": 1200,
+        "height": 1200,
+        "grain": {
+          "type": "two-scale screenprint",
+          "amplitude": 31,
+          "seed": 2001122815,
+          "layer": "entire print"
+        },
+        "fit": "alpha bounding box, optical centring",
+        "artistSize": "single line",
+        "artBox": [
+          78,
+          94,
+          844,
+          612
+        ]
+      },
+      "placement": {
+        "left": 180.92394587317628,
+        "top": 85.44407894736838,
+        "scale": 0.5032894736842105,
+        "sourceWidth": 1254,
+        "sourceHeight": 1254
+      },
+      "file": "sleeves/TGA-030-Supernova-Full-colour.webp"
+    },
+    {
+      "number": "019",
+      "id": "c57bb2f2-f809-45dc-9a23-0cb387d36c11",
+      "genre": "Chill & Organic Electronica",
+      "artist": "Bonobo",
+      "caption": "DGTL Amsterdam",
+      "code": "2023",
+      "short": "Chill",
+      "colour": 3,
+      "palette": "Glacier",
+      "backgroundHex": "#9dd2e8",
+      "inkHex": "#192354",
+      "accentHex": "#f5ffd7",
+      "spotHex": "#ff5231",
+      "art": "Wayfarer",
+      "source": "art/Wayfarer.png",
+      "treatment": "Full colour",
+      "scale": 1,
+      "effect": {
+        "version": "TGA-Hybrid-01",
+        "width": 1200,
+        "height": 1200,
+        "grain": {
+          "type": "two-scale screenprint",
+          "amplitude": 31,
+          "seed": 2865843107,
+          "layer": "entire print"
+        },
+        "fit": "alpha bounding box, optical centring",
+        "artistSize": "single line",
+        "artBox": [
+          78,
+          94,
+          844,
+          612
+        ]
+      },
+      "placement": {
+        "left": 149.0783490788851,
+        "top": 47.35537190082641,
+        "scale": 0.5619834710743802,
+        "sourceWidth": 1254,
+        "sourceHeight": 1254
+      },
+      "file": "sleeves/TGA-019-Wayfarer-Full-colour.webp"
+    },
+    {
+      "number": "002",
+      "id": "3271999e-5402-4597-8377-4bf929df2f71",
+      "genre": "Trance & High Energy Rave",
+      "artist": "KI/KI",
+      "caption": "AVA Festival",
+      "code": "2024",
+      "short": "Trance",
+      "colour": 1,
+      "palette": "Iris",
+      "backgroundHex": "#ad91f7",
+      "inkHex": "#241151",
+      "accentHex": "#f2e8ff",
+      "spotHex": "#ff6838",
+      "art": "Singularity",
+      "source": "art/Singularity.png",
+      "treatment": "Genre ink",
+      "scale": 1,
+      "effect": {
+        "version": "TGA-Hybrid-01",
+        "width": 1200,
+        "height": 1200,
+        "grain": {
+          "type": "two-scale screenprint",
+          "amplitude": 31,
+          "seed": 3831172901,
+          "layer": "entire print"
+        },
+        "fit": "alpha bounding box, optical centring",
+        "artistSize": "single line",
+        "artBox": [
+          78,
+          94,
+          844,
+          612
+        ]
+      },
+      "placement": {
+        "left": 138.3045206441763,
+        "top": 62.5866177818516,
+        "scale": 0.5609532538955087,
+        "sourceWidth": 1312,
+        "sourceHeight": 1199
+      },
+      "file": "sleeves/TGA-002-Singularity-Genre-ink.webp"
+    },
+    {
+      "number": "030",
+      "id": "c9a0b411-a059-44e3-9647-4672fdf87b84",
+      "genre": "Hard & Driving Techno",
+      "artist": "ANNĒ",
+      "caption": "WORK Warehouse",
+      "code": "Techno",
+      "short": "Techno",
+      "colour": 8,
+      "palette": "Carbon",
+      "backgroundHex": "#272429",
+      "inkHex": "#ffd4ad",
+      "accentHex": "#ff6b45",
+      "spotHex": "#fff5dc",
+      "art": "Supernova",
+      "source": "art/Supernova.png",
+      "treatment": "Genre ink",
+      "scale": 1,
+      "effect": {
+        "version": "TGA-Hybrid-01",
+        "width": 1200,
+        "height": 1200,
+        "grain": {
+          "type": "two-scale screenprint",
+          "amplitude": 31,
+          "seed": 2001122815,
+          "layer": "entire print"
+        },
+        "fit": "alpha bounding box, optical centring",
+        "artistSize": "single line",
+        "artBox": [
+          78,
+          94,
+          844,
+          612
+        ]
+      },
+      "placement": {
+        "left": 180.92394587317628,
+        "top": 85.44407894736838,
+        "scale": 0.5032894736842105,
+        "sourceWidth": 1254,
+        "sourceHeight": 1254
+      },
+      "file": "sleeves/TGA-030-Supernova-Genre-ink.webp"
+    },
+    {
+      "number": "019",
+      "id": "c57bb2f2-f809-45dc-9a23-0cb387d36c11",
+      "genre": "Chill & Organic Electronica",
+      "artist": "Bonobo",
+      "caption": "DGTL Amsterdam",
+      "code": "2023",
+      "short": "Chill",
+      "colour": 3,
+      "palette": "Glacier",
+      "backgroundHex": "#9dd2e8",
+      "inkHex": "#192354",
+      "accentHex": "#f5ffd7",
+      "spotHex": "#ff5231",
+      "art": "Wayfarer",
+      "source": "art/Wayfarer.png",
+      "treatment": "Genre ink",
+      "scale": 1,
+      "effect": {
+        "version": "TGA-Hybrid-01",
+        "width": 1200,
+        "height": 1200,
+        "grain": {
+          "type": "two-scale screenprint",
+          "amplitude": 31,
+          "seed": 2865843107,
+          "layer": "entire print"
+        },
+        "fit": "alpha bounding box, optical centring",
+        "artistSize": "single line",
+        "artBox": [
+          78,
+          94,
+          844,
+          612
+        ]
+      },
+      "placement": {
+        "left": 149.0783490788851,
+        "top": 47.35537190082641,
+        "scale": 0.5619834710743802,
+        "sourceWidth": 1254,
+        "sourceHeight": 1254
+      },
+      "file": "sleeves/TGA-019-Wayfarer-Genre-ink.webp"
+    },
+    {
+      "number": "002",
+      "id": "3271999e-5402-4597-8377-4bf929df2f71",
+      "genre": "Trance & High Energy Rave",
+      "artist": "KI/KI",
+      "caption": "AVA Festival",
+      "code": "2024",
+      "short": "Trance",
+      "colour": 1,
+      "palette": "Iris",
+      "backgroundHex": "#ad91f7",
+      "inkHex": "#241151",
+      "accentHex": "#f2e8ff",
+      "spotHex": "#ff6838",
+      "art": "Singularity",
+      "source": "art/Singularity.png",
+      "treatment": "Duotone",
+      "scale": 1,
+      "effect": {
+        "version": "TGA-Hybrid-01",
+        "width": 1200,
+        "height": 1200,
+        "grain": {
+          "type": "two-scale screenprint",
+          "amplitude": 31,
+          "seed": 3831172901,
+          "layer": "entire print"
+        },
+        "fit": "alpha bounding box, optical centring",
+        "artistSize": "single line",
+        "artBox": [
+          78,
+          94,
+          844,
+          612
+        ]
+      },
+      "placement": {
+        "left": 138.3045206441763,
+        "top": 62.5866177818516,
+        "scale": 0.5609532538955087,
+        "sourceWidth": 1312,
+        "sourceHeight": 1199
+      },
+      "file": "sleeves/TGA-002-Singularity-Duotone.webp"
+    },
+    {
+      "number": "030",
+      "id": "c9a0b411-a059-44e3-9647-4672fdf87b84",
+      "genre": "Hard & Driving Techno",
+      "artist": "ANNĒ",
+      "caption": "WORK Warehouse",
+      "code": "Techno",
+      "short": "Techno",
+      "colour": 8,
+      "palette": "Carbon",
+      "backgroundHex": "#272429",
+      "inkHex": "#ffd4ad",
+      "accentHex": "#ff6b45",
+      "spotHex": "#fff5dc",
+      "art": "Supernova",
+      "source": "art/Supernova.png",
+      "treatment": "Duotone",
+      "scale": 1,
+      "effect": {
+        "version": "TGA-Hybrid-01",
+        "width": 1200,
+        "height": 1200,
+        "grain": {
+          "type": "two-scale screenprint",
+          "amplitude": 31,
+          "seed": 2001122815,
+          "layer": "entire print"
+        },
+        "fit": "alpha bounding box, optical centring",
+        "artistSize": "single line",
+        "artBox": [
+          78,
+          94,
+          844,
+          612
+        ]
+      },
+      "placement": {
+        "left": 180.92394587317628,
+        "top": 85.44407894736838,
+        "scale": 0.5032894736842105,
+        "sourceWidth": 1254,
+        "sourceHeight": 1254
+      },
+      "file": "sleeves/TGA-030-Supernova-Duotone.webp"
+    },
+    {
+      "number": "019",
+      "id": "c57bb2f2-f809-45dc-9a23-0cb387d36c11",
+      "genre": "Chill & Organic Electronica",
+      "artist": "Bonobo",
+      "caption": "DGTL Amsterdam",
+      "code": "2023",
+      "short": "Chill",
+      "colour": 3,
+      "palette": "Glacier",
+      "backgroundHex": "#9dd2e8",
+      "inkHex": "#192354",
+      "accentHex": "#f5ffd7",
+      "spotHex": "#ff5231",
+      "art": "Wayfarer",
+      "source": "art/Wayfarer.png",
+      "treatment": "Duotone",
+      "scale": 1,
+      "effect": {
+        "version": "TGA-Hybrid-01",
+        "width": 1200,
+        "height": 1200,
+        "grain": {
+          "type": "two-scale screenprint",
+          "amplitude": 31,
+          "seed": 2865843107,
+          "layer": "entire print"
+        },
+        "fit": "alpha bounding box, optical centring",
+        "artistSize": "single line",
+        "artBox": [
+          78,
+          94,
+          844,
+          612
+        ]
+      },
+      "placement": {
+        "left": 149.0783490788851,
+        "top": 47.35537190082641,
+        "scale": 0.5619834710743802,
+        "sourceWidth": 1254,
+        "sourceHeight": 1254
+      },
+      "file": "sleeves/TGA-019-Wayfarer-Duotone.webp"
+    },
+    {
+      "number": "002",
+      "id": "3271999e-5402-4597-8377-4bf929df2f71",
+      "genre": "Trance & High Energy Rave",
+      "artist": "KI/KI",
+      "caption": "AVA Festival",
+      "code": "2024",
+      "colour": 1,
+      "family": 9,
+      "seed": 1202,
+      "backgroundHex": "#ad91f7",
+      "inkHex": "#241151",
+      "accentHex": "#f2e8ff",
+      "spotHex": "#ff6838",
+      "palette": "Iris",
+      "effect": {
+        "version": "TGA-5.0",
+        "formula": "Gravity",
+        "seed": 1202,
+        "parameters": {
+          "angle": -0.2934556038165465,
+          "phase": 0.23353257355763785,
+          "hand": 1,
+          "core": 159.7950470522046,
+          "tilt": 0.12203457773663104,
+          "width": 399.01204020227306,
+          "warp": 1.1173787063499911,
+          "knots": 7,
+          "flare": 0.3233317064563744
+        },
+        "grain": {
+          "type": "two-scale screenprint",
+          "amplitude": 31,
+          "seed": 3831172901,
+          "layer": "entire print"
+        },
+        "width": 1200,
+        "height": 1200,
+        "format": "image/webp",
+        "quality": 0.91
+      },
+      "art": "Gravity",
+      "treatment": "Formula",
+      "file": "sleeves/TGA-002-Gravity-Formula.webp"
+    },
+    {
+      "number": "030",
+      "id": "c9a0b411-a059-44e3-9647-4672fdf87b84",
+      "genre": "Hard & Driving Techno",
+      "artist": "ANNĒ",
+      "caption": "WORK Warehouse",
+      "code": "Techno",
+      "colour": 8,
+      "family": 14,
+      "seed": 856,
+      "backgroundHex": "#272429",
+      "inkHex": "#ffd4ad",
+      "accentHex": "#ff6b45",
+      "spotHex": "#fff5dc",
+      "palette": "Carbon",
+      "effect": {
+        "version": "TGA-5.0",
+        "formula": "Corona",
+        "seed": 856,
+        "parameters": {
+          "angle": -2.21886825249996,
+          "phase": 0.7934171751814766,
+          "hand": -1,
+          "radius": 150.47510900022462,
+          "lobes": 6,
+          "twist": 0.3503516821516678,
+          "spikes": 109,
+          "gap": 0.039986788933165374
+        },
+        "grain": {
+          "type": "two-scale screenprint",
+          "amplitude": 31,
+          "seed": 2001122815,
+          "layer": "entire print"
+        },
+        "width": 1200,
+        "height": 1200,
+        "format": "image/webp",
+        "quality": 0.91
+      },
+      "art": "Corona",
+      "treatment": "Formula",
+      "file": "sleeves/TGA-030-Corona-Formula.webp"
+    },
+    {
+      "number": "019",
+      "id": "c57bb2f2-f809-45dc-9a23-0cb387d36c11",
+      "genre": "Chill & Organic Electronica",
+      "artist": "Bonobo",
+      "caption": "DGTL Amsterdam",
+      "code": "2023",
+      "colour": 3,
+      "family": 5,
+      "seed": 984,
+      "backgroundHex": "#9dd2e8",
+      "inkHex": "#192354",
+      "accentHex": "#f5ffd7",
+      "spotHex": "#ff5231",
+      "palette": "Glacier",
+      "effect": {
+        "version": "TGA-5.0",
+        "formula": "Halo",
+        "seed": 984,
+        "parameters": {
+          "angle": -0.7235094319772907,
+          "phase": 1.3428077768080937,
+          "hand": -1,
+          "rings": 5,
+          "tilt": 0.24134033066965638,
+          "planet": 0.5101313024973497,
+          "gap": 0.05211229283083231,
+          "bands": 14,
+          "light": 0.35559720772318526,
+          "satellites": 2,
+          "shadow": 0.36140283183660354
+        },
+        "grain": {
+          "type": "two-scale screenprint",
+          "amplitude": 31,
+          "seed": 2865843107,
+          "layer": "entire print"
+        },
+        "width": 1200,
+        "height": 1200,
+        "format": "image/webp",
+        "quality": 0.91
+      },
+      "art": "Halo",
+      "treatment": "Formula",
+      "file": "sleeves/TGA-019-Halo-Formula.webp"
+    }
+  ]
+}

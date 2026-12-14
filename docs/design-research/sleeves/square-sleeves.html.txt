@@ -1,0 +1,291 @@
+<!doctype html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Square sleeve study</title>
+<div id="tg-proof">
+ <section class="bench" aria-label="The Groove Archive sleeve treatments">
+  <header><span class="brand"><i></i>The Groove Archive</span><span class="mono">Sleeve studies</span></header>
+  <div class="bar">
+   <nav aria-label="Art treatment">
+    <button data-mode="0" aria-pressed="true">House mix</button>
+    <button data-mode="1">Two inks</button>
+    <button data-mode="2">Full colour</button>
+    <button data-mode="3">Framed</button>
+    <button data-mode="4">Graphic</button>
+   </nav>
+   <button class="try" data-do="upload">Try your photo</button>
+   <input type="file" accept="image/jpeg,image/png,image/webp" hidden>
+  </div>
+  <div class="wall">
+   <section><div class="line"><h2>DJ sets</h2><span class="mono" data-label="0"></span></div><div class="rack" data-rack="0"></div></section>
+   <section><div class="line"><h2>Festival Editions</h2><span class="mono" data-label="1"></span></div><div class="rack" data-rack="1"></div></section>
+  </div>
+  <div class="work" hidden>
+   <div class="line"><button data-do="back">← All sleeves</button><span class="mono">Single sleeve</span></div>
+   <div class="proof">
+    <canvas class="big" width="1000" height="1000" aria-label="Selected sleeve proof"></canvas>
+    <div class="adjust">
+     <div class="line"><h2 id="tg-selected"></h2><div class="arrows"><button data-do="prev" aria-label="Previous sleeve">←</button><button data-do="next" aria-label="Next sleeve">→</button></div></div>
+     <div class="note"></div>
+     <div class="palette" aria-label="Ink and paper colours"></div>
+     <div class="params"></div>
+     <div class="line bottom"><button data-do="reset">Reset</button><button data-do="swap" class="try">Use my image</button></div>
+     <div class="mini"><canvas width="96" height="96"></canvas><canvas width="48" height="48"></canvas><span class="mono">96 / 48 px</span></div>
+    </div>
+   </div>
+  </div>
+  <div class="end"><span>Illustrative photos · Select a sleeve to adjust it</span><span class="mono">1 : 1</span></div>
+  <div class="error" role="alert"></div>
+ </section>
+</div>
+<style>
+#tg-proof{container-type:inline-size}
+#tg-proof *{box-sizing:border-box}
+#tg-proof [hidden]{display:none!important}
+#tg-proof .bench{--sheet:light-dark(#f5f0e5,#28231e);--color:light-dark(#251f1a,#fff6e5);--rule:color-mix(in srgb,var(--color) 23%,transparent);--quiet:color-mix(in srgb,var(--color) 72%,var(--sheet));--gutter:clamp(14px,3.8cqw,39px);color:var(--color);background:var(--sheet);font:500 14px/1.3 Arial,sans-serif}
+#tg-proof header,#tg-proof .line,#tg-proof .bar,#tg-proof nav,#tg-proof .brand,#tg-proof .end,#tg-proof .arrows,#tg-proof .palette,#tg-proof .mini{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#tg-proof header{padding:18px var(--gutter);border-bottom:1px solid var(--rule)}
+#tg-proof .brand{gap:9px;font:700 clamp(17px,2.4cqw,24px)/1 Georgia,serif;letter-spacing:-.06em}
+#tg-proof .brand i{width:30px;height:30px;display:block;border:2px solid currentColor;border-radius:50%;background:radial-gradient(circle,var(--color) 5%,var(--sheet) 6% 14%,var(--color) 15% 23%,transparent 24%),repeating-radial-gradient(circle,currentColor 0 1.6px,transparent 1.8px 3.2px)}
+#tg-proof .mono{font:600 11px/1.2 "Courier New",monospace;text-transform:uppercase;letter-spacing:.07em;color:var(--quiet);text-align:right}
+#tg-proof .bar{margin:18px var(--gutter) 0;flex-wrap:wrap}
+#tg-proof nav{justify-content:flex-start;gap:4px;flex-wrap:wrap}
+#tg-proof button{appearance:none;display:inline-flex;align-items:center;justify-content:center;min-height:36px;border-radius:40px;padding:8px 14px;font:600 13px/1.24 Arial,sans-serif;cursor:pointer;letter-spacing:-.02em;color:inherit;background:transparent;border:0;box-shadow:none}
+#tg-proof button:hover{background:var(--rule)}
+#tg-proof button[aria-pressed=true]{background:var(--color);color:var(--sheet)}
+#tg-proof .try,#tg-proof .arrows button{border:1px solid var(--rule)}
+#tg-proof .arrows{gap:6px}
+#tg-proof .arrows button{width:36px;font-size:17px}
+#tg-proof .wall,#tg-proof .work{padding:0 var(--gutter)}
+#tg-proof .wall section,#tg-proof .work{margin-top:22px}
+#tg-proof h2{color:inherit;margin:0;font:700 clamp(20px,2.6cqw,27px)/1 Georgia,serif;letter-spacing:-.055em}
+#tg-proof .line{margin:0 0 13px;flex-wrap:wrap}
+#tg-proof .rack{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.1cqw}
+#tg-proof .rack button{background:none;display:block;position:relative;min-width:0;min-height:0;border-radius:0;padding:0;transition:transform .18s;box-shadow:1px 3px 4px #25152826}
+#tg-proof .rack button:hover{transform:translateY(-3px)}
+#tg-proof canvas{display:block;width:100%;height:auto;aspect-ratio:1}
+#tg-proof .end{color:var(--quiet);margin:24px var(--gutter) 0;padding:16px 0;border-top:1px solid var(--rule);font-size:12px}
+#tg-proof .end .mono{white-space:nowrap}
+#tg-proof .proof{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:5cqw}
+#tg-proof .proof .big{box-shadow:1px 4px 8px #2b1f1b35}
+#tg-proof .adjust .line{margin-bottom:13px}
+#tg-proof .note{color:var(--quiet);font-size:13px}
+#tg-proof .mini,#tg-proof .palette{justify-content:flex-start;align-items:flex-end}
+#tg-proof .palette{margin:22px 0;gap:10px}
+#tg-proof .palette button{min-height:0;padding:0;width:30px;height:30px;border-radius:50%;background:linear-gradient(130deg,var(--a) 50%,var(--b) 50%);border:1px solid #0002}
+#tg-proof .palette button[aria-pressed=true]{outline:1.5px solid var(--color);outline-offset:3px}
+#tg-proof .mini{border-top:1px solid var(--rule);padding-top:16px;margin-top:18px}
+#tg-proof .mini canvas{width:96px}
+#tg-proof .mini canvas+canvas{width:48px}
+#tg-proof label{display:block;font-weight:600;margin-bottom:12px;font-size:13px}
+#tg-proof output{float:right;font-weight:400}
+#tg-proof input[type=range]{width:100%;accent-color:var(--color);margin:6px 0 0}
+#tg-proof .bottom{margin-top:18px}
+#tg-proof .error{padding-inline:var(--gutter)}
+@container(max-width:680px){
+ #tg-proof .proof{grid-template-columns:1fr}
+ #tg-proof .big{max-width:380px;margin:auto}
+ #tg-proof .bar{gap:6px}
+ #tg-proof button{font-size:12px;padding:8px 10px}
+ #tg-proof .bar nav{gap:0}
+ #tg-proof .rack{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+ #tg-proof .wall section{margin-top:18px}
+ #tg-proof header>.mono{display:none}
+ #tg-proof .wall .line{gap:6px}
+}
+@container(max-width:470px){
+ #tg-proof .rack{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ #tg-proof .rack button:last-child{grid-column:auto;width:100%}
+ #tg-proof .wall .mono{letter-spacing:0;font-size:11px}
+ #tg-proof .bar{align-items:flex-start;position:relative}
+ #tg-proof nav{display:grid;grid-template-columns:repeat(3,1fr);width:100%;gap:3px}
+ #tg-proof .bar>.try{position:absolute;bottom:0;right:0;width:33%}
+ #tg-proof .wall .line{align-items:baseline}
+ #tg-proof .bar button{font-size:12px;padding:7px 3px}
+}
+</style>
+<script>
+(()=>{
+const root=document.getElementById('tg-proof');
+
+const $=q=>root.querySelector(q),$$=q=>Array.from(root.querySelectorAll(q));
+const samples=[
+ ['Folamour','FLY OPEN AIR','2019','SoundCloud',1,0],
+ ['KI/KI','AVA FESTIVAL','2024','SoundCloud',1,1],
+ ['Barry Can’t Swim','O₂ ACADEMY','BRIXTON','YouTube',4/3,2],
+ ['Dekmantel','AMSTERDAM','NL','Festival',3/2,3],
+ ['AVA','BELFAST','UK','Festival',16/9,4],
+ ['Overbruggen','PLLEK','AMSTERDAM','Festival',16/9,5]
+];
+const palette=[['#411917','#ff6039','#ffdbc1','Vermilion'],['#211152','#aa92fa','#efe4fd','Violet'],['#123729','#f6c742','#fbebc5','Ochre'],['#251563','#bfa9ff','#ff5826','Lilac'],['#601531','#ff988d','#ffdc48','Coral'],['#103c32','#d3e959','#fb7a4b','Citron']];
+let mode=0,index=0,single=false;
+const defaults=i=>({color:i,strength:92,grain:17,zoom:100,x:50,y:[0,1,51,55,31,43][i],variation:0});
+const settings=samples.map((_,i)=>defaults(i)),owned=Array(6).fill(null),tau=Math.PI*2;
+const sheet=new Image();
+const methods=['House mix','Two inks','Full colour','Framed','Graphic'];
+const choice=i=>mode||((i<3||owned[i])?1:4);
+const rgb=h=>[1,3,5].map(j=>parseInt(h.slice(j,j+2),16));
+function disk(g,x,y,r,color){g.fillStyle=color;g.beginPath();g.arc(x,y,r,0,tau);g.fill()}
+function motif(g,i,ink,paper,accent,variant){
+ g.save();g.translate(500,410);g.rotate(-.27+variant*.44);
+ const shape=(i+variant)%6;
+ if(shape===3||shape===0){
+  if(shape===3)disk(g,106,-62,210,accent);
+  g.fillStyle=ink;
+  const n=shape===3?17:23;
+  for(let j=0;j<n;j++){
+   g.rotate(tau/n);g.beginPath();
+   if(shape===3){g.moveTo(0,0);g.bezierCurveTo(120,-5,255,-178,305,-71);g.bezierCurveTo(250,-120,110,96,0,0)}
+   else g.ellipse(145,0,170,32,.52,0,tau);
+   g.fill()
+  }
+  if(shape===0){
+   g.fillStyle=accent;
+   for(let j=0;j<n;j++){g.rotate(tau/n);g.beginPath();g.ellipse(94,0,115,21,.58,0,tau);g.fill()}
+  }
+  disk(g,0,0,66,shape===3?'#fff5b9':ink);disk(g,0,0,29,shape===3?ink:paper)
+ }else if(shape===4||shape===1){
+  disk(g,0,0,shape===4?264:220,accent);
+  g.strokeStyle=ink;g.lineWidth=shape===4?10:7;
+  for(let j=0;j<24;j++){
+   g.rotate(shape===4?Math.PI/24:.095);g.beginPath();g.ellipse(0,0,309,shape===4?101:55+j*6,0,0,tau);g.stroke()
+  }
+  disk(g,0,0,55,paper);disk(g,0,0,25,ink)
+ }else{
+  g.rotate(.27);
+  for(let j=0;j<4;j++){
+   g.rotate(tau/4);disk(g,134,134,161,ink);disk(g,165,165,91,accent);disk(g,188,188,49,paper);
+   if(shape===2)disk(g,185,185,29,ink)
+  }
+ }
+ g.restore()
+}
+function photograph(g,i,kind,ink,paper){
+ const p=settings[i],src=owned[i]||sheet;
+ const sx=owned[i]?0:512*(i%3)+3,sy=owned[i]?0:(i>2?512:0)+3;
+ const sw=owned[i]?src.naturalWidth:506,sh=owned[i]?src.naturalHeight:506;
+ const box=[46,102,908,611];
+ if(kind===3){
+  const ratio=owned[i]?sw/sh:samples[i][4];
+  const w=Math.min(908,611*ratio),h=w/ratio;
+  const imgH=owned[i]?sh:sw/ratio;
+  g.drawImage(src,sx,sy+(sh-imgH)/2,sw,imgH,500-w/2,407-h/2,w,h);
+  return
+ }
+ const [x,y,w,h]=box;
+ const scale=Math.max(w/sw,h/sh)*p.zoom/100;
+ g.drawImage(src,sx+(sw-w/scale)*p.x/100,sy+(sh-h/scale)*p.y/100,w/scale,h/scale,x,y,w,h);
+ if(kind===2)return;
+ const pix=g.getImageData(x,y,w,h),a=pix.data;
+ const dark=rgb(ink),light=rgb(paper),hist=new Uint32Array(256),v=new Uint8Array(a.length/4);
+ for(let j=0;j<a.length;j+=4){
+  const l=(a[j]*.28+a[j+1]*.6+a[j+2]*.12)|0;hist[l]++;v[j/4]=l
+ }
+ const pct=q=>{let total=0;for(let j=0;j<256;j++){total+=hist[j];if(total>=q*v.length)return j}return 255};
+ const lo=pct(.04),hi=pct(.96),span=Math.max(42,hi-lo);
+ const strength=p.strength/100;
+ const trig=Array.from({length:36},(_,k)=>Math.sin(k*tau/9));
+ for(let row=0;row<h;row++)for(let col=0;col<w;col++){
+  const j=row*w+col,k=j*4;
+  let t=(v[j]-lo)/span;
+  const dot=(trig[(col+row)%9]+trig[(col-row+9*h)%9])*.066;
+  t=Math.min(1,Math.max(0,(t-.43)*1.13+.47+dot));
+  for(let c=0;c<3;c++)a[k+c]=Math.round((1-strength)*a[k+c]+strength*(dark[c]*(1-t)+light[c]*t))
+ }
+ g.putImageData(pix,x,y)
+}
+function texture(g,p,i){
+ const pixels=g.getImageData(0,0,1000,1000),a=pixels.data;
+ let seed=683+i;
+ for(let j=0;j<a.length;j+=4){
+  seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+  let n=(seed/4294967296-.5)*p.grain*1.6;
+  a[j]+=n;a[j+1]+=n;a[j+2]+=n
+ }
+ g.putImageData(pixels,0,0)
+}
+function render(canvas,i){
+ const g=canvas.getContext('2d',{willReadFrequently:true}),kind=choice(i);
+ const [name,event,year]=samples[i],p=settings[i],[ink,stock,accent]=palette[p.color];
+ const paper=kind===2?'#f8ebce':stock;
+ g.fillStyle=paper;g.fillRect(0,0,1000,1000);
+ const text=(s,x,y,sz,width,align='left',type='mono')=>{
+  g.textAlign=align;g.fillStyle=ink;g.font=`bold ${sz}px ${type==='mono'?'monospace':'Arial'}`;g.letterSpacing=type==='mono'?'1px':(-sz*.075)+'px';g.fillText(s,x,y,width)
+ };
+ if(kind===4)motif(g,i,ink,paper,accent,p.variation);
+ if(kind!==4&&kind!==3)photograph(g,i,kind,ink,paper);
+ texture(g,p,i);
+ if(kind===3)photograph(g,i,kind,ink,paper);
+ for(let k=0;k<4;k++){g.strokeStyle=ink;g.lineWidth=3.8;g.beginPath();g.arc(69,53,5+6*k,0,tau);g.stroke()}
+ text(i<3?'TGA  /  DJ SET':'TGA  /  FESTIVAL EDITION',113,66,35,670);
+ text('Nº 0'+(i%3+1),954,66,35,158,'right');
+ text(name,38,865,163,913,'left','title');
+ g.fillStyle=ink;g.fillRect(46,909,908,4);
+ text(event,46,964,36,560);text(year,954,964,36,317,'right')
+}
+function rack(){
+ [0,1].forEach(k=>{
+  const box=$('[data-rack="'+k+'"]');
+  if(!box.children.length)for(let i=k*3;i<k*3+3;i++){
+   const button=document.createElement('button');button.dataset.sample=i;button.setAttribute('aria-label','Adjust '+samples[i][0]);
+   const canvas=document.createElement('canvas');canvas.width=canvas.height=1000;
+   button.append(canvas);box.append(button)
+  }
+  Array.from(box.children).forEach((b,j)=>render(b.firstChild,k*3+j));
+  const types=new Set([0,1,2].map(j=>choice(k*3+j)));
+  $('[data-label="'+k+'"]').textContent=types.size===1?methods[Array.from(types)[0]]+(mode===3?' · sample ratios':''):'Mixed'
+ })
+}
+function drawBig(){
+ render($('.big'),index);
+ $$('.mini canvas').forEach(c=>{const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage($('.big'),0,0,c.width,c.height)})
+}
+function controls(){
+ const p=settings[index],kind=choice(index);
+ $('#tg-selected').textContent=samples[index][0];
+ $('.note').textContent=owned[index]?'Your local image · '+owned[index].naturalWidth+' × '+owned[index].naturalHeight:kind===3?['SoundCloud · 1:1 sample','SoundCloud · 1:1 sample','YouTube · 4:3 sample','Festival · 3:2 sample','Festival · 16:9 sample','Festival · 16:9 sample'][index]:kind===4?'Original graphic · No photo required':'Illustrative photo · No platform artwork';
+ $('.palette').innerHTML=palette.map(([ink,paper,accent,n],j)=>`<button data-color="${j}" aria-label="${n}" style="--a:${ink};--b:${paper}" aria-pressed="${j===p.color}"></button>`).join('');
+ const slider=(k,l,min,max)=>`<label>${l}<output>${p[k]}%</output><input type="range" min="${min}" max="${max}" data-var="${k}" value="${p[k]}"></label>`;
+ $('.params').innerHTML=(kind===1?slider('strength','Ink coverage',0,100):'')+slider('grain','Paper grain',0,45)+([1,2].includes(kind)?slider('zoom','Zoom',100,210)+slider('y','Vertical focus',0,100)+(p.zoom>100||owned[index]?slider('x','Horizontal focus',0,100):''):'')+(kind===4?'<button data-do="shape">Change pattern ↻</button>':'');
+ drawBig()
+}
+function update(){
+ $('.work').hidden=!single;$('.wall').hidden=single;
+ $$('[data-mode]').forEach((b,i)=>b.setAttribute('aria-pressed',mode===i));
+ $('[data-do="upload"]').hidden=single;
+ $('.end span').textContent=single?'Local preview only · No images uploaded':'Illustrative photos · Select a sleeve to adjust it';
+ if(single)controls();else rack()
+}
+root.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.mode!==undefined)mode=+b.dataset.mode;
+ if(b.dataset.sample!==undefined){index=+b.dataset.sample;single=true}
+ if(b.dataset.color!==undefined)settings[index].color=+b.dataset.color;
+ const a=b.dataset.do;
+ if(a==='prev')index=(index+5)%6;
+ if(a==='next')index=(index+1)%6;
+ if(a==='back')single=false;
+ if(a==='shape')settings[index].variation=(settings[index].variation+1)%6;
+ if(a==='reset'){owned[index]=null;settings[index]=defaults(index)}
+ if(a==='upload'||a==='swap'){$('input[type=file]').click();return}
+ update()
+});
+root.addEventListener('input',e=>{
+ const t=e.target,k=t.dataset.var;if(!k)return;
+ settings[index][k]=+t.value;t.parentNode.querySelector('output').textContent=t.value+'%';drawBig()
+});
+root.addEventListener('change',e=>{if(e.target.dataset.var==='zoom')controls()});
+$('input[type=file]').addEventListener('change',async e=>{
+ const file=e.target.files[0];if(!file)return;
+ const src=URL.createObjectURL(file),img=new Image();img.src=src;
+ try{await img.decode();owned[index]=img;Object.assign(settings[index],{zoom:100,x:50,y:50});single=true;if(mode===4)mode=1;$('.error').textContent='';update()}
+ catch{$('.error').textContent='Choose a JPEG, PNG or WebP photo.'}
+ finally{URL.revokeObjectURL(src);e.target.value=''}
+});
+if(globalThis.Tweak){
+ const o={grain:17};const t=new Tweak({container:$('.bench'),onChange:()=>{settings.forEach(p=>p.grain=o.grain);update()}});
+ t.addSlider(o,'grain',{label:'Paper grain',min:0,max:45,unit:'%'})
+}
+sheet.onload=update;
+sheet.src='{{SAMPLE_SHEET}}';
+})();
+</script>
