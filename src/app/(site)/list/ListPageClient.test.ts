@@ -13,13 +13,13 @@ vi.mock('next/navigation', () => ({
 }));
 
 vi.mock('@tanstack/react-virtual', () => ({
-  useWindowVirtualizer: ({ count }: { count: number }) => ({
-    getTotalSize: () => 0,
+  useWindowVirtualizer: ({ count, estimateSize }: { count: number; estimateSize: () => number }) => ({
+    getTotalSize: () => count * estimateSize(),
     getVirtualItems: () =>
       Array.from({ length: count }, (_, index) => ({
         index,
         key: index,
-        start: index * 56,
+        start: index * estimateSize(),
       })),
     measureElement: () => undefined,
   }),
@@ -50,6 +50,19 @@ const { default: ListPageClient } = await import('./ListPageClient');
 describe('ListPageClient', () => {
   beforeEach(() => {
     mockQuery = '';
+  });
+
+  it('displays both genres and the two scales on a crossover found via search', () => {
+    mockQuery = 'steady bright disco';
+    const rows: Row[] = [
+      { set: 'Summer mix', classification: 'House', secondaryGenre: 'Disco House', intensity: 'Steady', mood: 'Bright' },
+    ];
+    const genres: Genre[] = [{ label: 'Disco House', explanation: 'Disco over a house kick' }];
+    const html = renderToStaticMarkup(createElement(ListPageClient, { rows, genres }));
+    expect(html).toContain('Summer mix');
+    expect(html).toContain('Steady · Bright');
+    expect(html).toContain('<span>Disco House</span>');
+    expect(html).toContain('<span>House</span>');
   });
 
   it('prefills the search input from the q search param and filters matching rows', () => {

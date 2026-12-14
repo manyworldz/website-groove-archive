@@ -5,6 +5,8 @@ import { useWindowVirtualizer } from "@tanstack/react-virtual";
 import { IconButton } from "@/components/ui";
 import { YouTubeIcon, SCIcon, SearchIcon } from "@/components/icons";
 import { usePlayerActions } from "@/context/PlayerProvider";
+import { SetFilterControls } from "@/components/SetFilterControls";
+import { buildGenreOptions, defaultFilters, filterSets, searchSets } from "@/lib/setFilters";
 import { GenreTooltip } from "@/components/GenreTooltip";
 import type { Genre, Row } from "@/lib/types";
 import { useSearchParams } from "next/navigation";
@@ -24,31 +26,17 @@ export default function ListPageClient({ rows, genres }: Props) {
 
   const searchQ = searchParams.get("q") ?? "";
   const [q, setQ] = useState(searchQ);
-  const [genre, setGenre] = useState("any");
+  const [filters, setFilters] = useState(defaultFilters);
 
   useEffect(() => {
     setQ(searchQ);
   }, [searchQ]);
 
-  const genreOptions = useMemo(() => {
-    const s = new Set<string>();
-    rows.forEach(r => {
-      const g = (r.classification || "").trim();
-      if (g) s.add(g);
-    });
-    return ["any", ...Array.from(s).sort()];
-  }, [rows]);
-
-  const filtered = useMemo(() => {
-    const term = q.trim().toLowerCase();
-    return rows.filter(r => {
-      const classification = (r.classification || "").trim();
-      if (genre !== "any" && classification !== genre) return false;
-      if (!term) return true;
-      const hay = `${r.set} ${classification} ${(r.tier || "")}`.toLowerCase();
-      return term.split(/\s+/).filter(Boolean).every(w => hay.includes(w));
-    });
-  }, [rows, q, genre]);
+  const genreOptions = useMemo(() => buildGenreOptions(rows), [rows]);
+  const filtered = useMemo(
+    () => searchSets(filterSets(rows, filters), q),
+    [rows, filters, q],
+  );
 
   const byLabel = useMemo(() => {
     const m = new Map<string, string>();
@@ -74,7 +62,7 @@ export default function ListPageClient({ rows, genres }: Props) {
     return () => window.removeEventListener("resize", update);
   }, []);
 
-  const estimateSize = useCallback(() => (isNarrow ? 96 : 56), [isNarrow]);
+  const estimateSize = useCallback(() => (isNarrow ? 144 : 84), [isNarrow]);
 
   const rowVirtualizer = useWindowVirtualizer({
     count: filtered.length,
@@ -83,46 +71,23 @@ export default function ListPageClient({ rows, genres }: Props) {
   });
 
   return (
-    <section className="container mx-auto max-w-6xl px-6 mt-8 sm:mt-10 space-y-10">
+    <section className="container mx-auto max-w-6xl px-2 sm:px-6 mt-8 sm:mt-10 space-y-10">
       <div className="rounded-2xl border border-neutral-200 bg-white overflow-visible">
         <div>
-          <div className="sticky top-0 z-10 bg-white/95 backdrop-blur">
-            <div className="flex flex-wrap items-center gap-3 px-3 py-2 border-b border-neutral-200">
-              <div className="flex w-full items-center gap-2 sm:w-auto">
-                <span className="text-[0.7rem] font-medium uppercase tracking-[0.2em] text-neutral-500/80">Search</span>
-                <label className="flex h-9 w-full items-center gap-2 rounded-lg border border-neutral-300 bg-white px-2 sm:w-auto">
-                  <SearchIcon />
-                  <input
-                    value={q}
-                    onChange={e => setQ(e.target.value)}
-                    className="w-full bg-transparent text-base font-medium text-neutral-900 outline-none placeholder:text-neutral-400 sm:w-56 sm:text-sm sm:font-normal"
-                    placeholder="Type to filter"
-                  />
-                </label>
-              </div>
-
-              <div className="flex items-start gap-3">
-                <span className="mt-0.5 text-[0.7rem] font-medium uppercase tracking-[0.2em] text-neutral-500/80">Genre</span>
-                <div className="flex flex-col">
-                  <span className="relative inline-flex items-center h-9 px-3 rounded-lg border border-neutral-300 bg-white">
-                    <select
-                      value={genre}
-                      onChange={e => setGenre(e.target.value)}
-                      className="appearance-none bg-transparent pr-5 text-sm font-medium text-neutral-900 outline-none"
-                    >
-                      {genreOptions.map(g => (
-                        <option key={g} value={g}>
-                          {g === "any" ? "Any" : g}
-                        </option>
-                      ))}
-                    </select>
-                    <svg width="16" height="16" viewBox="0 0 20 20" className="absolute right-1 pointer-events-none">
-                      <path d="M5 7l5 6 5-6" fill="none" stroke="#000" strokeWidth="1.5" />
-                    </svg>
-                  </span>
-                </div>
-              </div>
-
+          <div className="sticky top-[var(--tga-header-height)] z-10 rounded-t-2xl bg-white/95 backdrop-blur">
+            <div className="flex flex-col items-center gap-3 border-b border-neutral-200 px-3 py-4 xl:flex-row xl:items-end xl:gap-6 xl:px-5">
+              <label className="flex h-[42px] w-full max-w-sm items-center gap-2 rounded-full border border-neutral-300 bg-white px-3 focus-within:ring-2 focus-within:ring-slate-400 sm:max-w-2xl lg:max-w-none xl:min-w-0 xl:flex-1">
+                <SearchIcon />
+                <input
+                  type="search"
+                  aria-label="Search sets"
+                  value={q}
+                  onChange={event => setQ(event.target.value)}
+                  className="min-w-0 flex-1 bg-transparent text-base text-neutral-900 outline-none placeholder:text-neutral-500 sm:text-sm"
+                  placeholder="Type to filter"
+                />
+              </label>
+              <SetFilterControls genres={genreOptions} value={filters} onChange={setFilters} count={filtered.length} />
             </div>
 
             <div
@@ -134,9 +99,18 @@ export default function ListPageClient({ rows, genres }: Props) {
             </div>
           </div>
 
+          {filtered.length === 0 && (
+            <p className="px-4 py-10 text-center text-sm text-neutral-600">
+              No sets match. Try changing your search or filters.
+            </p>
+          )}
           <div style={{ height: rowVirtualizer.getTotalSize(), position: "relative" }}>
             {rowVirtualizer.getVirtualItems().map(vi => {
               const r = filtered[vi.index];
+              const feel = [r.intensity, r.mood].filter(Boolean).join(" · ");
+              const tags = [r.classification, r.secondaryGenre].map(label => label?.trim()).filter((label): label is string => !!label).map(label => (
+                <GenreTooltip key={label} label={label} description={explanationFor(label)} />
+              ));
               const primaryLink = sanitizePrimaryMediaUrl(r);
               const disabledLink = !primaryLink;
 
@@ -162,15 +136,10 @@ export default function ListPageClient({ rows, genres }: Props) {
                       >
                         {r?.set}
                       </a>
+                      {feel && <p className="text-sm text-neutral-500">{feel}</p>}
                     </div>
 
-                    <div className="py-1 flex justify-center">
-                      {(() => {
-                        const label = (r?.classification || "").trim();
-                        if (!label) return <div className="h-6" />;
-                        return <GenreTooltip label={label} description={explanationFor(label)} />;
-                      })()}
-                    </div>
+                    <div className="flex flex-wrap justify-center gap-1 py-1">{tags}</div>
 
                     <div className="py-1">
                       <div className="grid grid-cols-2 w-[88px] mx-auto place-items-center">
@@ -207,15 +176,8 @@ export default function ListPageClient({ rows, genres }: Props) {
                     <div className="flex items-start gap-3">
                       <div className="min-w-0 flex-1">
                         <div className="font-semibold leading-snug line-clamp-2 text-neutral-900">{r?.set}</div>
-                        {(() => {
-                          const label = (r?.classification || "").trim();
-                          if (!label) return <div className="mt-1 h-6" />;
-                          return (
-                            <div className="mt-1">
-                              <GenreTooltip label={label} description={explanationFor(label)} />
-                            </div>
-                          );
-                        })()}
+                        {feel && <p className="mt-1 text-sm text-neutral-500">{feel}</p>}
+                        <div className="mt-2 flex flex-wrap gap-1">{tags}</div>
                       </div>
 
                       <div className="flex shrink-0 items-center gap-2">

@@ -124,6 +124,9 @@ describe('sheets.server', () => {
           data: [
             {
               genres: { label: 'Breaks' },
+              secondary_genre: 'House',
+              intensity: 'Steady',
+              mood: 'Bright',
               rating: 'blazing',
               soundcloud_url: 'https://soundcloud.test/set',
               title: 'Sunrise Set',
@@ -144,6 +147,9 @@ describe('sheets.server', () => {
     await expect(mod.getListRows()).resolves.toEqual([
       {
         classification: 'Breaks',
+        secondaryGenre: 'House',
+        intensity: 'Steady',
+        mood: 'Bright',
         set: 'Sunrise Set',
         soundcloud: 'https://soundcloud.test/set',
         tier: 'blazing',

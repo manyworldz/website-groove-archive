@@ -2,15 +2,12 @@
 
 import { motion, type PanInfo, useReducedMotion } from 'framer-motion';
 import Image from 'next/image';
-import { startTransition, useEffect, useMemo, useRef, useState } from 'react';
-import type { ChangeEvent, KeyboardEvent as ReactKeyboardEvent } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import type { KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { SCIcon, YouTubeIcon } from '@/components/icons';
-import {
-  ALL_GENRE_LABEL,
-  buildGenreOptions,
-  filterRecordBinDeck,
-  type RecordBinDeckItem,
-} from './deck';
+import { SetFilterControls } from '@/components/SetFilterControls';
+import { buildGenreOptions, defaultFilters, filterSets, type SetFilters } from '@/lib/setFilters';
+import type { RecordBinDeckItem } from './deck';
 import { useRecordBinArtwork } from './useRecordBinArtwork';
 
 type RecordBinExperienceProps = {
@@ -161,7 +158,7 @@ export function RecordBinExperience({
   const activeCardFrameRef = useRef<HTMLElement | null>(null);
   const focusReasonRef = useRef<FocusReason>(null);
   const [responsiveSlotCount, setResponsiveSlotCount] = useState<3 | 5>(5);
-  const [activeGenre, setActiveGenre] = useState(ALL_GENRE_LABEL);
+  const [filters, setFilters] = useState(defaultFilters);
   const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
@@ -178,7 +175,7 @@ export function RecordBinExperience({
   }, []);
 
   const genreOptions = useMemo(() => buildGenreOptions(items), [items]);
-  const deckItems = useMemo(() => filterRecordBinDeck(items, activeGenre), [activeGenre, items]);
+  const deckItems = useMemo(() => filterSets(items, filters), [filters, items]);
   const slotCount: 3 | 5 = deckItems.length < 5 ? 3 : responsiveSlotCount;
   const displayMode = useMemo(() => getDisplayMode(deckItems.length, slotCount), [deckItems.length, slotCount]);
   const visibleOffsets = useMemo(() => getVisibleOffsets(displayMode), [displayMode]);
@@ -187,7 +184,7 @@ export function RecordBinExperience({
 
   const renderedCards = useMemo(
     () =>
-      renderOffsets.map((offset) => {
+      deckItems.length === 0 ? [] : renderOffsets.map((offset) => {
         const itemIndex = wrapIndex(deckItems.length, safeActiveIndex + offset);
         const item = deckItems[itemIndex];
 
@@ -247,12 +244,10 @@ export function RecordBinExperience({
     setActiveIndex(wrapIndex(deckItems.length, nextIndex));
   };
 
-  const handleGenreChange = (event: ChangeEvent<HTMLSelectElement>) => {
-    focusReasonRef.current = 'button';
-    startTransition(() => {
-      setActiveGenre(event.currentTarget.value);
-      setActiveIndex(0);
-    });
+  const handleFiltersChange = (next: SetFilters) => {
+    focusReasonRef.current = null;
+    setFilters(next);
+    setActiveIndex(0);
   };
 
   const handleDragEnd = (_event: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
@@ -283,9 +278,9 @@ export function RecordBinExperience({
     }
   };
 
-  if (!activeItem) return null;
-
-  const statusLabel = `Item ${safeActiveIndex + 1} of ${deckItems.length}: ${activeItem.title}`;
+  const statusLabel = activeItem
+    ? `Item ${safeActiveIndex + 1} of ${deckItems.length}: ${activeItem.title}`
+    : 'No sets match these filters.';
   const transition = getTransition(Boolean(prefersReducedMotion));
   const openExternalUrl = (url: string | null) => {
     if (!url) return;
@@ -297,8 +292,7 @@ export function RecordBinExperience({
       aria-label={title ? undefined : eyebrow ?? 'Record Bin'}
       aria-labelledby={title ? titleId : undefined}
       aria-describedby={statusId}
-      onKeyDown={handleKeyDown}
-      className="relative flex items-center justify-center overflow-hidden px-4 py-8 sm:px-6 lg:px-10"
+      className="relative flex items-center justify-center overflow-hidden px-4 py-5 sm:px-6 lg:px-10"
       style={{ minHeight }}
     >
       <div className="pointer-events-none absolute inset-0 bg-brand-hero" />
@@ -312,8 +306,8 @@ export function RecordBinExperience({
         style={{ backgroundColor: 'var(--brand-accent-warm)' }}
       />
 
-      <div className="relative mx-auto flex w-full max-w-[1320px] flex-col gap-8 lg:gap-10">
-        <div className="mx-auto max-w-3xl text-center">
+      <div className="relative mx-auto flex w-full max-w-[1320px] flex-col gap-4 lg:gap-6">
+        {(eyebrow || title || description) && <div className="mx-auto max-w-3xl text-center">
           {eyebrow ? (
             <p className="text-[0.68rem] font-semibold uppercase tracking-[0.24em] text-[color:var(--brand-text-muted)]">
               {eyebrow}
@@ -329,13 +323,23 @@ export function RecordBinExperience({
               {description}
             </p>
           ) : null}
-        </div>
+        </div>}
 
         <p id={statusId} aria-live="polite" className="sr-only">
           {statusLabel}
         </p>
 
-        <div ref={binRef} className="relative mx-auto h-[min(72vw,40rem)] min-h-[22rem] w-full max-w-[1120px] sm:min-h-[26rem] lg:h-[40rem]">
+        <div
+          ref={binRef}
+          onKeyDown={handleKeyDown}
+          className="relative mx-auto w-full max-w-[1120px] [--sleeve:clamp(14rem,62vw,19rem)] sm:[--sleeve:clamp(15rem,38vw,20rem)] lg:[--sleeve:clamp(16rem,min(23vw,36svh),21rem)] h-[calc(var(--sleeve)+12rem)] sm:h-[calc(var(--sleeve)+13rem)]"
+        >
+          {!activeItem && (
+            <div className="absolute inset-0 grid place-content-center text-center">
+              <p className="text-xl font-semibold">{statusLabel}</p>
+              <p className="mt-1 text-sm text-[color:var(--brand-text-muted)]">Try another mood, intensity or genre.</p>
+            </div>
+          )}
           <div
             className="pointer-events-none absolute inset-x-[16%] top-[4%] h-28 rounded-full opacity-[0.12] blur-[86px]"
             style={{ backgroundColor: 'var(--brand-accent-cool)' }}
@@ -354,7 +358,7 @@ export function RecordBinExperience({
                   initial={false}
                   animate={{ x: slot.x, y: slot.y, rotate: prefersReducedMotion ? slot.rotate * 0.55 : slot.rotate, scale: slot.scale, opacity: slot.opacity }}
                   transition={transition}
-                  style={{ zIndex: slot.zIndex, left: '50%', top: '46%' }}
+                  style={{ zIndex: slot.zIndex, left: '50%', top: '50%' }}
                   className="absolute -translate-x-1/2 -translate-y-1/2"
                   aria-hidden={slot.ariaHidden ? true : undefined}
                 >
@@ -370,7 +374,7 @@ export function RecordBinExperience({
                       dragSnapToOrigin
                       onDragEnd={handleDragEnd}
                       className={[
-                        'group relative w-[clamp(14rem,62vw,21.5rem)] rounded-[2rem] border border-white/80 bg-[linear-gradient(180deg,rgba(255,255,255,0.99)_0%,rgba(244,248,252,0.96)_100%)] p-4 text-left shadow-[0_36px_76px_rgba(15,23,42,0.2)] transition-[box-shadow,border-color,background-color] sm:w-[clamp(15rem,38vw,20rem)] lg:w-[clamp(16rem,23vw,21rem)]',
+                        'group relative w-[var(--sleeve)] rounded-[2rem] border border-white/80 bg-[linear-gradient(180deg,rgba(255,255,255,0.99)_0%,rgba(244,248,252,0.96)_100%)] p-4 text-left shadow-[0_36px_76px_rgba(15,23,42,0.2)] transition-[box-shadow,border-color,background-color]',
                         'cursor-grab active:cursor-grabbing',
                       ].join(' ')}
                       style={{ touchAction: 'pan-x pinch-zoom' }}
@@ -403,13 +407,17 @@ export function RecordBinExperience({
                         </div>
                       </button>
 
-                      <div className="mt-4 px-1">
-                        <h2 className="text-pretty text-[1.18rem] font-medium leading-6 tracking-[-0.03em] text-[color:var(--brand-text)] sm:text-[1.24rem]">
+                      <div className="mt-3 px-1">
+                        <h2 className="line-clamp-3 text-pretty text-[1.18rem] font-medium leading-6 tracking-[-0.03em] text-[color:var(--brand-text)] sm:text-[1.24rem]">
                           {item.title}
                         </h2>
+                        <div className="mt-1 text-[0.8125rem] leading-[1.125rem] text-[color:var(--brand-text-muted)]">
+                          <p>{[item.intensity, item.mood].filter(Boolean).join(' · ')}</p>
+                          <p className="text-pretty">{[item.classification, item.secondaryGenre].filter(Boolean).join(' · ')}</p>
+                        </div>
                       </div>
 
-                      <div className="mt-4 flex items-center justify-center gap-4 pb-1">
+                      <div className="mt-3 flex items-center justify-center gap-4 pb-1">
                           <button
                             type="button"
                             onClick={() => openExternalUrl(item.soundcloudUrl)}
@@ -505,26 +513,8 @@ export function RecordBinExperience({
           </div>
         </div>
 
-        <div className={`flex justify-center ${selectorClassName}`.trim()}>
-          <label className="sr-only" htmlFor="record-bin-genre">Filter by genre</label>
-          <div className="relative">
-            <select
-              id="record-bin-genre"
-              aria-label="Filter by genre"
-              value={activeGenre}
-              onChange={handleGenreChange}
-              className="appearance-none rounded-full border border-[color:var(--brand-border)] bg-white/88 px-4 py-2 pr-10 text-sm text-[color:var(--brand-text)] shadow-[0_16px_32px_rgba(15,23,42,0.12)] transition hover:border-[color:var(--brand-border-strong)] hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-focus)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--brand-page-bg)]"
-            >
-              {genreOptions.map((genre) => (
-                <option key={genre} value={genre} className="bg-white text-[color:var(--brand-text)]">
-                  {genre}
-                </option>
-              ))}
-            </select>
-            <span aria-hidden className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-xs text-[color:var(--brand-text-muted)]">
-              &#9662;
-            </span>
-          </div>
+        <div className={selectorClassName}>
+          <SetFilterControls genres={genreOptions} value={filters} onChange={handleFiltersChange} count={deckItems.length} />
         </div>
 
         <div className="flex items-center justify-center gap-3 md:hidden">

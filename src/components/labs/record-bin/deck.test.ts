@@ -3,8 +3,11 @@ import {
   ALL_GENRE_LABEL,
   UNCLASSIFIED_GENRE_LABEL,
   buildGenreOptions,
+  filterSets,
+  defaultFilters,
+} from '@/lib/setFilters';
+import {
   buildRecordBinDeck,
-  filterRecordBinDeck,
   resolveRecordBinMediaTargets,
   shuffleRecordBinDeck,
 } from '@/components/record-bin/deck';
@@ -119,17 +122,17 @@ describe('genre helpers', () => {
   });
 
   it('filters while preserving the existing deck order', () => {
-    expect(filterRecordBinDeck(deck, ALL_GENRE_LABEL).map((item) => item.title)).toEqual([
+    expect(filterSets(deck, { ...defaultFilters, genre: ALL_GENRE_LABEL }).map((item) => item.title)).toEqual([
       'Delta Funktion at Fold',
       'Call Super in Amsterdam',
       'Batu in Bristol',
     ]);
 
-    expect(filterRecordBinDeck(deck, 'Techno').map((item) => item.title)).toEqual([
+    expect(filterSets(deck, { ...defaultFilters, genre: 'Techno' }).map((item) => item.title)).toEqual([
       'Delta Funktion at Fold',
     ]);
 
-    expect(filterRecordBinDeck(deck, UNCLASSIFIED_GENRE_LABEL).map((item) => item.title)).toEqual([
+    expect(filterSets(deck, { ...defaultFilters, genre: UNCLASSIFIED_GENRE_LABEL }).map((item) => item.title)).toEqual([
       'Batu in Bristol',
     ]);
   });

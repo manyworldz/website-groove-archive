@@ -42,6 +42,9 @@ type RawGenre = { label: string; explanation: string };
 type RawArtist = { artist: string; rating: Artist['rating'] };
 type RawSetRow = {
   title: string;
+  secondary_genre: string | null;
+  intensity: Row['intensity'];
+  mood: Row['mood'];
   rating: string | null;
   soundcloud_url: string | null;
   youtube_url: string | null;
@@ -176,6 +179,9 @@ async function loadListRowsForSheets(): Promise<LoadResult<Row[]>> {
     .from('sets')
     .select(`
       title,
+      secondary_genre,
+      intensity,
+      mood,
       rating,
       soundcloud_url,
       youtube_url,
@@ -195,6 +201,9 @@ async function loadListRowsForSheets(): Promise<LoadResult<Row[]>> {
       return {
         set: row.title,
         classification: genre?.label ?? null,
+        secondaryGenre: row.secondary_genre,
+        intensity: row.intensity,
+        mood: row.mood,
         soundcloud: row.soundcloud_url,
         youtube: row.youtube_url,
         tier: row.rating,
