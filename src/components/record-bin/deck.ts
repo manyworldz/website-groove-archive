@@ -1,13 +1,9 @@
 import { sanitizeMediaUrl } from '@/lib/sanitize';
-import type { Row } from '@/lib/types';
+import type { Row, SetClassification } from '@/lib/types';
 
-export const ALL_GENRE_LABEL = 'All';
-export const UNCLASSIFIED_GENRE_LABEL = 'Unclassified';
-
-export type RecordBinDeckItem = {
+export type RecordBinDeckItem = SetClassification & {
   id: string;
   title: string;
-  classification: string | null;
   primaryOpenUrl: string;
   soundcloudUrl: string | null;
   youtubeUrl: string | null;
@@ -81,6 +77,9 @@ function createRecordBinDeckItem(row: Row): RecordBinDeckItem | null {
     id: `${title.toLowerCase()}|${primaryOpenUrl}`,
     title,
     classification: normalizeClassification(row.classification),
+    secondaryGenre: normalizeClassification(row.secondaryGenre),
+    intensity: row.intensity,
+    mood: row.mood,
     primaryOpenUrl,
     soundcloudUrl,
     youtubeUrl,
@@ -113,42 +112,4 @@ export function buildRecordBinDeck(rows: Row[], options: BuildRecordBinDeckOptio
     );
 
   return shuffleRecordBinDeck(deck, seededRng);
-}
-
-export function buildGenreOptions(items: RecordBinDeckItem[]) {
-  const seen = new Set<string>();
-  const options = [ALL_GENRE_LABEL];
-  let hasUnclassified = false;
-
-  items.forEach((item) => {
-    if (!item.classification) {
-      hasUnclassified = true;
-      return;
-    }
-
-    const key = item.classification.toLowerCase();
-    if (seen.has(key)) return;
-
-    seen.add(key);
-    options.push(item.classification);
-  });
-
-  const sortedGenres = options
-    .slice(1)
-    .sort((left, right) => left.localeCompare(right));
-
-  if (hasUnclassified) {
-    sortedGenres.push(UNCLASSIFIED_GENRE_LABEL);
-  }
-
-  return [ALL_GENRE_LABEL, ...sortedGenres];
-}
-
-export function filterRecordBinDeck(items: RecordBinDeckItem[], genre: string) {
-  if (genre === ALL_GENRE_LABEL) return items;
-  if (genre === UNCLASSIFIED_GENRE_LABEL) {
-    return items.filter((item) => item.classification === null);
-  }
-
-  return items.filter((item) => item.classification === genre);
 }

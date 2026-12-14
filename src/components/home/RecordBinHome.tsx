@@ -53,7 +53,6 @@ export default function RecordBinHome({ shuffleSeed }: { shuffleSeed: string }) 
       eyebrow={null}
       title={null}
       description={null}
-      selectorClassName="lg:-mt-16 xl:-mt-20"
     />
   );
 }

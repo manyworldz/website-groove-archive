@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { usePlayerActions } from "@/context/PlayerProvider";
+import { searchSets } from "@/lib/setFilters";
 import type { Row } from "@/lib/types";
 import { SearchIcon } from "@/components/icons";
 import { copyToClipboard } from "@/lib/utils";
@@ -21,7 +22,7 @@ export default function CommandBar({ rows, onNavigate }: { rows: Row[]; onNaviga
     if(e.key==="Escape") { setOpen(false); setQ(""); setSel(0); }
   }; window.addEventListener("keydown",onKey); return()=>window.removeEventListener("keydown",onKey);},[]);
   useEffect(()=>{ if(open) setTimeout(()=>inputRef.current?.focus(),0); },[open]);
-  const filtered=useMemo(()=>{const term=q.toLowerCase().trim(); const base=term?rows.filter(r=>r.set.toLowerCase().includes(term)||(r.classification||"").toLowerCase().includes(term)):rows; return base.slice(0,8);},[q,rows]);
+  const filtered = useMemo(() => searchSets(rows, q).slice(0, 8), [q, rows]);
   const pageActions=useMemo(()=>[
     {label:"The list",action:()=>onNavigate("list")},
     {label:"Serve a set",action:()=>onNavigate("home")},
@@ -100,7 +101,7 @@ export default function CommandBar({ rows, onNavigate }: { rows: Row[]; onNaviga
                     <div className="flex items-center justify-between gap-2">
                       <div className="min-w-0">
                         <div className="font-medium truncate">{r.set}</div>
-                        <div className="text-xs opacity-70 capitalize truncate">{(r.classification || "").toLowerCase() || "unknown"}</div>
+                        <div className="text-xs opacity-70 truncate">{[r.classification, r.secondaryGenre, r.intensity, r.mood].filter(Boolean).join(" · ") || "Unknown"}</div>
                       </div>
                       <div className="flex items-center gap-2 shrink-0">
                         {(() => {
