@@ -1,5 +1,7 @@
 # Next chat · Art direction before production
 
+> Update after the pilot. The user chose the unchanged vintage airbrush prompt for [Hubble 001–100](sleeves/09-hubble-100/README.md). The notes below record the earlier research.
+
 ## Paste this to resume
 
 > Read `docs/design-research/NEXT-CHAT.md` and `docs/design-research/sleeves/08-airbrush/README.md`. I want to improve the creative brief for The Groove Archive. I like the graphic record sleeves, space theme and dark Carbon paper. Imagine an artist who looks at a space photo, takes something from it and makes an original work for a DJ set. Start from my vintage airbrush prompt. Review the four trials and test how well it works across different photographs. Keep the website rebuild and full catalogue generation for later.

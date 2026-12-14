@@ -2,7 +2,7 @@
 
 13–14 December 2026 · Research snapshot · No production changes
 
-**Next session — [start with the art direction brief](NEXT-CHAT.md).** The open question is how to let an artist take an idea from a space photograph and invent a new composition. The nine Hubble studies kept too much of the source silhouette. The [user's vintage airbrush prompt and four trials](sleeves/08-airbrush/README.md) are the current starting point. No prompt, treatment or catalogue-wide generation run has been approved.
+**Production update** — [Hubble 001–100](sleeves/09-hubble-100/README.md) contains the first 100 transparent web exports. The user selected the [vintage airbrush prompt](sleeves/08-airbrush/README.md) for this batch. The [earlier creative brief](NEXT-CHAT.md) documents how the idea developed. Recording assignments and final print treatments remain separate decisions.
 
 ## Where to go
 
@@ -25,10 +25,10 @@ Open the linked HTML files from a local checkout in a browser. GitHub displays s
 - Keep the nine genre papers available. The dark **Carbon** paper was particularly well received. Decide later how often to use it and how to map genres to colours.
 - Use astronomy as inspiration. The three hybrid print treatments all remain in contention. The Hubble and airbrush exercises tested a separate choice, how to draw the foreground.
 
-## Work still ahead
+## Original plan before the Hubble batch
 
 1. **Art direction in a new chat.** Explore the creative leap between reference and artwork. Compare a small number of variations before locking a prompt.
 2. **Website rebuild.** Revisit the live routes and behaviours against the prototypes. Decide how to store, serve and replace covers, including a fallback for new recordings. See the [rebuild checklist](website/README.md#rebuild-checklist).
 3. **Artwork production.** Reconcile the current catalogue and genre assignments, decide the festival brief and review a pilot at actual display sizes. Only then make the full collection. The 216 recordings and three sample festivals in the studies are a historical snapshot.
 
-This archive preserves the available model prompts and the design conversation as decisions, experiments and open questions. Original media, browser state, screenshots and ZIPs remain local. The catalogues contain historical file paths, not a list of files the live app should request.
+This archive preserves the available model prompts and the design conversation as decisions, experiments and open questions. Source photos, master PNGs, browser state, screenshots and ZIPs remain local. The Hubble web exports are tracked separately in `public/celestial/`. The catalogues contain historical file paths, not a list of files the live app should request.
