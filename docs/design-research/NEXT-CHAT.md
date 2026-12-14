@@ -1,6 +1,6 @@
 # Next chat · Art direction before production
 
-> Update after the pilot. The user chose the unchanged vintage airbrush prompt for [Hubble 001–100](sleeves/09-hubble-100/README.md). The notes below record the earlier research.
+> Update after the pilot. The user chose the unchanged vintage airbrush prompt for [Hubble 001–100](sleeves/09-hubble-100/README.md) and [Webb 001–100](sleeves/10-webb-100/README.md). The notes below record the earlier research.
 
 ## Paste this to resume
 
