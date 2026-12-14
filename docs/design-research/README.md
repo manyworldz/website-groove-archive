@@ -1,8 +1,8 @@
 # The Groove Archive design research
 
-13–14 December 2026 · Research snapshot · No production changes
+December 2026 · Design studies and artwork library
 
-**Production update** — [Hubble 001–100](sleeves/09-hubble-100/README.md) contains the first 100 transparent web exports. The user selected the [vintage airbrush prompt](sleeves/08-airbrush/README.md) for this batch. The [earlier creative brief](NEXT-CHAT.md) documents how the idea developed. Recording assignments and final print treatments remain separate decisions.
+**Production update** — [Hubble 001–100](sleeves/09-hubble-100/README.md) and [Webb 001–100](sleeves/10-webb-100/README.md) provide 200 transparent web exports. Both use the [vintage airbrush prompt](sleeves/08-airbrush/README.md). The [earlier creative brief](NEXT-CHAT.md) documents how the idea developed. Recording assignments and final print treatments remain separate decisions.
 
 ## Where to go
 
@@ -31,4 +31,4 @@ Open the linked HTML files from a local checkout in a browser. GitHub displays s
 2. **Website rebuild.** Revisit the live routes and behaviours against the prototypes. Decide how to store, serve and replace covers, including a fallback for new recordings. See the [rebuild checklist](website/README.md#rebuild-checklist).
 3. **Artwork production.** Reconcile the current catalogue and genre assignments, decide the festival brief and review a pilot at actual display sizes. Only then make the full collection. The 216 recordings and three sample festivals in the studies are a historical snapshot.
 
-This archive preserves the available model prompts and the design conversation as decisions, experiments and open questions. Source photos, master PNGs, browser state, screenshots and ZIPs remain local. The Hubble web exports are tracked separately in `public/celestial/`. The catalogues contain historical file paths, not a list of files the live app should request.
+This archive preserves the available model prompts and the design conversation as decisions, experiments and open questions. Source photos, master PNGs, browser state, screenshots and ZIPs remain local. The Hubble and Webb web exports are tracked separately in `public/celestial/`. The catalogues contain historical file paths, not a list of files the live app should request.
