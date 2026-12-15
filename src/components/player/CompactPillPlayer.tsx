@@ -1,5 +1,7 @@
 'use client';
 
+import { Sleeve } from '@/components/Sleeve';
+import { sleeveFor } from '@/lib/sleeves';
 import { useEffect, useRef, useState } from 'react';
 import type { SVGProps } from 'react';
 import { usePlayer } from '@/context/PlayerProvider';
@@ -138,13 +140,13 @@ export default function CompactPillPlayer() {
         tabIndex={0}
         className={
           'mx-auto max-w-2xl ' +
-          'rounded-full bg-neutral-900 text-white shadow-2xl ring-1 ring-black/10 ' +
+          'rounded-xl bg-[#252331] text-white shadow-2xl ring-1 ring-black/10 ' +
           'px-4 py-2 ' +
           'outline-none focus-visible:ring-2 focus-visible:ring-white/60'
         }
       >
         <div className="flex items-center gap-3">
-          {/* Play / Pause */}
+          <span className="w-10 shrink-0"><Sleeve print={sleeveFor(current.row)} genre={current.row.classification} /></span>
           <button
             aria-label={playing ? 'Pause' : 'Play'}
             onClick={toggle}

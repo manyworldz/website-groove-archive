@@ -21,7 +21,7 @@ export function LineupRenderer({ title, date, rows, registerRef, onExportPng, is
   return (
     <section>
       <div className="mb-4 flex flex-wrap items-center justify-end gap-3">
-        <label className="flex items-center gap-2 text-sm font-semibold text-neutral-600">
+        <label className="flex items-center gap-2 text-sm font-semibold text-inherit">
           Order
           <select aria-label="Artist order" value={order} onChange={e => setOrder(e.target.value)} className="rounded-lg border border-neutral-200 bg-white p-2 text-neutral-900">
             <option value="alpha">Alphabetical</option><option value="rating">By rating</option>

@@ -42,12 +42,13 @@ type Props = {
   value: SetFilters;
   onChange: (filters: SetFilters) => void;
   count: number;
+  compact?: boolean;
 };
 
-export function SetFilterControls({ genres, value, onChange, count }: Props) {
+export function SetFilterControls({ genres, value, onChange, count, compact }: Props) {
   const active = value.genre !== defaultFilters.genre || value.intensity !== 'All' || value.mood !== 'All';
   return (
-    <div className="mx-auto grid w-full max-w-sm items-end gap-x-4 gap-y-2 text-[color:var(--brand-text)] sm:max-w-2xl sm:grid-cols-2 lg:max-w-none lg:w-fit lg:grid-cols-[auto_auto_auto]">
+    <div className={compact ? "bin-filters" : "shop-filters mx-auto grid w-full max-w-sm items-end gap-x-4 gap-y-2 text-[color:var(--brand-text)] sm:max-w-2xl sm:grid-cols-2 lg:max-w-none lg:w-fit lg:grid-cols-[auto_auto_auto]"}>
       <Scale field="intensity" value={value} onChange={onChange} />
       <Scale field="mood" value={value} onChange={onChange} />
       <div className="flex items-end gap-3 sm:col-span-2 sm:justify-center lg:col-span-1">
@@ -60,7 +61,7 @@ export function SetFilterControls({ genres, value, onChange, count }: Props) {
               onChange={event => onChange({ ...value, genre: event.target.value })}
               className={`h-[42px] w-full cursor-pointer appearance-none truncate pl-4 pr-8 text-sm font-medium hover:border-slate-400 ${control}`}
             >
-              {genres.map(genre => <option key={genre} value={genre}>{genre}</option>)}
+              {genres.map(genre => <option key={genre} value={genre}>{compact && genre === "All" ? "All genres" : genre}</option>)}
             </select>
             <svg aria-hidden="true" viewBox="0 0 16 16" className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2">
               <path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5" />

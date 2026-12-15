@@ -31,7 +31,7 @@ function hashString(value: string) {
   return Math.abs(hash);
 }
 
-function createSeededRandom(seedValue: string): RandomFn {
+export function createSeededRandom(seedValue: string): RandomFn {
   let seed = hashString(seedValue) || 1;
 
   return () => {

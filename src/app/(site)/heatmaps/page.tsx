@@ -29,9 +29,10 @@ export default function HeatmapsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-white pb-24 pt-12">
-      <div className="mx-auto max-w-7xl px-6">
-        <h1 className="sr-only">Heatmaps</h1>
+    <div className="min-h-screen pb-24 pt-12">
+      <div className="shop-width">
+        <p className="serial mb-4">Heatmaps</p>
+        <h1 className="shop-title">Festival Editions</h1>
 
         {loading ? (
           <div className="flex h-64 items-center justify-center">
@@ -50,9 +51,10 @@ export default function HeatmapsPage() {
             className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3"
           >
             <AnimatePresence mode="popLayout">
-              {groups.map((g) => (
+              {groups.map((g, index) => (
                 <motion.div key={g.key} variants={item}>
                   <HeatmapTile 
+                    number={index + 1}
                     title={g.title} 
                     date={g.date}
                     lineup={isLineup(g.rows)}

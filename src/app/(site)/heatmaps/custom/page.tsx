@@ -114,7 +114,7 @@ export default function CustomHeatmapPage() {
   }
 
   return (
-    <div className="min-h-screen bg-neutral-50/50 pb-24 pt-10">
+    <div className="min-h-screen  pb-24 pt-10">
       <div className="mx-auto max-w-7xl px-6">
         <div className="mb-12">
           <Link 
@@ -126,10 +126,10 @@ export default function CustomHeatmapPage() {
             </svg>
             Gallery
           </Link>
-          <h1 className="mt-4 text-5xl font-black tracking-tighter text-neutral-900 sm:text-7xl">
-            Generator.
+          <h1 className="mt-4 shop-title">
+            Heatmap generator
           </h1>
-          <p className="mt-2 text-lg font-medium text-neutral-500">
+          <p className="mt-2 text-lg font-medium text-[#bbb8c7]">
             Upload a festival schedule or artist lineup CSV to make your heatmap.
           </p>
         </div>
@@ -165,7 +165,7 @@ export default function CustomHeatmapPage() {
                   key="empty"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
-                  className="flex min-h-[400px] flex-col items-center justify-center rounded-3xl border-2 border-dashed border-neutral-200 bg-white p-12 text-center"
+                  className="flex min-h-[400px] flex-col items-center justify-center rounded-3xl border-2 border-dashed border-neutral-200 bg-white text-neutral-900 p-12 text-center"
                 >
                   <div className="mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-neutral-900 text-white">
                     <svg className="h-10 w-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -186,7 +186,7 @@ export default function CustomHeatmapPage() {
           </div>
 
           <aside className="space-y-6">
-            <div className="rounded-3xl bg-white p-8 shadow-xl border border-neutral-100">
+            <div className="rounded-xl bg-white text-neutral-900 p-8 shadow-xl border border-neutral-100">
               <h4 className="text-sm font-black uppercase tracking-widest text-neutral-400">CSV Guide</h4>
               <p className="mt-4 text-sm font-medium text-neutral-600 leading-relaxed">
                 Your CSV must include these headers:

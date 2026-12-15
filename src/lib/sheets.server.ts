@@ -41,6 +41,7 @@ type LoadResult<T> = LoadSuccess<T> | LoadFailure;
 type RawGenre = { label: string; explanation: string };
 type RawArtist = { artist: string; rating: Artist['rating'] };
 type RawSetRow = {
+  id: string;
   title: string;
   secondary_genre: string | null;
   intensity: Row['intensity'];
@@ -178,6 +179,7 @@ async function loadListRowsForSheets(): Promise<LoadResult<Row[]>> {
   const { data, error } = await clientResult.data
     .from('sets')
     .select(`
+      id,
       title,
       secondary_genre,
       intensity,
@@ -199,6 +201,7 @@ async function loadListRowsForSheets(): Promise<LoadResult<Row[]>> {
       const genre = Array.isArray(row.genres) ? row.genres[0] : row.genres;
 
       return {
+        id: row.id,
         set: row.title,
         classification: genre?.label ?? null,
         secondaryGenre: row.secondary_genre,

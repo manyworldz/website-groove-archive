@@ -1,4 +1,6 @@
 'use client';
+import { Sleeve } from '@/components/Sleeve';
+import { sleeveFor } from '@/lib/sleeves';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { usePlayer, usePlayerActions } from "@/context/PlayerProvider";
 import { ytid } from "@/lib/utils";
@@ -382,7 +384,7 @@ export default function PlayerModal(){
         <div className="relative w-full max-w-4xl h-full rounded-xl overflow-hidden border border-white/10 bg-black shadow-2xl">
           {/* 1) top bezel */}
           <div className="absolute inset-x-0 top-0 h-14 md:h-16 px-3 flex items-center justify-between gap-3 bg-black/35 backdrop-blur supports-[backdrop-filter]:bg-black/35 z-20">
-            {/* left: title */}
+            {current && <span className="w-9 shrink-0"><Sleeve print={sleeveFor(current.row)} genre={current.row.classification} /></span>}
             <div className="min-w-0 text-white text-sm font-semibold truncate pr-2">{current?.row.set}</div>
             {/* right: controls */}
             <div className="flex items-center gap-2">

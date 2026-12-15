@@ -1,7 +1,7 @@
 // src/components/AppShell.tsx
 'use client';
 
-import { ReactNode } from 'react';
+import { ReactNode, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { WordmarkHeader, ResourceHints } from '@/components/Header';
 import CommandBar from '@/components/CommandBar';
@@ -13,6 +13,7 @@ import { SiteDataProvider, type SiteData } from '@/context/SiteDataContext';
 type Route = 'home' | 'list' | 'artists' | 'heatmaps' | 'suggest';
 
 export default function AppShell({ children, data }: { children: ReactNode; data: SiteData }) {
+  const [searchOpen, setSearchOpen] = useState(false);
   const router = useRouter();
 
   const onNavigate = (r: Route) => router.push(r === 'home' ? '/' : `/${r}`);
@@ -20,11 +21,11 @@ export default function AppShell({ children, data }: { children: ReactNode; data
   return (
     <SiteDataProvider value={data}>
       <ResourceHints />
-      <div className="flex min-h-[100svh] flex-col">
-        <WordmarkHeader />
+      <div className="observatory flex min-h-[100svh] flex-col">
+        <WordmarkHeader onSearch={() => setSearchOpen(true)} />
         <div className="min-h-0 flex-1">{children}</div>
       </div>
-      <CommandBar rows={data.rows} onNavigate={onNavigate} />
+      <CommandBar open={searchOpen} setOpen={setSearchOpen} rows={data.rows} onNavigate={onNavigate} />
       <ScrollTopFab />
       <CompactPillPlayer />
       <PlayerModal />
