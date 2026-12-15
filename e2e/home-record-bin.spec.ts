@@ -7,12 +7,12 @@ test('Vantage keeps the hero focused on playback and discovery', async ({ page }
   await expect(buttons).toHaveText(['Play', 'Shuffle', 'Mix']);
   await expect(page.locator('.deck-screen dt')).toHaveText(['Mood', 'Drive']);
   const wordmark = page.getByRole('link', { name: 'The Groove Archive' });
-  const paper = await wordmark.evaluate(node => getComputedStyle(node).backgroundColor);
-  const ink = await wordmark.evaluate(node => getComputedStyle(node).color);
-  expect(paper).not.toEqual(ink);
+  await expect(wordmark).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+  await expect(wordmark.locator('img')).toBeVisible();
+  await expect.poll(() => wordmark.locator('img').evaluate(img => img instanceof HTMLImageElement && img.naturalWidth > 0)).toBe(true);
   await expect(buttons.first()).toHaveCSS('background-image', /radial-gradient/);
   await expect(buttons.first()).toHaveCSS('color', 'rgb(114, 255, 229)');
-  await expect(page.getByRole('link', { name: 'Artists', exact: true })).toHaveCSS('color', paper);
+  await expect(page.getByRole('link', { name: 'Artists', exact: true })).toHaveCSS('color', 'rgb(155, 196, 188)');
   await expect(page.getByRole('heading', { name: 'Explore' })).toBeVisible();
   await expect(page.getByLabel('Filter by genre')).toBeHidden();
   await page.getByRole('button', { name: 'Filters' }).click();

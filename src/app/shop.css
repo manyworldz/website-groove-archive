@@ -40,27 +40,21 @@
 .observatory :is(button,a):hover {color:var(--signal)}
 .shop-width {width:min(90%,1120px);margin:auto}
 .site-frame {--rail-width:120px;--dock-height:0px}
-.masthead {position:sticky;top:0;z-index:40;color:var(--archive-label);background:color-mix(in srgb,var(--night) 96%,transparent)}
+.masthead {
+  position:sticky;top:0;z-index:40;color:var(--archive-label);
+  background:url('/stars.svg') center top;
+}
+.masthead[data-scrolled] {background-color:color-mix(in srgb,var(--night) 96%,transparent)}
 .masthead button {margin-left:auto}
-/* Show the upper-right record from the supplied four-logo sheet. */
-.archive-logo {
-  flex:none;
-  width:52px;
-  aspect-ratio:1;
-  background:var(--label-paper) url(/icons/record-sheet.webp) 89.506% 10.494% / 272.34% no-repeat;
-  background-blend-mode:multiply;
-}
-.observatory .masthead .wordmark {
-  --label-paper:var(--archive-label);
-  background:var(--label-paper);
-  color:var(--ink);
-  overflow:hidden;
-  border-radius:999px;
-}
-.observatory .masthead .wordmark:hover {--label-paper:var(--signal)}
+.archive-logo {flex:none;width:56px;aspect-ratio:1}
+/* Compensate for the transparent padding around the 760px record in the 1024px PNG. */
+.archive-logo img {width:100%;height:auto;transform:scale(1.347);pointer-events:none}
 .masthead>div,.wordmark,.masthead nav,.bin-filters {display:flex;align-items:center}
 .masthead>div {height:76px;gap:clamp(12px,2vw,30px);font-size:14px;font-weight:600}
-.wordmark {font:bold clamp(19px,2vw,25px)/1 Georgia,serif;letter-spacing:-.06em;gap:10px;white-space:nowrap;padding:4px 20px 4px 4px}
+.wordmark {
+  color:var(--cream);font:750 clamp(22px,2.4vw,30px)/1 Arial,sans-serif;
+  letter-spacing:-.055em;word-spacing:.065em;gap:10px;white-space:nowrap;
+}
 .grooves {width:33px;height:33px;border-radius:50%;background:radial-gradient(circle,#ff956e 8%,transparent 10%),repeating-radial-gradient(circle,transparent 0 2px,currentColor 2.5px 4px);position:relative}
 .grooves:after {content:"";position:absolute;inset:30% -18%;border:1px solid currentColor;border-radius:50%;transform:rotate(-30deg)}
 .archive-rail {
@@ -196,8 +190,8 @@
   .masthead button {margin-left:auto}
   .suggest-link {min-height:36px;font-size:13px;padding:0 10px}
   .grooves {width:27px;height:27px}
-  .archive-logo {width:38px}
-  .wordmark {padding:3px 12px 3px 3px}
+  .archive-logo {width:52px}
+  .wordmark {font-size:clamp(18px,4.8vw,22px);gap:7px;min-height:44px}
   .record-hero {grid-template-columns:1fr;padding:36px 0 22px;gap:34px}
   .orbit {grid-row:1;width:min(87%,340px);margin:auto}
   .flight-deck {width:100%;max-width:380px;margin:auto}
@@ -206,15 +200,14 @@
   .bin-filters fieldset {flex-basis:100%}
 }
 @media(max-width:420px) {
-  .wordmark {font-size:17px;gap:6px}
   .masthead>div {gap:8px}
   .suggest-link {padding:6px;font-size:12px}
 }
-@media(max-width:365px) {
+@media(max-width:380px) {
   .masthead>div {width:96%;gap:4px}
   .suggest-link {padding:5px 3px;font-size:11px}
-  .wordmark {font-size:15px;gap:4px;padding-right:8px}
-  .archive-logo {width:32px}
+  .wordmark {font-size:16px;gap:5px}
+  .archive-logo {width:46px}
 }
 
 .mix-close {display:grid;place-items:center;position:relative;width:48px;height:48px;border-radius:50%;border:1px solid var(--line)}
