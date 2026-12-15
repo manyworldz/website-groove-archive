@@ -80,17 +80,6 @@ export default function RecordBinHome() {
             const dx = e.changedTouches[0].clientX - touch.current;
             if (Math.abs(dx) > 46) move(dx < 0 ? 1 : -1);
           }}>
-          <svg className="paths" viewBox="0 0 540 400" aria-hidden="true" style={{color: print.paper[0]}}>
-            <g transform="rotate(-23 270 200)">
-              <ellipse cx="270" cy="200" rx="300" ry="127" />
-              <ellipse cx="270" cy="200" rx="322" ry="146" strokeDasharray="1 7" />
-              <circle cx="561" cy="169" r="3.5" />
-            </g>
-            <g transform="rotate(23 270 200)">
-              <ellipse cx="270" cy="200" rx="300" ry="128" />
-              <circle cx="537" cy="258" r="3" />
-            </g>
-          </svg>
           <div className="turntable" key={active.set}>
             <span className="vinyl"><span style={{backgroundColor: print.paper[0]}} /></span>
             <Sleeve print={print} genre={active.classification} />
