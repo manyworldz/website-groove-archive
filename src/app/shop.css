@@ -90,9 +90,10 @@
 .masthead [aria-current] {color:var(--signal)}
 .archive-rail [aria-current] .nav-symbol {filter:drop-shadow(0 0 12px color-mix(in srgb,var(--signal) 40%,transparent))}
 @media(max-width:900px) {
-  .site-frame {--rail-width:0px;--dock-height:calc(80px + env(safe-area-inset-bottom,0px))}
+  .site-frame {--rail-width:0px;--dock-height:calc(56px + env(safe-area-inset-bottom,0px))}
   .archive-rail {inset:auto 0 0;transform:none;width:100%;flex-direction:row;gap:0;justify-content:center;background:#03090dc9;backdrop-filter:blur(9px);border-top:1px solid var(--line);height:var(--dock-height);padding-bottom:env(safe-area-inset-bottom,0px)}
-  .archive-rail a {height:100%;max-width:145px;gap:4px;font-size:12px}
+  .archive-rail a {height:100%;max-width:145px}
+  .archive-rail a span {position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   .archive-rail .nav-symbol {width:34px;height:34px}
   .archive-rail a[aria-current] {box-shadow:inset 0 2px var(--signal);background:linear-gradient(color-mix(in srgb,var(--signal) 9%,transparent),transparent)}
 }
@@ -212,6 +213,18 @@
   .shelf-prints {grid-template-columns:repeat(2,minmax(0,1fr))}
   .bin-filters {gap:10px}
   .bin-filters fieldset {flex-basis:100%}
+}
+@media(max-width:480px) and (orientation:portrait) {
+  /* Keep the controls full size and give the sleeve the remaining space. */
+  .record-hero {
+    height:calc(100svh - var(--tga-header-height,74px) - var(--dock-height));
+    min-height:min-content;grid-template-rows:minmax(140px,1fr) auto;
+    padding:14px 0;gap:clamp(20px,4svh,34px);
+  }
+  .orbit {
+    width:auto;height:100%;aspect-ratio:100/67;max-width:94%;min-width:0;
+    display:grid;align-items:center;
+  }
 }
 @media(max-width:420px) {
   .masthead>div {gap:8px}
