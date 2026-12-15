@@ -1,8 +1,14 @@
 :root {
-  --archive-night:#0d0e16;
+  --archive-night:#060e13;
   --archive-cream:#fff6e9;
   --archive-ink:#000;
-  --archive-signal:#ff936d;
+  --archive-signal:#78fadd;
+  --archive-play:#72ffe5;
+  --archive-hover:#abf0dc;
+  --archive-pressed:#57cbb6;
+  --archive-focus:#d7fff4;
+  --archive-surface:#081518;
+  --archive-deep:#041013;
 }
 .observatory {
   --night:var(--archive-night);
@@ -19,10 +25,10 @@
 }
 .archive-action {
   display:inline-grid;place-items:center;min-width:36px;height:36px;
-  background:var(--archive-cream);color:var(--archive-ink);border-radius:999px;
+  background:var(--archive-play);color:var(--archive-deep);border-radius:999px;
   cursor:pointer;
 }
-:is(.site-frame,.observatory) .archive-action:hover {background:var(--archive-signal);color:var(--archive-ink)}
+:is(.site-frame,.observatory) .archive-action:hover {background:var(--archive-hover);color:var(--archive-deep)}
 .archive-action:focus-visible {outline:2px solid var(--archive-signal);outline-offset:3px}
 @media (pointer:coarse) {
   .archive-action {min-width:44px;height:44px}
@@ -83,7 +89,6 @@
   font-size:14px;font-weight:600;
 }
 .observatory :is(.suggest-link,.archive-outline,.filter-toggle):hover {border-color:var(--signal)}
-.observatory .filter-toggle[aria-expanded=true]:hover {background:var(--signal)}
 .site-frame .btn-secondary {border-radius:999px;color:var(--archive-cream)}
 .site-frame .btn-secondary:hover:enabled {color:var(--archive-ink);background:var(--archive-signal)}
 .record-hero {display:grid;grid-template-columns:48% 52%;align-items:center;position:relative;isolation:isolate;padding:clamp(54px,6vw,80px) 0}
@@ -94,8 +99,8 @@
 .shop-title {font:normal clamp(48px,7vw,92px)/1 Georgia,serif;letter-spacing:-.068em;margin:19px 0 14px -.04em;overflow-wrap:anywhere}
 .flight-deck {
   container-type:inline-size;width:min(88%,420px);padding:clamp(14px,1.8vw,22px);
-  border:1px solid #525564;border-radius:20px;
-  background:linear-gradient(145deg,#353845,#20222d 60%,#282a35);
+  border:1px solid #497577;border-radius:20px;
+  background:linear-gradient(145deg,#244346,#0c2127 65%,#081518);
   box-shadow:inset 0 2px 1px #ffffff20,0 4px #10121a,0 5px #383943,0 18px 34px #0007;
   font:700 11px/1 'Courier New',monospace;
 }
@@ -124,17 +129,12 @@
 .deck-buttons>button {
   display:grid;place-items:center;align-content:center;gap:6px;height:clamp(52px,18cqw,68px);
   font:700 clamp(10px,3.5cqw,12px)/1 Arial,sans-serif;text-transform:uppercase;border-radius:7px;
-  background:linear-gradient(#484b59,#323542);box-shadow:inset 0 1px #ffffff40,0 3px #151621,0 0 0 2px #12131b,0 4px 0 2px #ffffff17;
+  box-shadow:inset 0 0 0 1px #638d8a,0 3px #071317,0 0 0 2px #071317,0 4px 0 2px #ffffff17;
 }
 .deck-buttons>button svg {width:22px;height:22px}
-.observatory .deck-buttons .play-set {background:var(--cream);color:var(--ink)}
-.observatory .deck-buttons .play-set:hover {background:var(--signal)}
-.deck-buttons>button:not(.play-set):enabled:hover {color:var(--signal)}
-.deck-buttons>button:enabled:active {transform:translateY(2px);box-shadow:0 0 0 2px #12131b}
 .mix-trigger {position:relative}
 .filter-toggle {justify-self:end}
-.observatory .filter-toggle[aria-expanded=true] {background:var(--cream);color:var(--ink)}
-.observatory .primary-btn {display:flex;align-items:center;justify-content:center;gap:9px;width:auto;border:0;border-radius:40px;padding:0 23px;background:var(--cream);color:var(--ink);height:40px;font-size:14px;font-weight:600}
+.observatory .primary-btn {display:flex;align-items:center;justify-content:center;gap:9px;width:auto;border:0;border-radius:40px;padding:0 23px;background:var(--archive-play);color:var(--archive-deep);height:40px;font-size:14px;font-weight:600}
 .archive-upload {
   display:inline-flex;align-items:center;min-height:40px;padding:0 20px;border-radius:999px;
   background:var(--archive-ink);color:var(--archive-cream);font-size:14px;font-weight:600;cursor:pointer;
@@ -144,9 +144,9 @@
 .observatory .primary-btn:not(:disabled):hover {background:var(--signal);color:var(--ink)}
 .observatory option {background:var(--night);color:white}
 .orbit {position:relative;isolation:isolate;touch-action:pan-y}
-.orbit:before {content:"";position:absolute;inset:-25% -10%;background:radial-gradient(ellipse,#657fb445,transparent 68%);z-index:-2}
+.orbit:before {content:"";position:absolute;inset:-25% -10%;background:radial-gradient(ellipse,#154645aa,transparent 68%);z-index:-2}
 .paths {position:absolute;inset:-10% 0;width:100%;height:120%;stroke:currentColor;fill:none;stroke-opacity:.55;stroke-width:.8;overflow:visible;z-index:-1}
-.paths circle {fill:#fff0d3;filter:drop-shadow(0 0 4px #ffae83)}
+.paths circle {fill:#fff0d3;filter:drop-shadow(0 0 4px #72ffe5)}
 .turntable {width:67%;margin-left:3%;transform:rotate(-5deg);filter:drop-shadow(3px 14px 14px #0009)}
 .vinyl {position:absolute;width:97%;aspect-ratio:1;left:43%;top:6%;border-radius:50%;border:4px solid #09090c;box-shadow:0 0 0 1px #ffffff38,inset 0 0 0 2px #494744;background:repeating-radial-gradient(circle,#1114 0 .45px,#aaa2 .9px,transparent 1.3px 2.1px),repeating-conic-gradient(from 25deg,#111 0deg,#292727 16deg,#080908 39deg,#111 61deg,#494747 96deg,#161716 117deg,#080808 145deg,#101010 180deg)}
 .vinyl span {position:absolute;inset:32%;border-radius:50%;background:radial-gradient(circle,#201c19 4%,#e0d9ce 5% 6%,transparent 7% 56%,#201c19 57% 58%,transparent 59%);box-shadow:0 0 0 4px #111,0 0 0 5px #aaa4}
@@ -174,9 +174,6 @@
 .observatory .shop-filters {color:inherit}
 .bin-filters {justify-content:flex-end;flex-wrap:wrap;gap:14px;align-items:end}
 .observatory :is(.bin-filters,.shop-filters) :is(legend,label,div,select,span) {color:inherit}
-.observatory :is(.bin-filters,.shop-filters) :is(select,fieldset>div) {background:#ffffff06;border-color:var(--line)}
-.observatory fieldset input:checked+span {background:var(--cream);color:var(--ink)}
-.observatory fieldset input:hover+span {background:var(--signal);color:var(--ink)}
 .bin-filters>div>label {width:clamp(105px,12vw,165px)}
 .bin-filters>div {color:var(--muted)}
 .shop-title {font-size:clamp(42px,6vw,76px);margin:0 0 32px}
@@ -220,8 +217,8 @@
 }
 
 .mix-close {display:grid;place-items:center;position:relative;width:48px;height:48px;border-radius:50%;border:1px solid var(--line)}
-.mix-dot {position:absolute;right:4px;top:4px;width:9px;height:9px;border:1px solid white;border-radius:50%}
-.mix-dialog {margin:auto;padding:0;width:min(420px,94vw);max-height:92dvh;background:#191923;color:var(--cream);border:1px solid var(--line);border-radius:24px;box-shadow:0 30px 90px #0009}
+.mix-dot {background:var(--signal);position:absolute;right:4px;top:4px;width:9px;height:9px;border:1px solid white;border-radius:50%}
+.mix-dialog {margin:auto;padding:0;width:min(420px,94vw);max-height:92dvh;background:#0c2127;color:var(--cream);border:1px solid #497577;border-radius:24px;box-shadow:0 30px 90px #0009}
 .mix-dialog::backdrop {background:#05050ace;backdrop-filter:blur(8px)}
 .mix-inner {padding:clamp(14px,4vw,26px)}
 .mix-inner h2 {font:normal 30px/1 Georgia,serif;letter-spacing:-.05em}
@@ -232,9 +229,55 @@
 .mood-axis {grid-area:3/1/6/2;writing-mode:vertical-rl;transform:rotate(180deg)}
 .mix-row {grid-column:2;text-align:right}
 .mix-grid button {width:100%;aspect-ratio:1;border:1px solid #ffffff3b;border-radius:12px;display:grid;place-items:center}
-.mix-grid button:hover,.mix-grid button[aria-pressed=true] {outline:2px solid var(--cream);outline-offset:1px}
+.mix-grid button:hover,.mix-grid button[aria-pressed=true] {outline:2px solid var(--signal);outline-offset:1px}
 .mix-grid button svg {width:32%;color:inherit}
 .mix-inner .mix-grid button:hover {color:inherit}
 .mix-all {border:1px solid var(--line);border-radius:30px;width:100%;height:43px;font-weight:bold}
-.mix-all[aria-pressed=true] {background:var(--cream);color:var(--ink)}
-.mix-inner .mix-all:hover {background:var(--signal);color:var(--ink)}
+
+/* Afterglow. The gallery uses data-state to show each interaction at rest. */
+.observatory :is(.deck-buttons>button,.mix-all,.filter-toggle),
+.observatory :is(.bin-filters,.shop-filters) :is(select,fieldset>div) {
+  background:var(--archive-surface);
+  border-color:#638d8a;
+  color:#c3e6e2;
+}
+.observatory .deck-buttons .play-set {
+  color:var(--archive-play);
+  background:radial-gradient(ellipse at bottom,#12403d,var(--archive-deep) 85%);
+  box-shadow:inset 0 0 0 1px currentColor,inset 0 0 14px #4affc444,0 0 13px #40ffd232;
+}
+.observatory .filter-toggle[aria-expanded=true],.observatory .mix-all[aria-pressed=true],
+.observatory fieldset input:checked+span {
+  background:color-mix(in srgb,var(--signal) 12%,var(--archive-deep));
+  color:var(--signal);
+  box-shadow:inset 0 0 0 1px currentColor;
+  border-color:transparent;
+}
+.observatory .mix-grid button:hover {outline-color:var(--archive-hover)}
+.observatory :is(.deck-buttons>button,.mix-all,.filter-toggle,select):enabled:hover,
+.observatory [data-state=hover] button,.observatory fieldset input:hover+span {
+  color:var(--archive-hover);
+  background:color-mix(in srgb,var(--archive-hover) 14%,var(--archive-deep));
+  box-shadow:inset 0 0 0 1px currentColor,0 0 14px color-mix(in srgb,currentColor 25%,transparent);
+  border-color:transparent;
+}
+.observatory .deck-buttons .play-set:enabled:hover:not(:active),.observatory [data-state=hover] .play-set {
+  color:var(--archive-deep);
+  background:linear-gradient(135deg,var(--archive-play),var(--archive-hover) 75%);
+}
+.observatory :is(.deck-buttons>button,.mix-all,.filter-toggle):enabled:active,
+.observatory [data-state=pressed] .deck-buttons button,.observatory [data-state=pressed] .mix-all,
+.observatory fieldset input:active+span {
+  background:var(--archive-pressed);
+  color:var(--archive-deep);
+  box-shadow:inset 0 3px 6px #0005;
+}
+.observatory :is(button,select):focus-visible,.observatory [data-state=focus] button,
+.observatory fieldset input:focus-visible+span {
+  outline:2px solid var(--archive-focus);
+  outline-offset:3px;
+  box-shadow:0 0 0 5px var(--archive-deep);
+}
+.observatory .deck-buttons button:disabled,.observatory [data-state=disabled] .deck-buttons button,.observatory .mix-all:disabled {
+  background:#192534;color:#92a0b3;border-color:#49596b;box-shadow:none;opacity:1;
+}

@@ -10,8 +10,8 @@ test('Vantage keeps the hero focused on playback and discovery', async ({ page }
   const paper = await wordmark.evaluate(node => getComputedStyle(node).backgroundColor);
   const ink = await wordmark.evaluate(node => getComputedStyle(node).color);
   expect(paper).not.toEqual(ink);
-  await expect(buttons.first()).toHaveCSS('background-color', paper);
-  await expect(buttons.first()).toHaveCSS('color', ink);
+  await expect(buttons.first()).toHaveCSS('background-image', /radial-gradient/);
+  await expect(buttons.first()).toHaveCSS('color', 'rgb(114, 255, 229)');
   await expect(page.getByRole('link', { name: 'Artists', exact: true })).toHaveCSS('color', paper);
   await expect(page.getByRole('heading', { name: 'Explore' })).toBeVisible();
   await expect(page.getByLabel('Filter by genre')).toBeHidden();
@@ -82,6 +82,22 @@ test('mobile sleeve selection, swiping and keyboard controls stay in sync', asyn
   await expect(title).toHaveText(artist);
 });
 
+test('deck icons stay in place when pressed', async ({ page }) => {
+  await page.goto('/');
+  const buttons = page.locator('.deck-buttons > button');
+  await expect(buttons).toHaveCount(3);
+  for (const button of await buttons.all()) {
+    const icon = button.locator('svg');
+    await expect(icon).toBeVisible();
+    const before = await icon.boundingBox();
+    await button.hover();
+    await page.mouse.down();
+    expect(await icon.boundingBox()).toEqual(before);
+    await page.mouse.move(0, 0);
+    await page.mouse.up();
+  }
+});
+
 test('the mixer prioritises the chosen paper across routes and All restores the deck', async ({page}) => {
   await page.setViewportSize({width: 390, height: 844});
   await page.goto('/');
@@ -92,6 +108,7 @@ test('the mixer prioritises the chosen paper across routes and All restores the 
   const dialog = page.getByRole('dialog');
   await expect(dialog.locator('.mix-grid button')).toHaveCount(9);
   await dialog.getByRole('button', { name: 'Bright, Steady' }).click();
+  await expect(open.locator('.mix-dot')).toHaveCSS('background-color', 'rgb(120, 250, 221)');
   await expect(dialog).toBeHidden();
   await expect(title).toHaveText('Batu');
   await expect(page.locator('.deck-screen dd')).toHaveText(['Bright', 'Steady']);
@@ -101,6 +118,7 @@ test('the mixer prioritises the chosen paper across routes and All restores the 
   await open.click();
   await expect(dialog.getByRole('button', {name:'Bright, Steady'})).toHaveAttribute('aria-pressed','true');
   await dialog.getByRole('button', {name:'All', exact:true}).click();
+  await expect(open.locator('.mix-dot')).toHaveCount(0);
   await expect(title).toHaveText(first);
   await open.click();
   await expect(dialog.getByRole('button', {name:'All', exact:true})).toHaveAttribute('aria-pressed','true');
