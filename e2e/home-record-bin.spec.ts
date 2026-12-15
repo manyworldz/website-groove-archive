@@ -9,7 +9,7 @@ test('Vantage keeps the hero focused on playback and discovery', async ({ page }
   const wordmark = page.getByRole('link', { name: 'The Groove Archive' });
   await expect(wordmark).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
   await expect(wordmark.locator('img')).toBeVisible();
-  await expect.poll(() => wordmark.locator('img').evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+  await expect.poll(() => wordmark.locator('img').evaluate(img => img instanceof HTMLImageElement && img.naturalWidth > 0)).toBe(true);
   await expect(buttons.first()).toHaveCSS('background-image', /radial-gradient/);
   await expect(buttons.first()).toHaveCSS('color', 'rgb(114, 255, 229)');
   await expect(page.getByRole('link', { name: 'Artists', exact: true })).toHaveCSS('color', 'rgb(155, 196, 188)');
