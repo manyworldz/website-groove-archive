@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useRef, useState } from 'react';
-import Link from 'next/link';
+import { GalleryLink } from '@/components/heatmaps/HeatmapPrimitives';
 import { useParams } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useHeatmaps } from '@/hooks/useHeatmaps';
@@ -44,14 +44,9 @@ export default function HeatmapDetailPage() {
   if (error || !heatmap) {
     return (
       <div className="mx-auto max-w-2xl px-6 py-24 text-center">
-        <h1 className="text-4xl font-black text-neutral-900 tracking-tighter">Heatmap not found</h1>
+        <h1 className="text-4xl font-black tracking-tighter">Heatmap not found</h1>
         <p className="mt-4 text-neutral-500">We couldn&apos;t find the heatmap you&apos;re looking for.</p>
-        <Link 
-          href="/heatmaps"
-          className="mt-8 inline-block rounded-full bg-neutral-900 px-8 py-3 font-bold text-white shadow-lg transition-transform hover:scale-105"
-        >
-          Back to all heatmaps
-        </Link>
+        <div className="mt-8 flex justify-center"><GalleryLink recovery /></div>
       </div>
     );
   }
@@ -60,15 +55,7 @@ export default function HeatmapDetailPage() {
     <div className="min-h-screen  pb-4 pt-3 sm:pb-20 sm:pt-10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="mb-0 flex items-center justify-between sm:mb-8">
-          <Link 
-            href="/heatmaps"
-            className="group flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.26em] text-neutral-400 transition-colors hover:text-neutral-900 sm:gap-2 sm:text-sm sm:tracking-widest"
-          >
-            <svg className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-1 sm:h-4 sm:w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M15 19l-7-7 7-7" />
-            </svg>
-            Gallery
-          </Link>
+          <GalleryLink />
         </div>
 
         <AnimatePresence mode="wait">

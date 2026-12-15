@@ -1,4 +1,5 @@
 'use client';
+import { PlayPauseButton, MinimizeButton } from './player/PlayerButtons';
 import { Sleeve } from '@/components/Sleeve';
 import { sleeveFor } from '@/lib/sleeves';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -328,22 +329,6 @@ export default function PlayerModal(){
     return h>0? `${h}:${String(m).padStart(2,'0')}:${ss}` : `${m}:${ss}`;
   };
 
-  // Local UI atoms
-  const PlayPauseButton = () => (
-    <button
-      onClick={toggle}
-      className="grid place-items-center rounded-full bg-white text-neutral-900 shadow ring-1 ring-black/10 hover:opacity-95 hover-lift"
-      style={{width:36,height:36}}
-      aria-label={playing? 'Pause':'Play'}
-    >
-      {playing? (
-        <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
-      ):(
-        <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
-      )}
-    </button>
-  );
-
   function ProgressBarUI({ className = '', height = 8, rounded = 'rounded-md' }:{ className?: string; height?: number; rounded?: string }){
     const ref=useRef<HTMLDivElement>(null);
     const pct = total>0? Math.max(0, Math.min(1, (progress||0))) : 0;
@@ -412,7 +397,7 @@ export default function PlayerModal(){
                   </a>
                 );
               })()}
-              <button type="button" onClick={()=>setOpen(false)} className="rounded-full bg-white px-3 py-1.5 text-sm font-semibold text-neutral-900 shadow ring-1 ring-black/10 hover:bg-white hover-lift" aria-label="Minimize" title="Minimize">minimize</button>
+              <MinimizeButton onClick={() => setOpen(false)} />
             </div>
           </div>
         
@@ -430,7 +415,7 @@ export default function PlayerModal(){
           {/* 3) bottom bezel */}
           <div className="absolute inset-x-0 bottom-0 h-24 md:h-28 px-3 flex items-center bg-black/35 backdrop-blur supports-[backdrop-filter]:bg-black/35 z-20">
             <div className="flex w-full items-center gap-3 text-white">
-              <PlayPauseButton />
+              <PlayPauseButton playing={playing} toggle={toggle} />
               <div className="min-w-0 flex-1">
                 <div className="truncate text-[13px] font-medium leading-tight">{current?.row.set}</div>
                 <ProgressBarUI className="mt-2" height={8} rounded="rounded-md" />

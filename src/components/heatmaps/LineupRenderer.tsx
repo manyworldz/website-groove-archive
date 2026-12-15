@@ -27,7 +27,7 @@ export function LineupRenderer({ title, date, rows, registerRef, onExportPng, is
             <option value="alpha">Alphabetical</option><option value="rating">By rating</option>
           </select>
         </label>
-        {onExportPng && <button type="button" onClick={onExportPng} disabled={isExportingPng} className="rounded-full bg-neutral-900 px-5 py-3 text-sm font-bold text-white disabled:opacity-50">{isExportingPng ? 'Exporting PNG…' : 'PNG'}</button>}
+        {onExportPng && <LineupExport onExportPng={onExportPng} isExportingPng={isExportingPng} />}
       </div>
       <div ref={registerRef} className="rounded-3xl border border-neutral-200 bg-white p-5 text-neutral-900 sm:p-8">
         <h1 className="break-words text-3xl font-black uppercase leading-tight tracking-tighter sm:text-5xl">{title}</h1>
@@ -53,4 +53,8 @@ export function LineupRenderer({ title, date, rows, registerRef, onExportPng, is
       {event && <a href={event.source} target="_blank" rel="noreferrer" className="mt-4 inline-block text-xs font-semibold text-neutral-500 underline">Official event &amp; lineup</a>}
     </section>
   );
+}
+
+export function LineupExport({ onExportPng, isExportingPng }: Pick<Props, 'onExportPng' | 'isExportingPng'>) {
+  return <button type="button" onClick={onExportPng} disabled={isExportingPng} className="primary-btn disabled:opacity-50">{isExportingPng ? 'Exporting PNG…' : 'PNG'}</button>;
 }

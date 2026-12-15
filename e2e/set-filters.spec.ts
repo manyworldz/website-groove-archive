@@ -2,24 +2,26 @@ import { expect, test } from '@playwright/test';
 
 test('the record bin combines all three filters and recovers from no matches', async ({ page }) => {
   await page.goto('/');
+  await page.getByRole('button', { name: 'Filters' }).click();
   const genre = page.getByLabel('Filter by genre');
   await genre.selectOption('House');
   await expect(page.getByRole('status').filter({ hasText: '4 sets' })).toBeVisible();
   await page.getByRole('radio', { name: 'Steady' }).check();
   await page.getByRole('radio', { name: 'Bright' }).check();
   await expect(page.getByRole('heading', { name: 'Sunrise Selector with Batu' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Show next record' })).toBeDisabled();
+  await expect(page.getByRole('button', { name: 'Shuffle' })).toBeDisabled();
 
   await page.getByRole('radio', { name: 'Neutral' }).check();
   await expect(page.getByText('Try another mood, intensity or genre.')).toBeVisible();
   await page.getByRole('button', { name: 'Reset filters' }).click();
   await expect(genre).toHaveValue('All');
   await expect(page.getByRole('radio', { checked: true, name: 'All' })).toHaveCount(2);
-  await expect(page.getByRole('button', { name: 'Show next record' })).toBeEnabled();
+  await expect(page.getByRole('button', { name: 'Shuffle' })).toBeEnabled();
 });
 
 test('arrow keys change the focused scale without flipping the deck', async ({ page }) => {
   await page.goto('/');
+  await page.getByRole('button', { name: 'Filters' }).click();
   const intensity = page.getByRole('group', { name: 'Intensity' });
   await intensity.getByRole('radio', { name: 'All' }).press('ArrowRight');
   await expect(intensity.getByRole('radio', { name: 'Laid-back' })).toBeChecked();

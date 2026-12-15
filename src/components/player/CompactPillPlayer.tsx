@@ -3,27 +3,8 @@
 import { Sleeve } from '@/components/Sleeve';
 import { sleeveFor } from '@/lib/sleeves';
 import { useEffect, useRef, useState } from 'react';
-import type { SVGProps } from 'react';
+import { CompactToggle, OpenPlayerButton } from './PlayerButtons';
 import { usePlayer } from '@/context/PlayerProvider';
-
-// Tiny inline icons to avoid new deps
-const Play = (props: SVGProps<SVGSVGElement>) => (
-  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden {...props}>
-    <path d="M8 5v14l11-7z" />
-  </svg>
-);
-const Pause = (props: SVGProps<SVGSVGElement>) => (
-  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden {...props}>
-    <path d="M6 5h4v14H6zM14 5h4v14h-4z" />
-  </svg>
-);
-const ExternalLink = (props: SVGProps<SVGSVGElement>) => (
-  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden {...props}>
-    <path d="M14 3h7v7" />
-    <path d="M10 14L21 3" />
-    <path d="M21 14v7H3V3h7" />
-  </svg>
-);
 
 function ProgressBar({
   percent,
@@ -130,8 +111,8 @@ export default function CompactPillPlayer() {
     <div
       // Sticky, safe-area aware
       className={
-        'pointer-events-auto fixed inset-x-0 bottom-0 z-40 ' +
-        'px-3 pb-[calc(env(safe-area-inset-bottom,0px)+8px)]'
+        'pointer-events-auto fixed inset-x-0 bottom-[var(--dock-height)] z-40 ' +
+        'px-3 pb-2'
       }
       aria-live="polite"
     >
@@ -147,13 +128,7 @@ export default function CompactPillPlayer() {
       >
         <div className="flex items-center gap-3">
           <span className="w-10 shrink-0"><Sleeve print={sleeveFor(current.row)} genre={current.row.classification} /></span>
-          <button
-            aria-label={playing ? 'Pause' : 'Play'}
-            onClick={toggle}
-            className="grid place-items-center rounded-full bg-white text-neutral-900 w-8 h-8 active:scale-95 shadow ring-1 ring-black/10 hover-lift"
-          >
-            {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
-          </button>
+          <CompactToggle playing={playing} toggle={toggle} />
 
           {/* Title + micro progress */}
           <div className="min-w-0 flex-1">
@@ -167,15 +142,7 @@ export default function CompactPillPlayer() {
           </div>
 
           {/* Open big player modal (no external popout) */}
-          <button
-            type="button"
-            onClick={() => { if(!playing) toggle(); setOpen(true); }}
-            className="grid h-8 w-8 place-items-center rounded-full bg-white/90 text-neutral-900 ring-1 ring-black/10 hover:bg-white hover-lift"
-            aria-label="Open player"
-            title="Open player"
-          >
-            <ExternalLink className="h-4 w-4" />
-          </button>
+          <OpenPlayerButton onClick={() => { if (!playing) toggle(); setOpen(true); }} />
         </div>
       </div>
     </div>

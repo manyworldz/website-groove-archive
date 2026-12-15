@@ -51,3 +51,35 @@ test('list query param stays in sync with the filter input', async ({ page }) =>
   await page.goto('/list?q=techno');
   await expect(filterInput).toHaveValue('techno');
 });
+
+for (const width of [1280, 390]) {
+  test('navigation stays visible and both home links restore Vantage at ' + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: 840 });
+    await page.goto('/');
+    const nav = page.getByRole('navigation', { name: 'Main' });
+    const home = nav.getByRole('link', { name: 'Vantage' });
+    const title = page.getByRole('heading', { level: 1 });
+    const initial = await title.innerText();
+    await page.getByRole('button', { name: 'Shuffle' }).click();
+    await expect(title).not.toHaveText(initial);
+    const selected = await title.innerText();
+    for (const name of ['List', 'Artists', 'Heatmaps']) {
+      const link = nav.getByRole('link', { name });
+      await link.click();
+      await expect(link).toHaveAttribute('aria-current', 'page');
+      await expect(nav).toHaveCSS('position', 'fixed');
+      await expect(home).toBeInViewport();
+      const bounds = await nav.boundingBox();
+      if (width < 900) expect(bounds!.y + bounds!.height).toBeCloseTo(840, 0);
+      else expect(bounds!.width).toBeLessThan(120);
+    }
+    await page.getByRole('link', { name: 'The Groove Archive' }).click();
+    await expect(title).toHaveText(selected);
+    await page.getByRole('link', { name: /Suggest/ }).click();
+    await expect(page).toHaveURL(/\/suggest$/);
+    await home.click();
+    await expect(home).toHaveAttribute('aria-current', 'page');
+    await expect(title).toHaveText(selected);
+    await expect(page.getByRole('heading', { name: 'Explore' })).toBeVisible();
+  });
+}

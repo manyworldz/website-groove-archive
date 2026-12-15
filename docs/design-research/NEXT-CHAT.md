@@ -1,6 +1,6 @@
 # Resume the homepage and icon design
 
-Start with the [Orbit study](website/orbit/README.md). The working app and the later standalone prototype are separate. The remaining decision is the home name and the navigation icons. The artwork notes below are historical.
+Start with the [Orbit study](website/orbit/README.md). The app now uses the Vantage homepage and shared navigation rail. The standalone prototype is a historical reference. The selected Set 1 icons and Vantage label are in the app and prototype. The artwork notes below are historical.
 
 ## Earlier art direction brief
 

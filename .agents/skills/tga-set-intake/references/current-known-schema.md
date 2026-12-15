@@ -1,8 +1,8 @@
 # Current Known TGA Supabase Schema For Set Intake
 
-This reference is derived from `website-tga` repo docs, app queries, and read-only Supabase REST probes as of 2026-05-04. Prefer live Supabase MCP schema inspection when available, but scope this skill to `sets` and `genres`.
+Historical snapshot recorded as of 2026-05-04 from `website-tga` repo docs, app queries, and reported read-only Supabase REST probes. It was not live-reverified during the 2026-10-11 skill review. Confirm current columns, nullability, defaults, foreign keys, and relevant constraints through scoped schema reads; app queries and successful REST selections do not prove these properties.
 
-Project ref used by the repo MCP config: `wwsiitqsrtawewlsurha`.
+Historical project-ref hint: `wwsiitqsrtawewlsurha`. Confirm against current repo configuration/user context before using it; this reference does not select or authorize a target database.
 
 ## Tables Used By This Skill
 
@@ -46,7 +46,7 @@ from sets;
 
 The app maps `sets.title` to `Row.set`, `genres.label` to `Row.classification`, `soundcloud_url` to `Row.soundcloud`, `youtube_url` to `Row.youtube`, and `rating` to `Row.tier`.
 
-## Live Confirmed Public REST Surface
+## Historically Reported Public REST Surface
 
 Read-only anon-key probes confirmed these selectable columns on 2026-05-04:
 
@@ -67,7 +67,7 @@ Use another rating only when the user supplies it explicitly, asks for calibrati
 
 ## Current Genre Rows
 
-Refresh from Supabase before use when possible. Last read-only confirmed genre rows:
+Cached genre rows from the historical snapshot; refresh IDs, labels, and explanations before generating executable SQL. These values are not current verification:
 
 | Label | ID |
 | --- | --- |
@@ -96,4 +96,4 @@ where soundcloud_url = '<canonical_soundcloud_url>'
    or lower(title) = lower('<normalized_title>');
 ```
 
-Use broader title and artist matching when exact matching fails.
+Use broader title and artist matching when exact matching fails. Also query candidates by platform identity and normalize returned URLs: this exact-match example misses stored short URLs, tracking/playlist parameters, and other legacy variants. Paginate candidate results as needed. An unavailable or RLS-limited read is not proof that a row does not exist; never convert an access failure into a duplicate-free result.

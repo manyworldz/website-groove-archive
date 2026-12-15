@@ -1,5 +1,7 @@
 'use client';
 
+import Link from 'next/link';
+import type { ChangeEventHandler } from 'react';
 import { bucketFromRating } from '@/lib/heatmaps';
 import theme from './HeatmapTheme.module.css';
 
@@ -35,4 +37,20 @@ export function DownloadHeatmapButton({ onClick, busy = false }: { onClick: () =
       <path d="M5.5 16v2.5A1.5 1.5 0 0 0 7 20h10a1.5 1.5 0 0 0 1.5-1.5V16" />
     </svg>
   </button>;
+}
+
+export function GalleryLink({ recovery = false }: { recovery?: boolean }) {
+  return <Link href="/heatmaps" className={recovery ? 'primary-btn' : 'archive-outline'}>
+    {!recovery && <svg aria-hidden="true" width="16" height="16" fill="none" viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" stroke="currentColor" strokeWidth={2} d="M15 19l-7-7 7-7" />
+    </svg>}
+    {recovery ? 'Back to all heatmaps' : 'Gallery'}
+  </Link>;
+}
+
+export function UploadCsv({ onChange }: { onChange: ChangeEventHandler<HTMLInputElement> }) {
+  return <label className="archive-upload">
+    Upload CSV
+    <input type="file" className="sr-only" accept=".csv" onChange={onChange} />
+  </label>;
 }

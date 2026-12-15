@@ -19,7 +19,7 @@ export function HeatmapTile({ title, date, number = 1, isCustom = false, lineup 
   const href = `/heatmaps/${slug}`;
 
   if (isCustom) return (
-    <Link href={href} className="grid aspect-square place-items-center border border-dashed border-white/40 text-xl font-bold">
+    <Link href={href} className="grid aspect-square place-items-center border border-dashed border-white/40 p-3 text-center text-lg font-bold">
       ＋ Make your own
     </Link>
   );
@@ -29,7 +29,7 @@ export function HeatmapTile({ title, date, number = 1, isCustom = false, lineup 
     number: 'F' + String(number).padStart(2, '0'),
     artist: title.split(' - ')[0],
     caption: date,
-    code: lineup ? 'Lineup' : 'Timetable',
+    date: lineup ? 'Lineup' : 'Timetable',
   };
 
   return <Link href={href} className="poster block">

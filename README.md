@@ -4,6 +4,13 @@ Curated DJ set discovery app built with Next.js App Router and Supabase-backed d
 
 [Design research and next steps](docs/design-research/README.md) covers the Record Shop redesign, Festival Editions heatmaps and space artwork experiments.
 
+## Storybook
+
+Run `npm run storybook` and open [All buttons](http://127.0.0.1:6030/?path=/story/archive-controls--all-buttons) or the [Vantage panel](http://127.0.0.1:6030/?path=/story/archive-controls--vantage).
+Use Controls to preview colours across the header, navigation and playback buttons. Changes stay in the preview.
+Edit the `--archive-*` variables in `src/app/shop.css` to change the site defaults.
+Run `npm run build-storybook` for a static preview.
+
 ## Stack
 
 - Next.js 16 (App Router)

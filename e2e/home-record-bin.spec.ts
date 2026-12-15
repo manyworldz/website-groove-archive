@@ -1,66 +1,109 @@
 import { test, expect } from '@playwright/test';
 
-function escapeRegExp(value: string) {
-  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-}
-
-test('renders the record-bin homepage on desktop', async ({ page }) => {
+test('Vantage keeps the hero focused on playback and discovery', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('region', { name: 'Record Bin' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/\S+/);
+  const buttons = page.locator('.deck-buttons > button');
+  await expect(buttons).toHaveText(['Play', 'Shuffle', 'Mix']);
+  await expect(page.locator('.deck-screen dt')).toHaveText(['Mood', 'Drive']);
+  const wordmark = page.getByRole('link', { name: 'The Groove Archive' });
+  const paper = await wordmark.evaluate(node => getComputedStyle(node).backgroundColor);
+  const ink = await wordmark.evaluate(node => getComputedStyle(node).color);
+  expect(paper).not.toEqual(ink);
+  await expect(buttons.first()).toHaveCSS('background-color', paper);
+  await expect(buttons.first()).toHaveCSS('color', ink);
+  await expect(page.getByRole('link', { name: 'Artists', exact: true })).toHaveCSS('color', paper);
+  await expect(page.getByRole('heading', { name: 'Explore' })).toBeVisible();
+  await expect(page.getByLabel('Filter by genre')).toBeHidden();
+  await page.getByRole('button', { name: 'Filters' }).click();
   await expect(page.getByLabel('Filter by genre')).toHaveValue('All');
-
-  const activeCardTitle = page.getByRole('heading', { level: 2 }).first();
-  await expect(activeCardTitle).toHaveText(/\S+/);
-  const activeTitle = (await activeCardTitle.textContent())?.trim() ?? '';
-
-  await expect(
-    page.getByRole('button', {
-      name: new RegExp(`^Open ${escapeRegExp(activeTitle)} on `),
-    }).first(),
-  ).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Show next record' })).toBeVisible();
 });
 
-test('advances the homepage deck with desktop controls', async ({ page }) => {
+test('mood changes the object while drive controls the waveform', async ({ page }) => {
   await page.goto('/');
-  const activeCardTitle = page.getByRole('heading', { level: 2 }).first();
-  const initialTitle = (await activeCardTitle.textContent())?.trim() ?? '';
+  let waveform;
+  for (const [mood, object] of [['Bright', 'sun'], ['Neutral', 'planet'], ['Dark', 'black-hole']]) {
+    await page.getByRole('button', { name: 'Mood and drive' }).click();
+    await page.getByRole('button', { name: mood + ', Driving' }).click();
+    await expect(page.locator('.scan-' + object)).toBeVisible();
+    const trace = await page.locator('.scan-trace').getAttribute('d');
+    if (waveform) expect(trace).toBe(waveform);
+    waveform = trace;
+  }
+  await page.getByRole('button', { name: 'Mood and drive' }).click();
+  await page.getByRole('button', { name: 'Dark, Steady' }).click();
+  await expect(page.locator('.scan-black-hole')).toBeVisible();
+  await expect(page.locator('.scan-trace')).not.toHaveAttribute('d', waveform!);
+});
 
-  await page.getByRole('button', { name: 'Show next record' }).click();
-  await expect(activeCardTitle).not.toHaveText(initialTitle);
-
-  const movedTitle = (await activeCardTitle.textContent())?.trim() ?? '';
-  expect(movedTitle).not.toBe(initialTitle);
-
-  await page.getByRole('button', { name: 'Show previous record' }).click();
-  await expect(activeCardTitle).toHaveText(initialTitle);
+test('only the waveform sweeps and reduced motion keeps a static trace', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/');
+  await expect(page.locator('.scan-sun, .scan-planet, .scan-black-hole')).toHaveCSS('animation-name', 'none');
+  await expect(page.locator('.scan-sweep')).toHaveCSS('animation-name', 'ecg-sweep');
+  await expect(page.locator('.scan-trace')).toBeHidden();
+  await expect(page.locator('.scan-pulse path')).toHaveAttribute('d', (await page.locator('.scan-trace').getAttribute('d'))!);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(page.locator('.scan-pulse')).toBeHidden();
+  await expect(page.locator('.scan-trace')).toBeVisible();
 });
 
 test('filters the homepage deck by genre', async ({ page }) => {
   await page.goto('/');
+  await page.getByRole('button', { name: 'Filters' }).click();
   const filter = page.getByLabel('Filter by genre');
   await filter.selectOption('House');
   await expect(filter).toHaveValue('House');
 
-  const activeCardTitle = page.getByRole('heading', { level: 2 }).first();
+  const activeCardTitle = page.getByRole('heading', { level: 1 }).first();
   const initialTitle = (await activeCardTitle.textContent())?.trim() ?? '';
 
-  await page.getByRole('button', { name: 'Show next record' }).click();
+  await page.getByRole('button', { name: 'Shuffle' }).click();
   await expect(activeCardTitle).not.toHaveText(initialTitle);
 });
 
 test('mobile sleeve selection, swiping and keyboard controls stay in sync', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 840 });
   await page.goto('/');
-  const title = page.getByRole('heading', { level: 2 }).first();
-  const next = page.locator('.shelf-prints button').first();
+  const title = page.getByRole('heading', { level: 1 }).first();
+  const sleeves = page.locator('.shelf-prints button');
+  const order = await sleeves.allTextContents();
+  const next = sleeves.first();
   const artist = await next.locator('.print-name').innerText();
   await next.click();
   await expect(title).toHaveText(artist);
+  await expect(next).toHaveAttribute('aria-current', 'true');
+  expect(await sleeves.allTextContents()).toEqual(order);
   const orbit = page.locator('.orbit');
   await orbit.dispatchEvent('touchstart', { touches: [{ identifier: 1, clientX: 270 }] });
   await orbit.dispatchEvent('touchend', { changedTouches: [{ identifier: 1, clientX: 75 }] });
   await expect(title).not.toHaveText(artist);
   await page.keyboard.press('ArrowLeft');
   await expect(title).toHaveText(artist);
+});
+
+test('the mixer prioritises the chosen paper across routes and All restores the deck', async ({page}) => {
+  await page.setViewportSize({width: 390, height: 844});
+  await page.goto('/');
+  const title = page.getByRole('heading', { level: 1 });
+  const first = await title.innerText();
+  const open = page.getByRole('button', { name: 'Mood and drive' });
+  await open.click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog.locator('.mix-grid button')).toHaveCount(9);
+  await dialog.getByRole('button', { name: 'Bright, Steady' }).click();
+  await expect(dialog).toBeHidden();
+  await expect(title).toHaveText('Batu');
+  await expect(page.locator('.deck-screen dd')).toHaveText(['Bright', 'Steady']);
+  await page.getByRole('link', {name:'List', exact:true}).click();
+  await expect(page.getByRole('article').first()).toContainText('Sunrise Selector');
+  await page.getByRole('link', {name:'Vantage'}).click();
+  await open.click();
+  await expect(dialog.getByRole('button', {name:'Bright, Steady'})).toHaveAttribute('aria-pressed','true');
+  await dialog.getByRole('button', {name:'All', exact:true}).click();
+  await expect(title).toHaveText(first);
+  await open.click();
+  await expect(dialog.getByRole('button', {name:'All', exact:true})).toHaveAttribute('aria-pressed','true');
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
 });

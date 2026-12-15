@@ -81,13 +81,8 @@ export default function CommandBar({ rows, onNavigate, open, setOpen }: { open: 
               <div className="max-h-[40vh] overflow-auto">
                 <div className="px-4 py-2 text-xs uppercase tracking-widest opacity-70">pages</div>
                 {pageActions.map(it => (
-                  <button
-                    key={it.label}
-                    onClick={() => { it.action(); setOpen(false); setQ(""); setSel(0); }}
-                    className="w-full text-left px-4 py-2 hover:bg-white/10 hover-lift"
-                  >
-                    {it.label}
-                  </button>
+                  <PageAction key={it.label} label={it.label}
+                    onClick={() => { it.action(); setOpen(false); setQ(""); setSel(0); }} />
                 ))}
               </div>
               <div className="max-h-[40vh] overflow-auto">
@@ -109,29 +104,11 @@ export default function CommandBar({ rows, onNavigate, open, setOpen }: { open: 
                           const hasPlayable = !!(r.youtube ?? r.soundcloud);
                           const hasOutbound = !!primary;
                           return (
-                            <>
-                              <button
-                                className="btn-secondary hover-lift disabled:pointer-events-none disabled:opacity-40"
-                                onClick={() => { if (hasPlayable) enqueue(r); }}
-                                disabled={!hasPlayable}
-                              >
-                                queue
-                              </button>
-                              <button
-                                className="btn-secondary hover-lift disabled:pointer-events-none disabled:opacity-40"
-                                onClick={() => { if (primary) copyToClipboard(primary); }}
-                                disabled={!hasOutbound}
-                              >
-                                copy
-                              </button>
-                              <button
-                                className="btn-secondary hover-lift disabled:pointer-events-none disabled:opacity-40"
-                                onClick={() => { if (primary) window.open(primary, "_blank", "noopener,noreferrer"); }}
-                                disabled={!hasOutbound}
-                              >
-                                open
-                              </button>
-                            </>
+                            <ResultButtons
+                              onQueue={hasPlayable ? () => enqueue(r) : undefined}
+                              onCopy={hasOutbound ? () => copyToClipboard(primary) : undefined}
+                              onOpen={hasOutbound ? () => window.open(primary, "_blank", "noopener,noreferrer") : undefined}
+                            />
                           );
                         })()}
                       </div>
@@ -147,4 +124,17 @@ export default function CommandBar({ rows, onNavigate, open, setOpen }: { open: 
     </AnimatePresence>
     </>
   );
+}
+
+export function PageAction({ label, onClick }: { label: string; onClick: () => void }) {
+  return <button onClick={onClick} className="w-full text-left px-4 py-2 hover:bg-white/10 hover-lift">{label}</button>;
+}
+
+export function ResultButtons({ onQueue, onCopy, onOpen }: {
+  onQueue?: () => void; onCopy?: () => void; onOpen?: () => void;
+}) {
+  return <>{Object.entries({ queue: onQueue, copy: onCopy, open: onOpen }).map(([label, action]) => (
+    <button key={label} className="btn-secondary hover-lift disabled:pointer-events-none disabled:opacity-40"
+      onClick={action} disabled={!action}>{label}</button>
+  ))}</>;
 }

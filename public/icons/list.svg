@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <g transform="translate(0 3)">
+  <path id="star" d="M18 5Q19 16 30 17Q19 18 18 29Q17 18 6 17Q17 16 18 5"/>
+  <use href="#star" y="30"/><use href="#star" y="60"/>
+  <path d="M40 17H94M40 47H94M40 77H94" fill="none" stroke="black" stroke-width="8" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -36,7 +36,7 @@ export function DesktopHeatmap({ groupKey, title, rows, pxPerMin, registerRef, o
   const hours = layout.hours.filter(hour => hour >= layout.minStart && hour <= layout.maxEnd);
   const ticks = [layout.minStart, ...hours.filter(hour => (hour - layout.minStart) * scale > 22 && (layout.maxEnd - hour) * scale > 22), layout.maxEnd];
 
-  return <section className={`${theme.surface} ${styles.sheet}`} style={{ maxWidth: idealWidth + 48 }} aria-labelledby={`h-${groupKey}`}>
+  return <section className={`${theme.surface} ${styles.sheet}`} style={{ maxWidth: idealWidth + 48, marginLeft: groupKey === 'custom-preview' ? undefined : `max(0px, (100% - ${idealWidth + 48}px - var(--rail-width, 0px)) / 2)` }} aria-labelledby={`h-${groupKey}`}>
     <header className={styles.header}>
       <h1 id={`h-${groupKey}`}>{title}</h1>
       {showExport && download && <DownloadHeatmapButton onClick={download} busy={isExportingPng} />}

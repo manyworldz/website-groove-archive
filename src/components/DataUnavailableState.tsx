@@ -20,22 +20,28 @@ export default function DataUnavailableState() {
             The archive could not load its current data right now. Please try refreshing in a moment.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <button
-              type="button"
-              onClick={() => router.refresh()}
-              className="rounded-full border border-neutral-900 bg-neutral-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-neutral-800 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-neutral-900/20"
-            >
-              Refresh
-            </button>
-            <Link
-              href="/"
-              className="rounded-full border border-neutral-300 bg-white px-5 py-2.5 text-sm font-semibold text-neutral-900 transition hover:-translate-y-0.5 hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-neutral-900/10"
-            >
-              Back to home
-            </Link>
+            <RecoveryButtons onRefresh={() => router.refresh()} />
           </div>
         </div>
       </div>
     </section>
   );
+}
+
+export function RecoveryButtons({ onRefresh }: { onRefresh: () => void }) {
+  return <>
+    <button
+      type="button"
+      onClick={onRefresh}
+      className="rounded-full border border-neutral-900 bg-neutral-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-neutral-800 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-neutral-900/20"
+    >
+      Refresh
+    </button>
+    <Link
+      href="/"
+      className="rounded-full border border-neutral-300 bg-white px-5 py-2.5 text-sm font-semibold text-neutral-900 transition hover:-translate-y-0.5 hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-neutral-900/10"
+    >
+      Back to home
+    </Link>
+  </>;
 }

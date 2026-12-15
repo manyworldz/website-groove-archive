@@ -39,30 +39,7 @@ export default function SuggestPageClient() {
         </ul>
       </div>
 
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-        <motion.a
-          href={mailtoHref}
-          onClick={() => { trackSuggest('suggest_click_mailto'); }}
-          className="inline-flex items-center justify-center primary-btn focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black/40 w-full sm:w-auto"
-          aria-label="Open your email app to send a suggestion"
-          whileHover={{ y: -1, scale: 1.01 }}
-          whileTap={{ y: 0, scale: 0.99 }}
-        >
-          Mail me
-        </motion.a>
-        <motion.a
-          href={gmailHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={() => { trackSuggest('suggest_click_gmail'); }}
-          className="inline-flex items-center justify-center rounded-full border border-white/30 px-5 py-3 hover:bg-black/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black/40 w-full sm:w-auto"
-          aria-label="Open Gmail to send a suggestion"
-          whileHover={{ y: -1, scale: 1.01 }}
-          whileTap={{ y: 0, scale: 0.99 }}
-        >
-          Open in Gmail
-        </motion.a>
-      </div>
+      <SuggestButtons mailtoHref={mailtoHref} gmailHref={gmailHref} />
 
       <div className="border-t border-white/20 py-5 text-sm text-[#bbb8c7]">
         Prefer another channel? Drop me a line at{' '}
@@ -72,5 +49,34 @@ export default function SuggestPageClient() {
         and the set will find its way to the archive.
       </div>
     </section>
+  );
+}
+
+export function SuggestButtons({ mailtoHref, gmailHref }: { mailtoHref: string; gmailHref: string }) {
+  return (
+    <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+      <motion.a
+        href={mailtoHref}
+        onClick={() => { trackSuggest('suggest_click_mailto'); }}
+        className="inline-flex items-center justify-center primary-btn focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black/40 w-full sm:w-auto"
+        aria-label="Open your email app to send a suggestion"
+        whileHover={{ y: -1, scale: 1.01 }}
+        whileTap={{ y: 0, scale: 0.99 }}
+      >
+        Mail me
+      </motion.a>
+      <motion.a
+        href={gmailHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={() => { trackSuggest('suggest_click_gmail'); }}
+        className="archive-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black/40 w-full sm:w-auto"
+        aria-label="Open Gmail to send a suggestion"
+        whileHover={{ y: -1, scale: 1.01 }}
+        whileTap={{ y: 0, scale: 0.99 }}
+      >
+        Open in Gmail
+      </motion.a>
+    </div>
   );
 }

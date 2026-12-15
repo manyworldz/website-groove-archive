@@ -1,6 +1,6 @@
 // src/components/Header.tsx
 'use client';
-import { useEffect, useRef } from 'react';
+import { type CSSProperties, useEffect, useRef } from 'react';
 import { SearchIcon } from './icons';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -40,7 +40,7 @@ export function WordmarkHeader({ onSearch }: { onSearch: () => void }) {
   }, []);
 
   const navLinks = [
-    { href: '/', label: 'Record bin' },
+    { href: '/', label: 'Vantage' },
     { href: '/list', label: 'List' },
     { href: '/artists', label: 'Artists' },
     { href: '/heatmaps', label: 'Heatmaps' },
@@ -49,10 +49,13 @@ export function WordmarkHeader({ onSearch }: { onSearch: () => void }) {
   return (
     <header ref={headerRef} className="masthead">
       <div className="shop-width">
-        <Link href="/" className="wordmark"><span className="grooves" />The Groove Archive</Link>
-        <nav aria-label="Main">
+        <Link href="/" className="wordmark"><span className="archive-logo" aria-hidden="true" />The Groove Archive</Link>
+        <nav className="archive-rail" aria-label="Main">
           {navLinks.map(({href, label}) => (
-            <Link key={href} href={href} aria-current={pathname === href || pathname.startsWith(href + '/') ? 'page' : undefined}>{label}</Link>
+            <Link key={href} href={href} aria-current={pathname === href || pathname.startsWith(href + '/') ? 'page' : undefined}>
+              <span aria-hidden="true" className="nav-symbol" style={{ '--symbol': 'url(/icons/' + label.toLowerCase() + '.svg)' } as CSSProperties} />
+              <span>{label}</span>
+            </Link>
           ))}
         </nav>
         <button aria-label="Search archive" onClick={onSearch}><SearchIcon /></button>

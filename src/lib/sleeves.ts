@@ -1,11 +1,15 @@
 import catalogue from './pressings.json';
-import type { Row } from './types';
+import { intensities, type Row } from './types';
 
-const papers = [
-  ['#ff6742','#381113'], ['#b29aff','#211344'], ['#ffcb51','#262012'],
-  ['#a4d5ec','#15214a'], ['#f794b8','#431330'], ['#ddea64','#13342a'],
-  ['#154937','#e7fa9a'], ['#393895','#fff1ce'], ['#29262c','#ffdaae'],
+export const papers = [
+  // OKLCH from Bright / Laid-back (L 95%, hue 107°).
+  // Right: −12 lightness points, −39°. Down: −27 points, +110°.
+  // Use 88% of available sRGB chroma, tapering to 14% for black.
+  ['#fdf652','#343014'], ['#f9b972','#341b0b'], ['#f57565','#381113'],
+  ['#34a8c3','#082230'], ['#278674','#020605'], ['#296216','#fffbe4'],
+  ['#761878','#ffe9fd'], ['#2d0f6d','#fff1ce'], ['#0d1012','#ffdaae'],
 ];
+export const firstPaper = { Bright: 0, Neutral: 3, Dark: 6 };
 const pressings: Record<string, (typeof catalogue)[keyof typeof catalogue]> = catalogue;
 
 // Optional finished, square covers keyed by set ID. Both providers use the same print.
@@ -30,13 +34,20 @@ export function sleeveFor(row: Row) {
     ? (title.slice(0, offset) + title.slice(offset + artist.length)).replace(/^[\s|@:-]+|[\s|@:-]+$/g, '')
     : print?.caption ?? (guest ? event : rest.join(' · '));
   const number = print?.number ?? String(217 + seed % 9783);
-  const object = print?.object ?? (seed % 41 + 1);
+  // Only fixtures and festival posters lack a set ID. A new database row
+  // awaiting its catalogue entry must never borrow a recording's artwork.
+  const object = print?.object ?? (row.id ? null :
+    (seed % 200 < 100 ? 'H' : 'W') + String(seed % 100 + 1).padStart(3, '0'));
+  const colour = row.mood && row.intensity
+    ? firstPaper[row.mood] + intensities.indexOf(row.intensity)
+    : print?.colour ?? ((seed >>> 8) % papers.length);
   return {
     artist, details, number,
-    caption: print?.caption || details || 'The Groove Archive',
-    code: print?.code.match(/^\d{4}$/)?.[0] || title.match(/\b(?:19|20)\d{2}\b/)?.[0] || 'DJ SET',
-    paper: papers[print?.colour ?? ((seed >>> 8) % papers.length)],
-    image: '/celestial/H' + String(object).padStart(3, '0') + '.webp',
+    moodDrive: [row.mood, row.intensity].filter(Boolean).join(' / '),
+    caption: print?.caption ?? details.replace(/\s*\b(?:19|20)\d{2}$/, '').trim(),
+    date: print?.date === '9999' ? '' : print?.date ?? title.match(/\b(?:19|20)\d{2}\b/)?.[0] ?? '',
+    paper: papers[colour],
+    image: object ? '/celestial/' + object + '.webp' : null,
     cover: covers[id],
   };
 }

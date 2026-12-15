@@ -17,7 +17,9 @@
     "test:e2e:headed": "playwright test --headed",
     "test:coverage": "vitest run --coverage",
     "visual:smoke": "cross-env NEXT_PUBLIC_SUPABASE_URL=https://example.supabase.co NEXT_PUBLIC_SUPABASE_ANON_KEY=ci-placeholder-anon-key playwright test e2e/home-record-bin.spec.ts e2e/site-smoke.spec.ts",
-    "logs:supabase": "node scripts/analyze-supabase-log.mjs"
+    "logs:supabase": "node scripts/analyze-supabase-log.mjs",
+    "storybook": "storybook dev -p 6030 --host 127.0.0.1 --no-open --disable-telemetry",
+    "build-storybook": "storybook build --disable-telemetry"
   },
   "dependencies": {
     "@floating-ui/react": "^0.27.18",
@@ -34,6 +36,7 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.58.2",
+    "@storybook/nextjs-vite": "^10.6.10",
     "@tailwindcss/postcss": "^4.2.1",
     "@types/node": "^22.19.11",
     "@types/papaparse": "^5.5.2",
@@ -43,8 +46,10 @@
     "cross-env": "^10.1.0",
     "eslint": "^9.39.3",
     "eslint-config-next": "16.1.6",
+    "storybook": "^10.6.10",
     "tailwindcss": "^4.2.1",
     "typescript": "^5.9.3",
+    "vite": "^7.3.8",
     "vitest": "^4.0.18"
   }
 }

@@ -1,0 +1,17 @@
+.button-gallery .observatory {padding:clamp(12px,3vw,40px)}
+.button-gallery main,.button-gallery .masthead {width:min(100%,1080px);margin:auto}
+.button-gallery .masthead {position:static;background:none}
+.button-gallery .masthead>div {width:100%;height:auto;flex-wrap:wrap}
+.button-gallery .archive-rail {position:static;transform:none;order:5;flex:0 0 100%;height:auto;width:auto;flex-direction:row;justify-content:start;padding:0;background:none;border:none}
+.button-gallery .archive-rail:before,.button-gallery .archive-rail a:before {display:none}
+.button-gallery .archive-rail a {max-width:100px;height:90px}
+.button-gallery main>section {padding:20px 0;border-top:1px solid var(--line)}
+.button-gallery main>section>h2 {font:600 12px monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.button-gallery .samples {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.button-gallery .samples.light {padding:14px;border-radius:14px}
+.button-gallery .flight-deck {width:min(100%,350px);padding:12px;margin:0}
+.button-gallery .deck-buttons {margin:0}
+.button-gallery .samples>.fixed {position:static}
+.button-gallery .bin-filters {justify-content:start;padding-bottom:24px}
+.button-gallery .mix-dialog {width:min(100%,340px);margin:0;max-height:none}
+.button-gallery .shelf-prints {width:min(100%,320px);grid-template-columns:repeat(2,minmax(0,1fr))}

@@ -1,4 +1,4 @@
 interface:
   display_name: "TGA Set Intake"
-  short_description: "Prepare Groove Archive set SQL suggestions"
-  default_prompt: "Use $tga-set-intake to analyze these YouTube or SoundCloud links and propose the SQL update."
+  short_description: "Research Groove Archive sets and prepare unique sleeves"
+  default_prompt: "Use $tga-set-intake to research these YouTube or SoundCloud links, check duplicates, and prepare a read-only intake proposal with SQL for resolved changes."
