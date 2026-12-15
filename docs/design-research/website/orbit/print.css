@@ -1,0 +1,15 @@
+.grooves {width:33px;height:33px;border-radius:50%;background:radial-gradient(circle,#ff956e 8%,transparent 10%),repeating-radial-gradient(circle,transparent 0 2px,currentColor 2.5px 4px);position:relative}
+.grooves:after {content:"";position:absolute;inset:30% -18%;border:1px solid currentColor;border-radius:50%;transform:rotate(-30deg)}
+.turntable {width:67%;margin-left:3%;transform:rotate(-5deg);filter:drop-shadow(3px 14px 14px #0009)}
+.vinyl {position:absolute;width:97%;aspect-ratio:1;left:43%;top:6%;border-radius:50%;border:4px solid #09090c;box-shadow:0 0 0 1px #ffffff38,inset 0 0 0 2px #494744;background:repeating-radial-gradient(circle,#1114 0 .45px,#aaa2 .9px,transparent 1.3px 2.1px),repeating-conic-gradient(from 25deg,#111 0deg,#292727 16deg,#080908 39deg,#111 61deg,#494747 96deg,#161716 117deg,#080808 145deg,#101010 180deg)}
+.vinyl span {position:absolute;inset:32%;border-radius:50%;background:radial-gradient(circle,#201c19 4%,#e0d9ce 5% 6%,transparent 7% 56%,#201c19 57% 58%,transparent 59%);box-shadow:0 0 0 4px #111,0 0 0 5px #aaa4}
+.sleeve {container-type:inline-size;display:block;width:100%;aspect-ratio:1;position:relative;overflow:hidden;box-shadow:1px 3px 7px #0006;font-family:Arial,sans-serif;text-align:left}
+.sleeve:after {content:"";position:absolute;inset:0;background:url('../../../../public/grain.svg');opacity:.29;mix-blend-mode:overlay}
+.finished,.celestial {position:absolute;inset:0;background:center/contain no-repeat}
+.celestial {inset:10% 6% 30%}
+.imprint,.print-name {position:absolute;left:4.5%;right:4.5%;display:flex;align-items:center}
+.imprint {justify-content:space-between;font:bold 3cqw/1 monospace;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap;gap:3%}
+.imprint span {overflow:hidden;text-overflow:ellipsis}
+.imprint:first-child {top:4%}
+.imprint:last-child {bottom:4%;border-top:.42cqw solid;padding-top:1.8%}
+.print-name {bottom:11%;font-weight:750;line-height:.95;letter-spacing:-.075em;max-height:23%;text-wrap:balance;overflow-wrap:anywhere}
