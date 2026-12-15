@@ -58,6 +58,10 @@ for (const width of [1280, 390]) {
     await page.goto('/');
     const nav = page.getByRole('navigation', { name: 'Main' });
     const home = nav.getByRole('link', { name: 'Vantage' });
+    const label = await page.locator('.deck-screen dt').first().evaluate(el => getComputedStyle(el).color);
+    await expect(page.getByRole('link', { name: 'The Groove Archive' })).toHaveCSS('background-color', label);
+    await expect(nav.getByRole('link', { name: 'Artists' }).locator('.nav-symbol')).toHaveCSS('color', label);
+    await expect(home.locator('.nav-symbol')).toHaveCSS('color', 'rgb(120, 250, 221)');
     const title = page.getByRole('heading', { level: 1 });
     const initial = await title.innerText();
     await page.getByRole('button', { name: 'Shuffle' }).click();
