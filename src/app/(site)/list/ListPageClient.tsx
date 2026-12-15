@@ -1,5 +1,7 @@
 'use client';
 
+import { useMixPreference } from '@/components/home/VantageContext';
+import { orderByMix } from '@/lib/mixOrder';
 import { Sleeve } from '@/components/Sleeve';
 import { sleeveFor } from '@/lib/sleeves';
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -23,6 +25,7 @@ type Props = {
 };
 
 export default function ListPageClient({ rows, genres }: Props) {
+  const mix = useMixPreference();
   const { play } = usePlayerActions();
   const searchParams = useSearchParams();
 
@@ -36,8 +39,8 @@ export default function ListPageClient({ rows, genres }: Props) {
 
   const genreOptions = useMemo(() => buildGenreOptions(rows), [rows]);
   const filtered = useMemo(
-    () => searchSets(filterSets(rows, filters), q),
-    [rows, filters, q],
+    () => orderByMix(searchSets(filterSets(rows, filters), q), mix),
+    [rows, filters, q, mix],
   );
 
   const byLabel = useMemo(() => {

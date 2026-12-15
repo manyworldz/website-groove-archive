@@ -58,10 +58,7 @@ export function MobileHeatmap({ groupKey, title, rows, registerRef, onExportPng,
               <span className={styles.count}>{activeIndex + 1}/{layout.stages.length}</span>
             </div>
           </div>
-          <div className={styles.arrows}>
-            <button type="button" aria-label="Previous stage" onClick={() => moveStage(-1)} disabled={activeIndex === 0}><Arrow back /></button>
-            <button type="button" aria-label="Next stage" onClick={() => moveStage(1)} disabled={activeIndex === layout.stages.length - 1}><Arrow /></button>
-          </div>
+          <StageArrows activeIndex={activeIndex} count={layout.stages.length} moveStage={moveStage} />
         </nav>
 
         <div className={styles.schedule} data-testid="heatmap-stage-viewport"
@@ -103,4 +100,15 @@ export function MobileHeatmap({ groupKey, title, rows, registerRef, onExportPng,
 
 function Arrow({ back = false }: { back?: boolean }) {
   return <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round"><path d={back ? 'm14 6.5-5.5 5.5 5.5 5.5' : 'm10 6.5 5.5 5.5-5.5 5.5'} /></svg>;
+}
+
+export function StageArrows({ activeIndex, count, moveStage }: {
+  activeIndex: number; count: number; moveStage: (direction: number) => void;
+}) {
+  return (
+    <div className={styles.arrows}>
+      <button type="button" aria-label="Previous stage" onClick={() => moveStage(-1)} disabled={activeIndex === 0}><Arrow back /></button>
+      <button type="button" aria-label="Next stage" onClick={() => moveStage(1)} disabled={activeIndex === count - 1}><Arrow /></button>
+    </div>
+  );
 }

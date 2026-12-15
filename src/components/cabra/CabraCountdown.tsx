@@ -154,46 +154,54 @@ export default function CabraCountdown({ initialNow }: CabraCountdownProps) {
           </div>
 
           <aside className="grid min-h-0 grid-cols-2 gap-px overflow-hidden bg-black/12 sm:grid-cols-4 lg:grid-cols-1 lg:grid-rows-4">
-            {summaryRows.map(row => {
-              const isActive = row.id === mode;
-              const valueSizeClass =
-                row.id === 'seconds'
-                  ? 'text-[1.22rem] sm:text-[1.35rem] lg:text-[2.15rem]'
-                  : row.id === 'minutes'
-                    ? 'text-[1.3rem] sm:text-[1.45rem] lg:text-[2.25rem]'
-                    : row.id === 'hours'
-                      ? 'text-[1.38rem] sm:text-[1.55rem] lg:text-[2.35rem]'
-                      : 'text-[1.5rem] sm:text-[1.7rem] lg:text-[2.5rem]';
-
-              return (
-                <button
-                  key={row.id}
-                  type="button"
-                  onClick={() => handleModeChange(row.id)}
-                  aria-pressed={isActive}
-                  className={`flex min-h-20 flex-col justify-between px-4 py-4 text-left transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/20 focus-visible:ring-inset lg:min-h-0 lg:px-6 lg:py-5 ${
-                    isActive
-                      ? 'bg-[#141311] text-[#faf7f0]'
-                      : 'bg-[#faf6ee] text-[#191816] hover:bg-[#efe8da]'
-                  }`}
-                >
-                  <span
-                    className={`text-[0.54rem] font-medium uppercase tracking-[0.26em] sm:text-[0.56rem] sm:tracking-[0.28em] lg:text-[0.62rem] lg:tracking-[0.32em] ${
-                      isActive ? 'text-white/70' : 'text-black/50'
-                    }`}
-                  >
-                    {row.label}
-                  </span>
-
-                  <span className={`font-mono leading-none tracking-[-0.08em] tabular-nums ${valueSizeClass}`}>
-                    {row.value}
-                  </span>
-                </button>
-              );
-            })}
+            <CountdownButtons summaryRows={summaryRows} mode={mode} handleModeChange={handleModeChange} />
           </aside>
         </div>
       </motion.div>
     </section>
   );
+}
+
+export function CountdownButtons({ summaryRows, mode, handleModeChange }: {
+  summaryRows: { id: CountdownMode; label: string; value: string }[];
+  mode: CountdownMode;
+  handleModeChange: (mode: CountdownMode) => void;
+}) {
+  return <>{summaryRows.map(row => {
+    const isActive = row.id === mode;
+    const valueSizeClass =
+      row.id === 'seconds'
+        ? 'text-[1.22rem] sm:text-[1.35rem] lg:text-[2.15rem]'
+        : row.id === 'minutes'
+          ? 'text-[1.3rem] sm:text-[1.45rem] lg:text-[2.25rem]'
+          : row.id === 'hours'
+            ? 'text-[1.38rem] sm:text-[1.55rem] lg:text-[2.35rem]'
+            : 'text-[1.5rem] sm:text-[1.7rem] lg:text-[2.5rem]';
+
+    return (
+      <button
+        key={row.id}
+        type="button"
+        onClick={() => handleModeChange(row.id)}
+        aria-pressed={isActive}
+        className={`flex min-h-20 flex-col justify-between px-4 py-4 text-left transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/20 focus-visible:ring-inset lg:min-h-0 lg:px-6 lg:py-5 ${
+          isActive
+            ? 'bg-[#141311] text-[#faf7f0]'
+            : 'bg-[#faf6ee] text-[#191816] hover:bg-[#efe8da]'
+        }`}
+      >
+        <span
+          className={`text-[0.54rem] font-medium uppercase tracking-[0.26em] sm:text-[0.56rem] sm:tracking-[0.28em] lg:text-[0.62rem] lg:tracking-[0.32em] ${
+            isActive ? 'text-white/70' : 'text-black/50'
+          }`}
+        >
+          {row.label}
+        </span>
+
+        <span className={`font-mono leading-none tracking-[-0.08em] tabular-nums ${valueSizeClass}`}>
+          {row.value}
+        </span>
+      </button>
+    );
+  })}</>;
 }

@@ -1,5 +1,6 @@
 'use client';
 
+import { navButtonClass, activePlatformButtonClass } from './buttonStyles';
 import { motion, type PanInfo, useReducedMotion } from 'framer-motion';
 import Image from 'next/image';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -135,11 +136,6 @@ function getTransition(reducedMotion: boolean) {
 
   return { type: 'spring', stiffness: 320, damping: 32, mass: 0.84 } as const;
 }
-
-const navButtonClass =
-  'flex h-11 w-11 items-center justify-center rounded-full border border-[color:var(--brand-border)] bg-white/84 text-sm text-[color:var(--brand-text)] shadow-[0_16px_36px_rgba(15,23,42,0.14)] transition hover:-translate-y-0.5 hover:border-[color:var(--brand-border-strong)] hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-focus)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--brand-page-bg)] disabled:cursor-not-allowed disabled:opacity-40';
-const activePlatformButtonClass =
-  'group/button flex h-12 w-12 items-center justify-center rounded-full bg-[color:var(--brand-text)] text-white shadow-[0_16px_28px_rgba(15,23,42,0.18)] transition hover:-translate-y-0.5 hover:bg-black hover:shadow-[0_20px_34px_rgba(15,23,42,0.24)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-focus)] focus-visible:ring-offset-2 focus-visible:ring-offset-white disabled:translate-y-0 disabled:cursor-not-allowed disabled:bg-black/20 disabled:text-white/70 disabled:shadow-none';
 
 export function RecordBinExperience({
   items,

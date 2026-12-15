@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useRef, useCallback } from 'react';
-import Link from 'next/link';
+import { GalleryLink, UploadCsv } from '@/components/heatmaps/HeatmapPrimitives';
 import { motion, AnimatePresence } from 'framer-motion';
 import { HeatmapExportRenderer } from '@/components/heatmaps/HeatmapExportRenderer';
 import { HeatmapRenderer } from '@/components/heatmaps/HeatmapRenderer';
@@ -117,15 +117,7 @@ export default function CustomHeatmapPage() {
     <div className="min-h-screen  pb-24 pt-10">
       <div className="mx-auto max-w-7xl px-6">
         <div className="mb-12">
-          <Link 
-            href="/heatmaps"
-            className="group flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-neutral-400 hover:text-neutral-900 transition-colors"
-          >
-            <svg className="h-4 w-4 transition-transform group-hover:-translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M15 19l-7-7 7-7" />
-            </svg>
-            Gallery
-          </Link>
+          <GalleryLink />
           <h1 className="mt-4 shop-title">
             Heatmap generator
           </h1>
@@ -176,10 +168,7 @@ export default function CustomHeatmapPage() {
                   <p className="mt-2 max-w-xs text-neutral-500 font-medium">
                     Select a CSV file to see your custom heatmap rendered here.
                   </p>
-                  <label className="mt-8 cursor-pointer rounded-full bg-neutral-900 px-8 py-4 font-black transition-transform hover:scale-105 text-white shadow-xl">
-                    Upload CSV
-                    <input type="file" className="hidden" accept=".csv" onChange={onFileChange} />
-                  </label>
+                  <div className="mt-8"><UploadCsv onChange={onFileChange} /></div>
                 </motion.div>
               )}
             </AnimatePresence>

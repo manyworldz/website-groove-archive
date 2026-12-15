@@ -79,3 +79,16 @@ export function SetFilterControls({ genres, value, onChange, count, compact }: P
     </div>
   );
 }
+
+export function FilterToggle({ expanded, activeFilters, onClick }: {
+  expanded: boolean; activeFilters: number; onClick: () => void;
+}) {
+  return (
+    <button className="filter-toggle" aria-expanded={expanded} aria-controls="home-filters" onClick={onClick}>
+      <svg width="17" height="17" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+        <path d="M3 10h8m6 0h12M3 22h14m6 0h6"/><circle cx="14" cy="10" r="3"/><circle cx="20" cy="22" r="3"/>
+      </svg>
+      Filters{activeFilters > 0 && ' · ' + activeFilters}
+    </button>
+  );
+}

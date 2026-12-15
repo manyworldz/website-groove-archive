@@ -28,5 +28,6 @@ export default defineConfig([
     "out/**",
     "build/**",
     "coverage/**",
+    "storybook-static/**",
   ]),
 ]);

@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
 import '../shop.css';
+import { randomUUID } from 'node:crypto';
+import { VantageProvider } from '@/components/home/VantageContext';
 import AppShell from '@/components/AppShell';
 import DataUnavailableState from '@/components/DataUnavailableState';
 import { PlayerProvider } from '@/context/PlayerProvider';
@@ -20,7 +22,9 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
 
   return (
     <PlayerProvider>
-      <AppShell data={data}>{children}</AppShell>
+      <AppShell data={data}>
+        <VantageProvider shuffleSeed={randomUUID()}>{children}</VantageProvider>
+      </AppShell>
     </PlayerProvider>
   );
 }

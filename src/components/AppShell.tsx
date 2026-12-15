@@ -20,15 +20,17 @@ export default function AppShell({ children, data }: { children: ReactNode; data
 
   return (
     <SiteDataProvider value={data}>
-      <ResourceHints />
-      <div className="observatory flex min-h-[100svh] flex-col">
-        <WordmarkHeader onSearch={() => setSearchOpen(true)} />
-        <div className="min-h-0 flex-1">{children}</div>
+      <div className="site-frame">
+        <ResourceHints />
+        <div className="observatory flex min-h-[100svh] flex-col">
+          <WordmarkHeader onSearch={() => setSearchOpen(true)} />
+          <div className="min-h-0 flex-1">{children}</div>
+        </div>
+        <CommandBar open={searchOpen} setOpen={setSearchOpen} rows={data.rows} onNavigate={onNavigate} />
+        <ScrollTopFab />
+        <CompactPillPlayer />
+        <PlayerModal />
       </div>
-      <CommandBar open={searchOpen} setOpen={setSearchOpen} rows={data.rows} onNavigate={onNavigate} />
-      <ScrollTopFab />
-      <CompactPillPlayer />
-      <PlayerModal />
     </SiteDataProvider>
   );
 }
