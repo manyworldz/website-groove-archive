@@ -1,4 +1,8 @@
-# Next chat · Art direction before production
+# Resume the homepage and icon design
+
+Start with the [Orbit study](website/orbit/README.md). The working app and the later standalone prototype are separate. The remaining decision is the home name and the navigation icons. The artwork notes below are historical.
+
+## Earlier art direction brief
 
 > Update after the pilot. The user chose the unchanged vintage airbrush prompt for [Hubble 001–100](sleeves/09-hubble-100/README.md) and [Webb 001–100](sleeves/10-webb-100/README.md). The notes below record the earlier research.
 

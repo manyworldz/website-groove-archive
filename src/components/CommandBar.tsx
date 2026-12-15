@@ -8,8 +8,8 @@ import { SearchIcon } from "@/components/icons";
 import { copyToClipboard } from "@/lib/utils";
 import { sanitizePrimaryMediaUrl } from "@/lib/sanitize";
 
-export default function CommandBar({ rows, onNavigate }: { rows: Row[]; onNavigate: (r: 'home'|'list'|'artists'|'heatmaps'|'suggest') => void }) {
-  const [open,setOpen]=useState(false); const [q,setQ]=useState(""); const inputRef=useRef<HTMLInputElement|null>(null); const [sel,setSel]=useState(0);
+export default function CommandBar({ rows, onNavigate, open, setOpen }: { open: boolean; setOpen: React.Dispatch<React.SetStateAction<boolean>>; rows: Row[]; onNavigate: (r: 'home'|'list'|'artists'|'heatmaps'|'suggest') => void }) {
+  const [q,setQ]=useState(""); const inputRef=useRef<HTMLInputElement|null>(null); const [sel,setSel]=useState(0);
   const { play, enqueue }=usePlayerActions();
   useEffect(()=>{const onKey=(e:KeyboardEvent)=>{
     const target=e.target as HTMLElement|null;
@@ -20,7 +20,7 @@ export default function CommandBar({ rows, onNavigate }: { rows: Row[]; onNaviga
       return;
     }
     if(e.key==="Escape") { setOpen(false); setQ(""); setSel(0); }
-  }; window.addEventListener("keydown",onKey); return()=>window.removeEventListener("keydown",onKey);},[]);
+  }; window.addEventListener("keydown",onKey); return()=>window.removeEventListener("keydown",onKey);},[setOpen]);
   useEffect(()=>{ if(open) setTimeout(()=>inputRef.current?.focus(),0); },[open]);
   const filtered = useMemo(() => searchSets(rows, q).slice(0, 8), [q, rows]);
   const pageActions=useMemo(()=>[
@@ -59,7 +59,7 @@ export default function CommandBar({ rows, onNavigate }: { rows: Row[]; onNaviga
           onClick={() => { setOpen(false); setQ(""); setSel(0); }}
         >
           <motion.div
-            className="mx-auto mt-24 w-[92vw] max-w-2xl rounded-2xl border border-white/10 bg-black/75 backdrop-blur-xl overflow-hidden"
+            className="mx-auto mt-24 w-[92vw] max-w-2xl rounded-2xl border border-white/10 text-white bg-[#171722] backdrop-blur-xl overflow-hidden"
             initial={{ y: 10, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 10, opacity: 0 }}

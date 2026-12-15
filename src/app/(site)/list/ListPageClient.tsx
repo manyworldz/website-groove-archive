@@ -1,5 +1,7 @@
 'use client';
 
+import { Sleeve } from '@/components/Sleeve';
+import { sleeveFor } from '@/lib/sleeves';
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useWindowVirtualizer } from "@tanstack/react-virtual";
 import { IconButton } from "@/components/ui";
@@ -13,7 +15,7 @@ import { useSearchParams } from "next/navigation";
 import { sanitizePrimaryMediaUrl } from "@/lib/sanitize";
 
 const ROW_COLS =
-  "grid grid-cols-[minmax(0,1fr)_clamp(7rem,28vw,220px)_clamp(5rem,18vw,88px)] items-center gap-3";
+  "grid grid-cols-[54px_minmax(0,1fr)_clamp(7rem,28vw,220px)_clamp(5rem,18vw,88px)] items-center gap-3";
 
 type Props = {
   rows: Row[];
@@ -71,19 +73,20 @@ export default function ListPageClient({ rows, genres }: Props) {
   });
 
   return (
-    <section className="container mx-auto max-w-6xl px-2 sm:px-6 mt-8 sm:mt-10 space-y-10">
-      <div className="rounded-2xl border border-neutral-200 bg-white overflow-visible">
+    <section className="shop-width archive-list pt-10 pb-24">
+      <h1 className="shop-title">The list</h1>
+      <div>
         <div>
-          <div className="sticky top-[var(--tga-header-height)] z-10 rounded-t-2xl bg-white/95 backdrop-blur">
-            <div className="flex flex-col items-center gap-3 border-b border-neutral-200 px-3 py-4 xl:flex-row xl:items-end xl:gap-6 xl:px-5">
-              <label className="flex h-[42px] w-full max-w-sm items-center gap-2 rounded-full border border-neutral-300 bg-white px-3 focus-within:ring-2 focus-within:ring-slate-400 sm:max-w-2xl lg:max-w-none xl:min-w-0 xl:flex-1">
+          <div className="sticky top-[var(--tga-header-height)] z-10 bg-[#111118f5] backdrop-blur">
+            <div className="flex flex-col items-center gap-3 border-b border-white/20 px-3 py-4 xl:flex-row xl:items-end xl:gap-6 xl:px-5">
+              <label className="flex h-[42px] w-full max-w-sm items-center gap-2 rounded-full border border-white/20 bg-white/5 px-3 focus-within:ring-2 focus-within:ring-slate-400 sm:max-w-2xl lg:max-w-none xl:min-w-0 xl:flex-1">
                 <SearchIcon />
                 <input
                   type="search"
                   aria-label="Search sets"
                   value={q}
                   onChange={event => setQ(event.target.value)}
-                  className="min-w-0 flex-1 bg-transparent text-base text-neutral-900 outline-none placeholder:text-neutral-500 sm:text-sm"
+                  className="min-w-0 flex-1 bg-transparent text-base text-inherit outline-none placeholder:text-[#bbb8c7] sm:text-sm"
                   placeholder="Type to filter"
                 />
               </label>
@@ -91,16 +94,16 @@ export default function ListPageClient({ rows, genres }: Props) {
             </div>
 
             <div
-              className={`${ROW_COLS} hidden border-b border-neutral-200 px-4 py-1.5 text-[0.7rem] font-medium uppercase tracking-[0.22em] text-neutral-500 sm:grid`}
+              className={`${ROW_COLS} hidden border-b border-white/20 px-4 py-1.5 text-[0.7rem] font-medium uppercase tracking-[0.22em] text-[#bbb8c7] sm:grid`}
             >
-              <div>title</div>
+              <div /><div>title</div>
               <div className="text-center">genre</div>
               <div className="text-center">links</div>
             </div>
           </div>
 
           {filtered.length === 0 && (
-            <p className="px-4 py-10 text-center text-sm text-neutral-600">
+            <p className="px-4 py-10 text-center text-sm text-[#bbb8c7]">
               No sets match. Try changing your search or filters.
             </p>
           )}
@@ -124,19 +127,20 @@ export default function ListPageClient({ rows, genres }: Props) {
                 >
                   {/* desktop/tablet row */}
                   <div
-                    className={`${ROW_COLS} px-4 py-3 odd:bg-white hover:bg-black/5 transition hidden sm:grid rounded-md group focus-within:ring-2 focus-within:ring-black/10`}
+                    className={`${ROW_COLS} px-4 py-3 border-b border-white/15 hover:bg-white/5 transition hidden sm:grid rounded-md group focus-within:ring-2 focus-within:ring-black/10`}
                   >
+                    <Sleeve print={sleeveFor(r)} genre={r.classification} />
                     <div className="py-2 min-w-0">
                       <a
                         href={primaryLink || "#"}
-                        className="block truncate text-[0.98rem] font-medium text-neutral-900 transition-colors group-hover:text-neutral-700 group-hover:underline focus:text-neutral-700 focus:underline"
+                        className="block truncate text-[0.98rem] font-medium text-inherit transition-colors group-hover:text-orange-200 group-hover:underline focus:text-orange-200 focus:underline"
                         title={r?.set}
                         aria-disabled={disabledLink || undefined}
                         tabIndex={disabledLink ? -1 : undefined}
                       >
                         {r?.set}
                       </a>
-                      {feel && <p className="text-sm text-neutral-500">{feel}</p>}
+                      {feel && <p className="text-sm text-[#bbb8c7]">{feel}</p>}
                     </div>
 
                     <div className="flex flex-wrap justify-center gap-1 py-1">{tags}</div>
@@ -172,11 +176,12 @@ export default function ListPageClient({ rows, genres }: Props) {
                     </div>
                   </div>
 
-                  <article className="sm:hidden border-b border-neutral-200 px-3 pt-3 pb-4">
+                  <article className="sm:hidden border-b border-white/20 px-3 pt-3 pb-4">
                     <div className="flex items-start gap-3">
+                      <span className="w-10"><Sleeve print={sleeveFor(r)} genre={r.classification} /></span>
                       <div className="min-w-0 flex-1">
-                        <div className="font-semibold leading-snug line-clamp-2 text-neutral-900">{r?.set}</div>
-                        {feel && <p className="mt-1 text-sm text-neutral-500">{feel}</p>}
+                        <div className="font-semibold leading-snug line-clamp-2 text-inherit">{r?.set}</div>
+                        {feel && <p className="mt-1 text-sm text-[#bbb8c7]">{feel}</p>}
                         <div className="mt-2 flex flex-wrap gap-1">{tags}</div>
                       </div>
 

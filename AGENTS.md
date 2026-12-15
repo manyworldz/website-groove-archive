@@ -1,5 +1,9 @@
 # AGENTS.md
 
+## Design
+
+- Show, don't tell. Let the artwork, layout and controls explain what people can do. Cut filler, repeated labels and duplicate calls to action. Keep useful context, clear actions and accessible names.
+
 ## Preferred Commands
 
 - Prefer `npm run ci:local` for a full CI-style local verification pass.

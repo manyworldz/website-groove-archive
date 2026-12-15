@@ -48,3 +48,19 @@ test('filters the homepage deck by genre', async ({ page }) => {
   await page.getByRole('button', { name: 'Show next record' }).click();
   await expect(activeCardTitle).not.toHaveText(initialTitle);
 });
+
+test('mobile sleeve selection, swiping and keyboard controls stay in sync', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 840 });
+  await page.goto('/');
+  const title = page.getByRole('heading', { level: 2 }).first();
+  const next = page.locator('.shelf-prints button').first();
+  const artist = await next.locator('.print-name').innerText();
+  await next.click();
+  await expect(title).toHaveText(artist);
+  const orbit = page.locator('.orbit');
+  await orbit.dispatchEvent('touchstart', { touches: [{ identifier: 1, clientX: 270 }] });
+  await orbit.dispatchEvent('touchend', { changedTouches: [{ identifier: 1, clientX: 75 }] });
+  await expect(title).not.toHaveText(artist);
+  await page.keyboard.press('ArrowLeft');
+  await expect(title).toHaveText(artist);
+});

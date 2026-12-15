@@ -9,6 +9,7 @@ export type SetClassification = {
 };
 
 export type Row = SetClassification & {
+  id?: string;
   set: string;
   tier?: string | null;
   energie?: string | null;

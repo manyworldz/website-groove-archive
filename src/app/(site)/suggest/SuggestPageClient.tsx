@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { PageTitle } from '@/components/ui';
+
 import {
   SUGGEST_BODY,
   SUGGEST_SUBJECT,
@@ -22,15 +22,15 @@ export default function SuggestPageClient() {
 
   return (
     <section className="container mx-auto max-w-3xl px-6 mt-12 space-y-8">
-      <PageTitle title="Suggest a set" />
+      <h1 className="shop-title">Suggest a set</h1>
 
-      <div className="space-y-4 text-sm text-neutral-700 leading-relaxed">
+      <div className="space-y-4 text-sm text-[#d1cfdb] leading-relaxed">
         <p>
           Found a mix that belongs in The Groove Archive? Share the link and a short note so it can
           be reviewed and added to the collection.
         </p>
         <p>
-          Please include:
+          Please include the following details.
         </p>
         <ul className="list-disc pl-5 space-y-2">
           <li>The SoundCloud or YouTube link (or both if available).</li>
@@ -43,7 +43,7 @@ export default function SuggestPageClient() {
         <motion.a
           href={mailtoHref}
           onClick={() => { trackSuggest('suggest_click_mailto'); }}
-          className="inline-flex items-center justify-center rounded-md bg-neutral-900 px-4 py-2 text-white hover:bg-neutral-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black/40 w-full sm:w-auto"
+          className="inline-flex items-center justify-center primary-btn focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black/40 w-full sm:w-auto"
           aria-label="Open your email app to send a suggestion"
           whileHover={{ y: -1, scale: 1.01 }}
           whileTap={{ y: 0, scale: 0.99 }}
@@ -55,7 +55,7 @@ export default function SuggestPageClient() {
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => { trackSuggest('suggest_click_gmail'); }}
-          className="inline-flex items-center justify-center rounded-md border border-neutral-300 bg-white px-4 py-2 text-neutral-900 hover:bg-black/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black/40 w-full sm:w-auto"
+          className="inline-flex items-center justify-center rounded-full border border-white/30 px-5 py-3 hover:bg-black/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black/40 w-full sm:w-auto"
           aria-label="Open Gmail to send a suggestion"
           whileHover={{ y: -1, scale: 1.01 }}
           whileTap={{ y: 0, scale: 0.99 }}
@@ -64,9 +64,9 @@ export default function SuggestPageClient() {
         </motion.a>
       </div>
 
-      <div className="rounded-2xl border border-neutral-200 bg-white px-5 py-4 text-sm text-neutral-600">
+      <div className="border-t border-white/20 py-5 text-sm text-[#bbb8c7]">
         Prefer another channel? Drop me a line at{' '}
-        <a href={`mailto:${SUGGEST_TO}`} className="text-neutral-900 underline">
+        <a href={`mailto:${SUGGEST_TO}`} className="text-orange-200 underline">
           {SUGGEST_TO}
         </a>{' '}
         and the set will find its way to the archive.

@@ -1,7 +1,11 @@
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import ArtistsPageClient, { getArtistListHref } from './ArtistsPageClient';
+
+vi.mock('@/context/SiteDataContext', () => ({
+  useSiteData: () => ({ rows: [{ set: 'Octo Octa at Dekmantel' }] }),
+}));
 
 describe('ArtistsPageClient', () => {
   it('builds list links with encoded artist names', () => {
@@ -20,6 +24,7 @@ describe('ArtistsPageClient', () => {
       }),
     );
 
+    expect(html).toContain('/celestial/');
     expect(html).toContain('href="/list?q=Above%20%26%20Beyond"');
     expect(html).toContain('href="/list?q=Octo%20Octa"');
     expect(html).toContain('href="/list?q=Folamour&#x27;s%20Groove"');

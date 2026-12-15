@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import '../shop.css';
 import AppShell from '@/components/AppShell';
 import DataUnavailableState from '@/components/DataUnavailableState';
 import { PlayerProvider } from '@/context/PlayerProvider';
