@@ -8,7 +8,6 @@ import type { Mix } from '@/lib/mixOrder';
 export function MixPicker({ value, onChange }: {value: Mix | null; onChange: (mix: Mix | null) => void}) {
   const titleId = useId();
   const dialog = useRef<HTMLDialogElement>(null);
-  const selected = value && papers[firstPaper[value.mood] + intensities.indexOf(value.intensity)];
   function choose(mix: Mix | null) {
     onChange(mix);
     dialog.current?.close();
@@ -22,7 +21,7 @@ export function MixPicker({ value, onChange }: {value: Mix | null; onChange: (mi
         <circle cx="5" cy="8.5" r="2.5"/><circle cx="12" cy="15.5" r="2.5"/><circle cx="19" cy="10.5" r="2.5"/>
       </svg>
       Mix
-      {selected && <span className="mix-dot" style={{ backgroundColor: selected[0] }} />}
+      {value && <span className="mix-dot" />}
     </button>
     <dialog ref={dialog} className="mix-dialog" aria-labelledby={titleId}
       onClick={event => { if (event.target === event.currentTarget) dialog.current?.close(); }}>

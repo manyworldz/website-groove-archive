@@ -1,0 +1,15 @@
+.observatory.aurora {
+  min-height:100svh;
+  padding:clamp(16px,4vw,48px) max(16px,(100% - 1060px)/2);
+}
+.aurora[data-sky=true] {
+  background:url('/stars.svg'),radial-gradient(ellipse at 75% 4%,#154645,transparent 58%),var(--night);
+}
+.aurora-live,.aurora-samples {display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.aurora-live {align-items:center;grid-template-columns:repeat(auto-fit,minmax(min(100%,375px),1fr))}
+.aurora .bin-filters {justify-content:start;margin-top:16px}
+.aurora h2 {margin:34px 0 14px;font:normal 28px Georgia,serif;letter-spacing:-.04em}
+.aurora h3 {font:600 12px monospace;text-transform:uppercase;letter-spacing:.1em;margin-bottom:10px}
+.aurora-samples .flight-deck {width:100%;padding:12px}
+.aurora-samples .deck-buttons {margin:0;gap:12px}
+.aurora-samples .mix-all {margin-top:12px}
