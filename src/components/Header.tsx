@@ -1,6 +1,6 @@
 // src/components/Header.tsx
 'use client';
-import { type CSSProperties, useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { SearchIcon } from './icons';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -66,7 +66,7 @@ export function WordmarkHeader({ onSearch }: { onSearch: () => void }) {
         <nav className="archive-rail" aria-label="Main">
           {navLinks.map(({href, label}) => (
             <Link key={href} href={href} aria-current={pathname === href || pathname.startsWith(href + '/') ? 'page' : undefined}>
-              <span aria-hidden="true" className="nav-symbol" style={{ '--symbol': 'url(/icons/' + label.toLowerCase() + '.svg)' } as CSSProperties} />
+              <Image className="nav-symbol" src={`/icons/${label.toLowerCase()}.svg`} alt="" width={44} height={44} unoptimized />
               <span>{label}</span>
             </Link>
           ))}

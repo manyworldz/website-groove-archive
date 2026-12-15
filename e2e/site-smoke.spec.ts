@@ -62,8 +62,16 @@ for (const width of [1280, 390]) {
     const wordmark = page.getByRole('link', { name: 'The Groove Archive' });
     await expect(wordmark).toHaveCSS('color', 'rgb(255, 246, 233)');
     await expect(wordmark).toBeInViewport({ ratio: 1 });
-    await expect(nav.getByRole('link', { name: 'Artists' }).locator('.nav-symbol')).toHaveCSS('color', label);
-    await expect(home.locator('.nav-symbol')).toHaveCSS('color', 'rgb(120, 250, 221)');
+    await expect(nav.getByRole('link', { name: 'Artists' })).toHaveCSS('color', label);
+    await expect(home).toHaveCSS('color', 'rgb(120, 250, 221)');
+    await expect(nav.locator('img.nav-symbol')).toHaveCount(4);
+    await expect.poll(() => nav.locator('img.nav-symbol').evaluateAll(icons =>
+      icons.every(icon => icon instanceof HTMLImageElement && icon.naturalWidth > 0)
+    )).toBe(true);
+    await page.getByRole('link', { name: 'The Groove Archive' }).focus();
+    await page.keyboard.press('Tab');
+    await expect(home).toBeFocused();
+    await expect(home).toHaveCSS('outline-style', 'solid');
     const title = page.getByRole('heading', { level: 1 });
     const initial = await title.innerText();
     await page.getByRole('button', { name: 'Shuffle' }).click();
@@ -73,6 +81,8 @@ for (const width of [1280, 390]) {
       const link = nav.getByRole('link', { name });
       await link.click();
       await expect(link).toHaveAttribute('aria-current', 'page');
+      await expect(nav.locator('[aria-current="page"]')).toHaveCount(1);
+      await expect(link.locator('.nav-symbol')).toHaveCSS('filter', /drop-shadow/);
       await expect(nav).toHaveCSS('position', 'fixed');
       await expect(home).toBeInViewport();
       const bounds = await nav.boundingBox();
