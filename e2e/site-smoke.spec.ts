@@ -62,8 +62,16 @@ for (const width of [1280, 390]) {
     const wordmark = page.getByRole('link', { name: 'The Groove Archive' });
     await expect(wordmark).toHaveCSS('color', 'rgb(255, 246, 233)');
     await expect(wordmark).toBeInViewport({ ratio: 1 });
-    await expect(nav.getByRole('link', { name: 'Artists' }).locator('.nav-symbol')).toHaveCSS('color', label);
-    await expect(home.locator('.nav-symbol')).toHaveCSS('color', 'rgb(120, 250, 221)');
+    await expect(nav.getByRole('link', { name: 'Artists' })).toHaveCSS('color', label);
+    await expect(home).toHaveCSS('color', 'rgb(120, 250, 221)');
+    await expect(nav.locator('img.nav-symbol')).toHaveCount(4);
+    await expect.poll(() => nav.locator('img.nav-symbol').evaluateAll(icons =>
+      icons.every(icon => icon instanceof HTMLImageElement && icon.naturalWidth > 0)
+    )).toBe(true);
+    await page.getByRole('link', { name: 'The Groove Archive' }).focus();
+    await page.keyboard.press('Tab');
+    await expect(home).toBeFocused();
+    await expect(home).toHaveCSS('outline-style', 'solid');
     const title = page.getByRole('heading', { level: 1 });
     const initial = await title.innerText();
     await page.getByRole('button', { name: 'Shuffle' }).click();
@@ -73,6 +81,8 @@ for (const width of [1280, 390]) {
       const link = nav.getByRole('link', { name });
       await link.click();
       await expect(link).toHaveAttribute('aria-current', 'page');
+      await expect(nav.locator('[aria-current="page"]')).toHaveCount(1);
+      await expect(link.locator('.nav-symbol')).toHaveCSS('filter', /drop-shadow/);
       await expect(nav).toHaveCSS('position', 'fixed');
       await expect(home).toBeInViewport();
       const bounds = await nav.boundingBox();
@@ -89,3 +99,19 @@ for (const width of [1280, 390]) {
     await expect(page.getByRole('heading', { name: 'Explore' })).toBeVisible();
   });
 }
+
+test('phone console clears the icon dock on arrival', async ({ page }) => {
+  await page.setViewportSize({ width: 393, height: 659 });
+  await page.goto('/');
+  const dock = page.getByRole('navigation', { name: 'Main' });
+  await expect(dock.getByRole('link', { name: 'Vantage' })).toHaveAttribute('aria-current', 'page');
+  await expect(dock).toHaveCSS('height', '56px');
+  for (const height of [659, 700, 852]) {
+    await page.setViewportSize({ width: 393, height });
+    const deck = await page.locator('.flight-deck').boundingBox();
+    const bar = await dock.boundingBox();
+    const gap = bar!.y - deck!.y - deck!.height;
+    expect(gap).toBeGreaterThanOrEqual(12);
+    expect(gap).toBeLessThanOrEqual(18);
+  }
+});
