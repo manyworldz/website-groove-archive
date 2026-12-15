@@ -2,6 +2,7 @@
 'use client';
 import { type CSSProperties, useEffect, useRef } from 'react';
 import { SearchIcon } from './icons';
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
@@ -11,6 +12,14 @@ export function ResourceHints() {
       <link rel="preconnect" href="https://i.ytimg.com"/>{/* speed up thumbs */}
       <link rel="preconnect" href="https://i1.sndcdn.com"/>{/* speed up SC thumbs */}
     </>
+  );
+}
+
+function ArchiveRecord() {
+  return (
+    <span className="archive-logo" aria-hidden="true">
+      <Image src="/icons/archive-record.png" alt="" width={80} height={80} loading="eager" />
+    </span>
   );
 }
 
@@ -26,6 +35,9 @@ export function WordmarkHeader({ onSearch }: { onSearch: () => void }) {
 
     updateHeaderHeightVar();
     window.addEventListener('resize', updateHeaderHeightVar);
+    const updateBackdrop = () => headerRef.current?.toggleAttribute('data-scrolled', window.scrollY > 0);
+    updateBackdrop();
+    window.addEventListener('scroll', updateBackdrop, { passive: true });
 
     const observer =
       typeof ResizeObserver !== 'undefined'
@@ -35,6 +47,7 @@ export function WordmarkHeader({ onSearch }: { onSearch: () => void }) {
 
     return () => {
       window.removeEventListener('resize', updateHeaderHeightVar);
+      window.removeEventListener('scroll', updateBackdrop);
       observer?.disconnect();
     };
   }, []);
@@ -49,7 +62,7 @@ export function WordmarkHeader({ onSearch }: { onSearch: () => void }) {
   return (
     <header ref={headerRef} className="masthead">
       <div className="shop-width">
-        <Link href="/" className="wordmark"><span className="archive-logo" aria-hidden="true" />The Groove Archive</Link>
+        <Link href="/" className="wordmark"><ArchiveRecord />The Groove Archive</Link>
         <nav className="archive-rail" aria-label="Main">
           {navLinks.map(({href, label}) => (
             <Link key={href} href={href} aria-current={pathname === href || pathname.startsWith(href + '/') ? 'page' : undefined}>
