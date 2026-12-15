@@ -237,23 +237,48 @@
   .archive-logo {width:46px}
 }
 
-.mix-close {display:grid;place-items:center;position:relative;width:48px;height:48px;border-radius:50%;border:1px solid var(--line)}
+
 .mix-dot {background:var(--signal);position:absolute;right:4px;top:4px;width:9px;height:9px;border:1px solid white;border-radius:50%}
-.mix-dialog {margin:auto;padding:0;width:min(420px,94vw);max-height:92dvh;background:#0c2127;color:var(--cream);border:1px solid #497577;border-radius:24px;box-shadow:0 30px 90px #0009}
-.mix-dialog::backdrop {background:#05050ace;backdrop-filter:blur(8px)}
-.mix-inner {padding:clamp(14px,4vw,26px)}
+.mix-dialog,.player-dialog,.player-mini {
+  margin:auto;padding:0;max-height:94dvh;color:var(--archive-cream);
+  background:linear-gradient(145deg,#19343a,#091c22 52%,#061116);
+  border:1px solid #497577;border-radius:22px;
+  box-shadow:inset 0 1px #ffffff24,0 24px 80px #000b;
+  font:500 14px/1.35 Arial,sans-serif;
+}
+.mix-dialog {width:min(440px,94vw)}
+.mix-dialog::backdrop,.player-dialog::backdrop {background:#020810b8;backdrop-filter:blur(10px)}
+body:has(:is(.mix-dialog,.player-dialog)[open]) {overflow:hidden}
+.mix-inner {padding:clamp(14px,4vw,24px)}
 .mix-inner h2 {font:normal 30px/1 Georgia,serif;letter-spacing:-.05em}
-.mix-close {font-size:23px;width:36px;height:36px}
-.mix-grid {display:grid;grid-template-columns:16px auto repeat(3,minmax(0,1fr));gap:clamp(5px,1.8vw,10px);align-items:center;text-align:center;margin:20px 0;color:#d4d2df;font-size:clamp(11px,3vw,13px)}
-.mix-grid strong {color:var(--cream);letter-spacing:.08em;text-transform:uppercase;font:600 11px monospace}
-.drive-axis {grid-area:1/3/2/6}
-.mood-axis {grid-area:3/1/6/2;writing-mode:vertical-rl;transform:rotate(180deg)}
-.mix-row {grid-column:2;text-align:right}
-.mix-grid button {width:100%;aspect-ratio:1;border:1px solid #ffffff3b;border-radius:12px;display:grid;place-items:center}
-.mix-grid button:hover,.mix-grid button[aria-pressed=true] {outline:2px solid var(--signal);outline-offset:1px}
-.mix-grid button svg {width:32%;color:inherit}
-.mix-inner .mix-grid button:hover {color:inherit}
-.mix-all {border:1px solid var(--line);border-radius:30px;width:100%;height:43px;font-weight:bold}
+.mix-close,.player-icon {
+  display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;
+  border:1px solid #94ccc64a;background:#04101366;color:var(--archive-cream);cursor:pointer;
+}
+.mix-close {font:24px/1 Arial,sans-serif}
+.mix-close:hover,.player-icon:hover {background:#173837;color:var(--archive-signal)}
+.mix-grid {
+  display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:clamp(6px,2vw,10px);
+  align-items:center;text-align:center;margin:20px 0;color:#d4ede8;
+  font:600 clamp(11px,3vw,13px)/1.2 Arial,sans-serif;
+}
+.mix-column svg {width:80%;height:22px;margin:6px auto 0;color:var(--archive-signal)}
+.mix-row {grid-column:1;text-align:right;padding-right:2px}
+.mix-grid button {
+  position:relative;isolation:isolate;width:100%;aspect-ratio:1.13;
+  display:grid;place-items:center;border-radius:11px;background:var(--archive-deep);
+  box-shadow:0 2px 0 #02090a,0 3px 0 #ffffff26;
+}
+.mix-grid button::before {
+  content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;
+  background:radial-gradient(ellipse at 50% 85%,color-mix(in srgb,currentColor 34%,transparent),transparent 90%);
+  border:1px solid color-mix(in srgb,currentColor 60%,#fff3);
+}
+.mix-body {width:86%;color:color-mix(in srgb,currentColor 68%,white);filter:drop-shadow(0 0 4px currentColor)}
+.mix-grid button:is(:hover,[aria-pressed=true],:focus-visible) {outline:2px solid var(--signal);outline-offset:1px}
+.mix-grid button:is(:hover,[aria-pressed=true])::before {background:color-mix(in srgb,currentColor 44%,transparent)}
+.mix-check {position:absolute;right:3px;top:3px;width:18px;padding:2px;border-radius:50%;background:var(--signal);color:var(--archive-deep)}
+.mix-all {border:1px solid var(--line);border-radius:30px;width:100%;height:44px;font-weight:bold}
 
 /* Afterglow. The gallery uses data-state to show each interaction at rest. */
 .observatory :is(.deck-buttons>button,.mix-all,.filter-toggle),

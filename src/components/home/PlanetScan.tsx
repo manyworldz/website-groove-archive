@@ -2,7 +2,7 @@ import { useId } from 'react';
 import { intensities, type SetClassification } from '@/lib/types';
 
 // Draw a profile from the archive tags. Higher drive adds tighter, taller peaks.
-function spectrum(level: number) {
+export function spectrum(level: number) {
   if (!level) return 'M0 60H160';
   return Array.from({ length: 161 }, (_, x) => {
     const phase = x * (0.12 + level * 0.1);
@@ -14,7 +14,7 @@ function spectrum(level: number) {
 
 function Sun() {
   return (
-    <g className="scan-sun" transform="translate(80 60)">
+    <g transform="translate(80 60)">
       {Array.from({ length: 36 }, (_, i) => (
         <path key={i} transform={`rotate(${i * 10})`} d={i % 3 === 0 ? 'M0-34V-51' : 'M0-36V-42'}
           strokeWidth={i % 3 === 0 ? 1.6 : 1} strokeLinecap="round" />
@@ -27,7 +27,7 @@ function Sun() {
 
 function BlackHole() {
   return (
-    <g className="scan-black-hole" transform="translate(80 60) rotate(-17)">
+    <g transform="translate(80 60) rotate(-17)">
       <circle r="34" strokeOpacity=".25" strokeWidth="5" />
       <circle r="30" fill="#030b10" strokeWidth="2" />
       <path d="M-59 0Q-42-2-29-18A34 34 0 0 1 29-18Q42-2 59 0" strokeWidth="2" />
@@ -40,7 +40,7 @@ function BlackHole() {
 
 function Planet() {
   return (
-    <g className="scan-planet" transform="rotate(-23 80 60)" strokeWidth=".8">
+    <g transform="rotate(-23 80 60)" strokeWidth=".8">
       <circle cx="80" cy="60" r="45" fill="currentColor" fillOpacity=".2" />
       {[-4,-3,-2,-1,0,1,2,3,4].map(i => {
         const r = Math.sqrt(45 ** 2 - (i * 10) ** 2);
@@ -51,7 +51,7 @@ function Planet() {
   );
 }
 
-const bodies = { Bright: Sun, Neutral: Planet, Dark: BlackHole };
+export const bodies = { Bright: Sun, Neutral: Planet, Dark: BlackHole };
 
 function Waveform({ drive }: { drive: number }) {
   const id = useId();
@@ -90,7 +90,7 @@ export function PlanetScan({ mood, intensity }: SetClassification) {
       </dl>
       <svg viewBox="0 0 160 120" fill="none" stroke="currentColor" aria-hidden="true">
         <path d="M6 22V10h12m124 0h12v12M6 98v12h12m124 0h12V98" opacity=".65" />
-        {Body && <Body />}
+        {Body && <g className={mood === 'Bright' ? 'scan-sun' : mood === 'Neutral' ? 'scan-planet' : 'scan-black-hole'}><Body /></g>}
         <Waveform drive={drive} />
       </svg>
     </div>

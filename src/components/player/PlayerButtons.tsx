@@ -11,11 +11,9 @@ const Pause = (props: SVGProps<SVGSVGElement>) => (
     <path d="M6 5h4v14H6zM14 5h4v14h-4z" />
   </svg>
 );
-const ExternalLink = (props: SVGProps<SVGSVGElement>) => (
+const Expand = (props: SVGProps<SVGSVGElement>) => (
   <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden {...props}>
-    <path d="M14 3h7v7" />
-    <path d="M10 14L21 3" />
-    <path d="M21 14v7H3V3h7" />
+    <path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5" />
   </svg>
 );
 
@@ -38,11 +36,11 @@ export function OpenPlayerButton({ onClick }: { onClick: () => void }) {
     <button
       type="button"
       onClick={onClick}
-      className="archive-action hover-lift"
+      className="player-icon"
       aria-label="Open player"
       title="Open player"
     >
-      <ExternalLink className="h-4 w-4" />
+      <Expand className="h-4 w-4" />
     </button>
   );
 }
@@ -65,6 +63,8 @@ export function PlayPauseButton({ playing, toggle }: ToggleProps) {
 
 export function MinimizeButton({ onClick }: { onClick: () => void }) {
   return (
-    <button type="button" onClick={onClick} className="archive-action px-4 text-sm font-semibold hover-lift" aria-label="Minimize" title="Minimize">minimize</button>
+    <button type="button" onClick={onClick} className="player-icon" aria-label="Minimize" title="Minimize">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><path d="m5 9 7 7 7-7"/></svg>
+    </button>
   );
 }
