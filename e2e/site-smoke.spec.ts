@@ -106,6 +106,7 @@ test('phone console clears the icon dock on arrival', async ({ page }) => {
   const dock = page.getByRole('navigation', { name: 'Main' });
   await expect(dock.getByRole('link', { name: 'Vantage' })).toHaveAttribute('aria-current', 'page');
   await expect(dock).toHaveCSS('height', '56px');
+  await page.waitForFunction(() => document.documentElement.style.getPropertyValue('--tga-header-height') !== '');
   for (const height of [659, 700, 852]) {
     await page.setViewportSize({ width: 393, height });
     const deck = await page.locator('.flight-deck').boundingBox();

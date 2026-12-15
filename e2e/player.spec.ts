@@ -19,6 +19,8 @@ for (const width of [375, 1280]) {
       }};`,
     }));
     await page.goto('/');
+    // The server-rendered controls are visible before React attaches the handlers.
+    await page.waitForFunction(() => document.documentElement.style.getPropertyValue('--tga-header-height') !== '');
     await page.getByRole('button', {name:'Mood and drive'}).click();
     await page.getByRole('button', {name:'Bright, Steady'}).click();
     await page.locator('.play-set').click();
