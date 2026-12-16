@@ -289,9 +289,10 @@ export default function PlayerModal() {
   const { row, provider } = current;
   const href = sanitizeProviderMediaUrl(row, provider);
   const source = provider === 'youtube' ? 'YouTube' : 'SoundCloud';
+  const cover = <div className="player-cover"><Sleeve print={sleeveFor(row)} genre={row.classification} /></div>;
 
   return (
-    <dialog ref={dialog} className="player-dialog" aria-label="Player"
+    <dialog ref={dialog} className="player-dialog" data-provider={provider} aria-label="Player"
       onCancel={() => setOpen(false)}
       onClick={event => { if (event.target === event.currentTarget) setOpen(false); }}
       onKeyDown={event => {
@@ -302,7 +303,7 @@ export default function PlayerModal() {
       }}>
       <div>
         <div className="player-heading">
-          <span className="player-art"><Sleeve print={sleeveFor(row)} genre={row.classification} /></span>
+          {provider === 'youtube' && cover}
           <div className="min-w-0 flex-1">
             {href && <a href={href} target="_blank" rel="noopener noreferrer" title={'Open on ' + source}>
               {source}
@@ -314,9 +315,14 @@ export default function PlayerModal() {
           </div>
           <MinimizeButton onClick={() => setOpen(false)} />
         </div>
-        <div className="player-media">
-          {provider === 'youtube' ? <YouTubeEmbed url={row.youtube!} /> : <SoundCloudEmbed url={row.soundcloud!} />}
-        </div>
+        {provider === 'youtube' ? (
+          <div className="player-media"><YouTubeEmbed url={row.youtube!} /></div>
+        ) : (
+          <>
+            {cover}
+            <div className="sr-only" inert><SoundCloudEmbed url={row.soundcloud!} /></div>
+          </>
+        )}
         <div className="player-controls">
           <PlayPauseButton playing={playing} toggle={toggle} />
           <Timeline />
