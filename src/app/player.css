@@ -1,0 +1,32 @@
+.player-dialog {width:min(880px,94vw)}
+.player-heading,.player-controls,.player-mini:not([hidden]) {display:flex;align-items:center;gap:clamp(10px,2vw,18px)}
+.player-heading,.player-controls {padding:14px clamp(14px,3vw,24px)}
+.player-art {display:block;width:52px;flex:none}
+.player-heading a {display:inline-flex;align-items:center;gap:6px;color:var(--archive-signal);font:700 11px/1.5 monospace;text-transform:uppercase;letter-spacing:.1em}
+.player-heading a:hover {text-decoration:underline}
+.player-heading h2 {font:normal clamp(18px,3vw,26px)/1.15 Georgia,serif;letter-spacing:-.03em;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.player-media {background:#02090c;aspect-ratio:16/9;width:100%;min-height:200px;max-height:calc(92dvh - 180px)}
+.player-media iframe {width:100%;height:100%;border:0}
+.player-controls .archive-action {width:48px;height:48px;box-shadow:0 0 18px #72ffe538}
+.player-time {flex:1;display:flex;align-items:center;gap:10px;font:600 12px/1 monospace;color:#c3e6e2}
+.player-time>span:first-child {color:var(--archive-signal)}
+.player-track {position:relative;flex:1;min-width:0}
+.player-track input {
+  display:block;appearance:none;width:100%;height:36px;cursor:pointer;accent-color:var(--archive-play);
+  background:linear-gradient(var(--archive-play) 0 0) left center no-repeat,linear-gradient(#375356 0 0) left center no-repeat;
+}
+.player-track input:disabled {opacity:.45;cursor:default}
+.player-track input::-webkit-slider-thumb {appearance:none;width:13px;height:13px;background:var(--archive-play);border-radius:50%;box-shadow:0 0 10px #72ffe580}
+.player-track input::-moz-range-thumb {background:var(--archive-play);border:none}
+.player-track span {position:absolute;bottom:90%;transform:translateX(-50%);background:var(--archive-deep);padding:5px;border-radius:4px;pointer-events:none}
+.player-mini {position:fixed;inset:auto 10px calc(var(--dock-height) + 10px) calc(var(--rail-width) + 10px);max-width:680px;padding:10px 14px;z-index:40;border-radius:16px}
+.player-mini .player-time {font-size:11px;gap:7px}
+.player-mini input {height:28px}
+.player-mini .player-art {width:44px}
+.site-frame:has(.player-mini) .observatory {padding-bottom:calc(var(--dock-height) + 96px)}
+@media(max-width:540px) {
+  .player-mini {padding:8px;gap:8px}
+  .player-mini .player-art {display:none}
+  .player-heading .player-art {width:40px}
+  .player-time {font-size:11px;gap:7px}
+}

@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import '../shop.css';
+import '../player.css';
 import { randomUUID } from 'node:crypto';
 import { VantageProvider } from '@/components/home/VantageContext';
 import AppShell from '@/components/AppShell';

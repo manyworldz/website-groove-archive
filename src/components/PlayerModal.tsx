@@ -1,8 +1,9 @@
 'use client';
 import { PlayPauseButton, MinimizeButton } from './player/PlayerButtons';
+import Timeline from './player/Timeline';
 import { Sleeve } from '@/components/Sleeve';
 import { sleeveFor } from '@/lib/sleeves';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 import { usePlayer, usePlayerActions } from "@/context/PlayerProvider";
 import { ytid } from "@/lib/utils";
 import { sanitizeProviderMediaUrl } from "@/lib/sanitize";
@@ -90,7 +91,8 @@ function YouTubeEmbed({ url }: { url: string }){
       const YT = window.YT!;
       const origin = typeof window !== 'undefined' ? window.location.origin : '';
       await new Promise(requestAnimationFrame);
-      playerRef.current = new YT.Player(containerRef.current, {
+      if (!alive || !containerRef.current) return;
+      playerRef.current = new YT.Player(containerRef.current.appendChild(document.createElement('div')), {
         videoId: idRef.current,
         playerVars: { autoplay: 1, controls: 0, disablekb: 1, rel: 0, modestbranding: 1, origin },
         events: {
@@ -137,14 +139,7 @@ function YouTubeEmbed({ url }: { url: string }){
     attachController();
   }, [attachController, id]);
 
-  return (
-    <div className="flex h-full w-full items-center justify-center">
-      <div
-        ref={containerRef}
-        className="relative h-[85%] w-[85%] max-w-3xl overflow-hidden rounded-xl bg-black/85 ring-1 ring-white/10 shadow-lg"
-      />
-    </div>
-  );
+  return <div ref={containerRef} className="h-full w-full" />;
 }
 
 // --- SoundCloud Embed with Widget API
@@ -252,8 +247,9 @@ function SoundCloudEmbed({ url }: { url: string }){
         }
         if (durationPollRef.current) { clearInterval(durationPollRef.current); durationPollRef.current = undefined; }
         registerController(null);
-        // Drop the iframe safely if SC mutated it (defer to avoid internal races)
-        setTimeout(() => { try { if (containerNode) containerNode.innerHTML = ''; } catch {} }, 0);
+        // A subsequent mount can already have its own iframe in this container.
+        const iframe = iframeElRef.current;
+        setTimeout(() => iframe?.remove(), 0);
         iframeElRef.current = null;
       } catch {}
     };
@@ -266,6 +262,7 @@ function SoundCloudEmbed({ url }: { url: string }){
       try {
         // Reset known duration and start polling again
         durationMsRef.current = 0;
+        lastPosMsRef.current = 0;
         w.load(url, { auto_play: true, hide_related: true, show_comments: false, show_user: false, show_reposts: false, visual: true });
         // Explicitly request play after load to avoid stuck states
         try { w.play(); } catch {}
@@ -278,156 +275,53 @@ function SoundCloudEmbed({ url }: { url: string }){
   return <div ref={containerRef} className="w-full h-full" />;
 }
 
-export default function PlayerModal(){
-  const { current, open, setOpen, playing, toggle, durationSec, progress, seekTo }=usePlayer();
+export default function PlayerModal() {
+  const { current, open, setOpen, playing, toggle } = usePlayer();
+  const dialog = useRef<HTMLDialogElement>(null);
 
-  // Persist the iframe after first open to avoid resetting playback time
-  const [mounted, setMounted] = useState(false);
-  useEffect(()=>{ if(open) setMounted(true); },[open]);
+  // Closing the native dialog keeps the provider mounted for the mini player.
+  useEffect(() => {
+    if (open) dialog.current?.showModal();
+    else dialog.current?.close();
+  }, [open]);
 
-  // Hydration guard: render the card only after client hydration to avoid
-  // SSR/CSR markup drift from provider-driven conditionals.
-  const [hydrated, setHydrated] = useState(false);
-  useEffect(()=>{ setHydrated(true); },[]);
-
-  // Show/hide with CSS so component remains mounted
-  const overlayClasses = useMemo(()=>[
-    'fixed inset-0 z-50 grid place-items-center p-4',
-    'transition-opacity duration-200',
-    open ? 'opacity-100 pointer-events-auto bg-black/75 backdrop-blur-sm' : 'opacity-0 pointer-events-none bg-black/75 backdrop-blur-sm'
-  ].join(' '),[open]);
-
-  const onBackdrop = useCallback(()=> setOpen(false), [setOpen]);
-
-  // Utility: ignore keyboard when typing in inputs or contentEditable
-  const isTypingTarget = (el: EventTarget|null) => {
-    const t = el as HTMLElement | null;
-    if (!t) return false;
-    const tag = t.tagName;
-    return t.isContentEditable || tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
-  };
-
-  // Keyboard: Space toggles, Esc minimizes (keeps playing)
-  useEffect(()=>{
-    if(!open) return;
-    const onKey=(e: KeyboardEvent)=>{
-      if (isTypingTarget(e.target)) return;
-      if(e.key===' '||e.code==='Space'){ e.preventDefault(); toggle(); }
-      if(e.key==='Escape'){ e.preventDefault(); setOpen(false); }
-    };
-    window.addEventListener('keydown', onKey);
-    return ()=> window.removeEventListener('keydown', onKey);
-  },[open, toggle, setOpen]);
-
-  // Derived UI values
-  const total = Math.max(1, durationSec || 30*60);
-  const elapsedSec = Math.max(0, Math.floor((progress || 0) * total));
-
-  const secondsToTime = (s:number)=>{
-    s=Math.max(0, Math.floor(s));
-    const h=Math.floor(s/3600), m=Math.floor((s%3600)/60), ss=String(s%60).padStart(2,'0');
-    return h>0? `${h}:${String(m).padStart(2,'0')}:${ss}` : `${m}:${ss}`;
-  };
-
-  function ProgressBarUI({ className = '', height = 8, rounded = 'rounded-md' }:{ className?: string; height?: number; rounded?: string }){
-    const ref=useRef<HTMLDivElement>(null);
-    const pct = total>0? Math.max(0, Math.min(1, (progress||0))) : 0;
-    const [hoverPct,setHoverPct]=useState<number|null>(null);
-    return (
-      <div className={["relative w-full bg-white/10", rounded, className].filter(Boolean).join(' ')}
-        style={{height}}
-        ref={ref}
-        onPointerMove={(e)=>{
-          if(e.pointerType!=='mouse') return; if(!ref.current||!durationSec) return; const r=ref.current.getBoundingClientRect();
-          setHoverPct(Math.min(1, Math.max(0, (e.clientX - r.left)/r.width)));
-        }}
-        onPointerLeave={()=>setHoverPct(null)}
-        onClick={(e)=>{
-          if(!ref.current||!durationSec) return;
-          const r=ref.current.getBoundingClientRect();
-          const raw=(e.clientX - r.left)/r.width;
-          const clamped=Math.min(1, Math.max(0, raw));
-          seekTo(clamped*durationSec);
-        }}
-        role="slider" aria-valuemin={0} aria-valuemax={total} aria-valuenow={elapsedSec}
-      >
-        <div className={["absolute inset-y-0 left-0", rounded, "bg-white/60"].join(' ')} style={{width:`${pct*100}%`}}/>
-        <div className="absolute top-1/2 h-3 w-3 -translate-y-1/2 -translate-x-1/2 rounded-full bg-white shadow" style={{left:`${pct*100}%`}}/>
-        {hoverPct!==null&& (
-          <div className="pointer-events-none absolute -top-6 -translate-x-1/2 rounded bg-black/70 px-1.5 py-0.5 text-[10px] text-white ring-1 ring-white/10" style={{left:`${hoverPct*100}%`}}>
-            {secondsToTime((hoverPct||0)*(durationSec||0))}
-          </div>
-        )}
-      </div>
-    );
-  }
+  if (!current) return null;
+  const { row, provider } = current;
+  const href = sanitizeProviderMediaUrl(row, provider);
+  const source = provider === 'youtube' ? 'YouTube' : 'SoundCloud';
 
   return (
-    <div className={overlayClasses} aria-hidden={!open} onClick={onBackdrop}>
-      <div className="relative w-full max-w-4xl aspect-video" onClick={e=>e.stopPropagation()}>
-        {hydrated && (
-        <div className="relative w-full max-w-4xl h-full rounded-xl overflow-hidden border border-white/10 bg-black shadow-2xl">
-          {/* 1) top bezel */}
-          <div className="absolute inset-x-0 top-0 h-14 md:h-16 px-3 flex items-center justify-between gap-3 bg-black/35 backdrop-blur supports-[backdrop-filter]:bg-black/35 z-20">
-            {current && <span className="w-9 shrink-0"><Sleeve print={sleeveFor(current.row)} genre={current.row.classification} /></span>}
-            <div className="min-w-0 text-white text-sm font-semibold truncate pr-2">{current?.row.set}</div>
-            {/* right: controls */}
-            <div className="flex items-center gap-2">
-              {(() => {
-                const href = current ? sanitizeProviderMediaUrl(current.row, current.provider) : null;
-                const enabled = href !== null;
-                const safeHref = href ?? '#';
-                return (
-                  <a
-                    href={safeHref}
-                    target={enabled ? '_blank' : undefined}
-                    rel={enabled ? 'noopener noreferrer' : undefined}
-                    aria-disabled={!enabled}
-                    tabIndex={enabled ? 0 : -1}
-                    className={[
-                      'grid h-9 w-9 place-items-center rounded-full ring-1',
-                      enabled ? 'bg-white/10 text-white ring-white/20 hover:bg-white/20 hover-lift' : 'bg-white/5 text-white/50 ring-white/10 pointer-events-none'
-                    ].join(' ')}
-                    aria-label="Open on source"
-                    title="Open on source"
-                  >
-                    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" aria-hidden>
-                      <path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3zM5 5h6v2H7v10h10v-4h2v6H5V5z"/>
-                    </svg>
-                  </a>
-                );
-              })()}
-              <MinimizeButton onClick={() => setOpen(false)} />
-            </div>
+    <dialog ref={dialog} className="player-dialog" aria-label="Player"
+      onCancel={() => setOpen(false)}
+      onClick={event => { if (event.target === event.currentTarget) setOpen(false); }}
+      onKeyDown={event => {
+        if (event.code === 'Space' && !(event.target as HTMLElement).closest('button,input,a')) {
+          event.preventDefault();
+          if (!event.repeat) toggle();
+        }
+      }}>
+      <div>
+        <div className="player-heading">
+          <span className="player-art"><Sleeve print={sleeveFor(row)} genre={row.classification} /></span>
+          <div className="min-w-0 flex-1">
+            {href && <a href={href} target="_blank" rel="noopener noreferrer" title={'Open on ' + source}>
+              {source}
+              <svg width="12" height="12" viewBox="0 0 16 16" stroke="currentColor" strokeWidth="2" fill="none" aria-hidden>
+                <path d="M3 13 13 3M4 3h9v9"/>
+              </svg>
+            </a>}
+            <h2 title={row.set}>{row.set}</h2>
           </div>
-        
-          {/* 2) media area */}
-          <div
-            className="absolute left-0 right-0 top-[3.5rem] bottom-[6rem] md:top-[4rem] md:bottom-[7rem]"
-            tabIndex={-1}
-          >
-            {mounted && current && (current.provider==="youtube"?
-              <YouTubeEmbed key="youtube" url={current.row.youtube!}/>
-              : <SoundCloudEmbed key="soundcloud" url={current.row.soundcloud!}/>
-            )}
-          </div>
-
-          {/* 3) bottom bezel */}
-          <div className="absolute inset-x-0 bottom-0 h-24 md:h-28 px-3 flex items-center bg-black/35 backdrop-blur supports-[backdrop-filter]:bg-black/35 z-20">
-            <div className="flex w-full items-center gap-3 text-white">
-              <PlayPauseButton playing={playing} toggle={toggle} />
-              <div className="min-w-0 flex-1">
-                <div className="truncate text-[13px] font-medium leading-tight">{current?.row.set}</div>
-                <ProgressBarUI className="mt-2" height={8} rounded="rounded-md" />
-              </div>
-              <div className="tabular-nums text-xs bg-white/90 text-neutral-900 rounded-md ring-1 ring-black/10 px-2 py-0.5 whitespace-nowrap">
-                {secondsToTime(elapsedSec)} / {secondsToTime(total)}
-              </div>
-            </div>
-          </div>
+          <MinimizeButton onClick={() => setOpen(false)} />
         </div>
-        )}
+        <div className="player-media">
+          {provider === 'youtube' ? <YouTubeEmbed url={row.youtube!} /> : <SoundCloudEmbed url={row.soundcloud!} />}
+        </div>
+        <div className="player-controls">
+          <PlayPauseButton playing={playing} toggle={toggle} />
+          <Timeline />
+        </div>
       </div>
-    </div>
+    </dialog>
   );
 }

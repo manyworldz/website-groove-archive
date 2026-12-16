@@ -1,6 +1,7 @@
 'use client';
 
 import { Fragment, useId, useRef } from 'react';
+import { bodies, spectrum } from './PlanetScan';
 import { firstPaper, papers } from '@/lib/sleeves';
 import { intensities, moods } from '@/lib/types';
 import type { Mix } from '@/lib/mixOrder';
@@ -41,20 +42,28 @@ export function MixPanel({ value, choose, close, titleId }: {
         <button aria-label="Close mixer" className="mix-close" onClick={close}>×</button>
       </div>
       <div className="mix-grid">
-        <strong className="drive-axis">Drive →</strong>
-        <strong className="mood-axis">← Mood</strong>
-        {intensities.map((drive, i) => <span key={drive} style={{gridColumn:i+3,gridRow:2}}>{drive}</span>)}
-        {[...moods].reverse().map((mood, row) => <Fragment key={mood}>
-          <span className="mix-row" style={{gridRow:row+3}}>{mood}</span>
+        {intensities.map((drive, i) => <span className="mix-column" key={drive} style={{gridColumn:i+2}}>
+          {drive}
+          <svg viewBox="0 35 160 50" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden="true">
+            <path d={spectrum(i+1)} />
+          </svg>
+        </span>)}
+        {[...moods].reverse().map((mood, row) => {
+          const Body = bodies[mood];
+          return <Fragment key={mood}>
+          <span className="mix-row" style={{gridRow:row+2}}>{mood}</span>
           {intensities.map((intensity, i) => {
-            const [backgroundColor,color] = papers[firstPaper[mood] + i];
+            const paper = papers[firstPaper[mood] + i];
+            const tint = mood === 'Dark' && i === 2 ? paper[1] : paper[0];
             const checked = value?.intensity === intensity && value.mood === mood;
-            return <button key={intensity} style={{backgroundColor, color, gridRow:row+3, gridColumn:i+3}} aria-label={mood + ', ' + intensity}
+            return <button key={intensity} style={{color:tint, gridRow:row+2, gridColumn:i+2}} aria-label={mood + ', ' + intensity}
               aria-pressed={checked} onClick={() => choose({mood,intensity})}>
-              {checked && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>}
+              <svg className="mix-body" viewBox="0 0 160 120" fill="none" stroke="currentColor" aria-hidden="true"><Body /></svg>
+              {checked && <svg className="mix-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>}
             </button>;
           })}
-        </Fragment>)}
+        </Fragment>;
+        })}
       </div>
       <button className="mix-all" aria-pressed={!value} onClick={() => choose(null)}>All</button>
     </div>
