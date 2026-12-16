@@ -1,6 +1,6 @@
 # Sleeve research
 
-> Update after the pilot. The user chose the unchanged vintage airbrush prompt for [Hubble 001–100](09-hubble-100/README.md) and [Webb 001–100](10-webb-100/README.md). The notes below record the earlier research.
+> The [Hubble](09-hubble-100/README.md), [Webb](10-webb-100/README.md) and [Chandra](11-chandra-100/README.md) collections use the same vintage airbrush prompt. The notes below record the earlier research.
 
 The central idea is a recognisable collection in which every recording has its own image. Keep the artist, event, catalogue number and finish consistent. A listener should recognise a particular set by its art, even when the DJ has many sets.
 
