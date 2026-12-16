@@ -17,6 +17,7 @@ export const fixtureRows: Row[] = [
     mood: 'Bright',
     tier: 'hot',
     youtube: 'https://youtu.be/canalmornin2',
+    soundcloud: 'https://soundcloud.com/fixture/canal-morning',
   },
   {
     set: 'Warehouse Pressure with SPFDJ',
