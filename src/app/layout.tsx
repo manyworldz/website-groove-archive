@@ -8,7 +8,15 @@ const TITLE = 'The Groove Archive';
 const DESCRIPTION =
   'Discover hand-curated DJ sets, random serves, and festival heatmaps across SoundCloud and YouTube.';
 
+const PREVIEW = {
+  url: '/archive-preview.jpg',
+  width: 1200,
+  height: 630,
+  alt: 'The Groove Archive homepage with its DJ set player under the aurora',
+};
+
 export const metadata: Metadata = {
+  metadataBase: new URL('https://thegroovearchive.com'),
   title: {
     default: TITLE,
     template: `%s | ${TITLE}`,
@@ -27,16 +35,17 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     siteName: TITLE,
     type: 'website',
+    images: [PREVIEW],
   },
   twitter: {
     card: 'summary_large_image',
+    images: [PREVIEW],
     title: TITLE,
     description: DESCRIPTION,
   },
   icons: {
-    icon: [{ url: '/icons/icon_list.png', type: 'image/png', sizes: 'any' }],
-    shortcut: ['/icons/icon_list.png'],
-    apple: [{ url: '/icons/icon_list.png' }],
+    icon: [{ url: '/icons/archive-record-64.png', type: 'image/png', sizes: '64x64' }],
+    apple: [{ url: '/icons/archive-record-180.png', sizes: '180x180' }],
   },
 };
 
