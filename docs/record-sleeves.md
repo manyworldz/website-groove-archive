@@ -28,10 +28,25 @@ In OKLCH, start at 95% lightness and 107° hue. Each step right subtracts 12 per
 
 The top corners show mood / drive and the full primary genre. Edit `artist`, `caption` and `date` in the [pressings index](../src/lib/pressings.json). Keep the event or venue in the caption and the date separate. For researched dates, include a `dateSource` URL. Use `"9999"` for missing dates. The sleeve leaves that corner blank. Upload and archive creation dates do not establish when the set was performed.
 
-## Change the celestial object only
+## Assign an illustration
 
-The catalogue preserves the Edition 05 numbers internally. The 216 sleeves share 100 Hubble and 100 Webb illustrations. When an illustration repeats, it appears on a different paper.
+Each recording owns one illustration across all paper colours and providers. The first 200 recordings use Hubble and Webb. The next 16 draw from [Chandra](design-research/sleeves/11-chandra-100/README.md). To see the current reserve, run `node scripts/sleeve-intake.mjs`. It subtracts assigned IDs from the WebP files in `public/celestial/`.
 
-Set the recording's `object` to the filename without extension, such as `H042` or `W018` from `public/celestial/`. The site adds the paper, grain and type. After reclassifying a set, update its fallback colour and run `npm test` to check for duplicate designs.
+Use the [set intake skill](../.agents/skills/tga-set-intake/SKILL.md) for new sets. For a local preview, save a temporary JSON array of sleeves. Replace the illustrative `object` below with a currently available ID.
 
-For a new recording, add a new entry keyed by its ID with a unique number. Until then, the site derives a provisional number and design from its ID and estimates the artist from the title. These estimates can repeat or need manual correction.
+```json
+[{
+  "artist": "Example artist",
+  "caption": "Example festival",
+  "date": "9999",
+  "mood": "Bright",
+  "intensity": "Steady",
+  "object": "C042"
+}]
+```
+
+1. Run `node scripts/sleeve-intake.mjs batch.json` to validate the batch and preview catalogue entries. No artwork is reserved yet.
+2. After an approved database insert and read-back, add each confirmed set UUID as `id` to the matching sleeve. Run `node scripts/sleeve-intake.mjs batch.json --apply` to update only the local JSON catalogue. The script rejects missing artwork, repeats and existing set IDs.
+3. Run `npm test -- src/lib/sleeves.test.ts` and review the diff before deployment. An unregistered database ID displays a temporary groove pattern until the sleeve is published.
+
+For a manual reassignment, set `object` to an unused filename without its extension. After a mood or drive change, update the fallback `colour` while keeping the same illustration.
